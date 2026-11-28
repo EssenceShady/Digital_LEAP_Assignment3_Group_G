@@ -3,17 +3,30 @@
 /** @var array $queue */
 /** @var array $evaluations */
 ?>
-<div class="page-head">
-    <div>
+<section class="dash-hero" data-accent="supervisor">
+    <div class="dash-hero-main">
+        <p class="dash-hero-eyebrow"><span class="dash-hero-dot" aria-hidden="true"></span>Host supervisor workspace</p>
         <h1>Supervisor dashboard</h1>
-        <p>Review the Form E weekly log book of your assigned students and complete their Form D evaluation (D1 at week 6, D2 at week 12).</p>
+        <p class="dash-hero-lead">Review the Form E weekly log book of your assigned students and complete their Form D evaluation — D1 at week 6, D2 at week 12.</p>
+        <div class="page-actions">
+            <a class="btn" href="<?= e(url('supervisor/queue')) ?>">Review queue</a>
+            <a class="btn btn-outline" href="<?= e(url('supervisor/evaluation')) ?>">Form D evaluation</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <a class="btn btn-outline" href="<?= e(url('supervisor/evaluation')) ?>">Form D evaluation</a>
+    <div class="dash-hero-side" aria-hidden="true">
+        <span class="dash-hero-orbit">
+            <span class="dash-hero-seal">
+                <picture>
+                    <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                    <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="108" height="108" alt="" loading="lazy" decoding="async">
+                </picture>
+            </span>
+        </span>
+        <span class="dash-hero-badge"><strong><?= count($queue) ?></strong><small>to review</small></span>
     </div>
-</div>
+</section>
 
-<div class="grid grid-3">
+<div class="grid grid-3 dash-kpis" data-accent="supervisor">
     <a class="card kpi kpi-link" href="<?= e(url('supervisor/queue')) ?>" data-tour="kpis">
         <span class="kpi-label">Students assigned</span>
         <span class="kpi-value"><?= count($placements) ?></span>

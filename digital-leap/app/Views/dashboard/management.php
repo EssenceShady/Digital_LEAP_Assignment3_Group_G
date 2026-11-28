@@ -2,18 +2,30 @@
 /** @var array $summary */
 /** @var array $byOrg */
 ?>
-<div class="page-head">
-    <div>
+<section class="dash-hero" data-accent="management">
+    <div class="dash-hero-main">
+        <p class="dash-hero-eyebrow"><span class="dash-hero-dot" aria-hidden="true"></span>Management · <?= e($summary['year']) ?> cycle</p>
         <h1>Management overview</h1>
-        <p>Quality assurance indicators for the <?= e($summary['year']) ?> internship cycle.</p>
+        <p class="dash-hero-lead">Quality assurance indicators for the <?= e($summary['year']) ?> internship cycle — placement volume, completion, results and the visits still outstanding.</p>
+        <div class="page-actions">
+            <a class="btn" href="<?= e(url('management/kpis')) ?>">Full indicators</a>
+            <a class="btn btn-outline" href="<?= e(url('management/export')) ?>">Export CSV</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <a class="btn btn-outline" href="<?= e(url('management/kpis')) ?>">Full indicators</a>
-        <a class="btn btn-outline" href="<?= e(url('management/export')) ?>">Export CSV</a>
+    <div class="dash-hero-side" aria-hidden="true">
+        <span class="dash-hero-orbit">
+            <span class="dash-hero-seal">
+                <picture>
+                    <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                    <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="108" height="108" alt="" loading="lazy" decoding="async">
+                </picture>
+            </span>
+        </span>
+        <span class="dash-hero-badge"><strong><?= (int) $summary['placements'] ?></strong><small>placements</small></span>
     </div>
-</div>
+</section>
 
-<div class="grid grid-4">
+<div class="grid grid-4 dash-kpis" data-accent="management">
     <a class="card kpi kpi-link" href="<?= e(url('management/kpis')) ?>" data-tour="kpis">
         <span class="kpi-label">Placements</span>
         <span class="kpi-value"><?= (int) $summary['placements'] ?></span>

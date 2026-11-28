@@ -7,17 +7,30 @@ foreach ($placements as $p) {
     $pendingTotal += (int) $p['pending'];
 }
 ?>
-<div class="page-head">
-    <div>
+<section class="dash-hero" data-accent="mentor">
+    <div class="dash-hero-main">
+        <p class="dash-hero-eyebrow"><span class="dash-hero-dot" aria-hidden="true"></span>Academic mentor workspace</p>
         <h1>Mentor dashboard</h1>
-        <p>Your students, their Form E log books, the visits you have scheduled and the Form C reports awaiting assessment.</p>
+        <p class="dash-hero-lead">Your students, their Form E log books, the site visits you have scheduled and the Form C reports awaiting assessment.</p>
+        <div class="page-actions">
+            <a class="btn" href="<?= e(url('mentor/visits/form')) ?>">Schedule a visit</a>
+            <a class="btn btn-outline" href="<?= e(url('mentor/students')) ?>">My students</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <a class="btn" href="<?= e(url('mentor/visits/form')) ?>">Schedule a visit</a>
+    <div class="dash-hero-side" aria-hidden="true">
+        <span class="dash-hero-orbit">
+            <span class="dash-hero-seal">
+                <picture>
+                    <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                    <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="108" height="108" alt="" loading="lazy" decoding="async">
+                </picture>
+            </span>
+        </span>
+        <span class="dash-hero-badge"><strong><?= count($visits) ?></strong><small>visits</small></span>
     </div>
-</div>
+</section>
 
-<div class="grid grid-3">
+<div class="grid grid-3 dash-kpis" data-accent="mentor">
     <a class="card kpi kpi-link" href="<?= e(url('mentor/students')) ?>" data-tour="kpis">
         <span class="kpi-label">Students supervised</span>
         <span class="kpi-value"><?= count($placements) ?></span>

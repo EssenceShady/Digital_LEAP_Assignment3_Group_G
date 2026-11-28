@@ -77,7 +77,9 @@ the illustrative strip, the DIVA launcher on **My placement**, the prefilled
 DIVA composer, and the guided tour at its **Feedback has a home** step. Naming
 is `phase9-<what>-<width>.png`; the files drop the prefix inside the folder
 itself. `phase9/signin-390.png` predates the owner's request to restore the
-supplied photograph, so use `phase10/signin-390.png` for anything current.
+supplied photograph and the 28 November restyle, so use
+`phase13/signin-390.png` for anything current. The phase 10 sign-in rows below
+are the 25 November state and are kept as history.
 
 ## Phase 10 captures (25 November 2026)
 
@@ -146,3 +148,31 @@ loaded it into the file input and cancelled or applied it in the dialog; the
 after it was served temporarily as the student's avatar. It was never saved,
 and the temporary avatar was removed, so the seeded accounts still carry their
 original photos.
+
+
+## Phase 13 captures (28 November 2026)
+
+Fifteen files in `phase13/` record the Limkokwing restyle: the coin-to-flag
+splash, the rebuilt landing and sign-in pages, and the six role dashboards.
+
+| File | Shows |
+| --- | --- |
+| `splash-1440.png` | The splash after the earth-and-flag coin has settled: the flag face filling the orb, the ivory wordmark, subtitle and part-filled meter |
+| `landing-1440.png` | The landing hero at 1440 px: black ground, the crowd photograph with the globe seal, the campus inset captioned **Campus, Freetown**, and the proof bar |
+| `landing-workflow-1440.png` | The workflow band: the table photograph above the five numbered steps |
+| `landing-footer-1440.png` | The structured footer: brand column, three link columns, the university lockup and the fine print |
+| `landing-390.png` | The landing at 390 px: one-column hero, no sideways scroll |
+| `signin-1440.png` | The sign-in split view: brand copy on the left, the crowd strip above the card, and the six demo buttons |
+| `signin-390.png` | The phone sign-in: stacked brand, the photo strip, the form and the demo list |
+| `dashboard-student-1440.png` | The student dashboard: lime accent hero with the rotating flag-globe seal, the **logbook** badge, and six KPI cards |
+| `dashboard-supervisor-1440.png` | The supervisor dashboard in the sand accent, with the **to review** badge |
+| `dashboard-mentor-1440.png` | The mentor dashboard in the teal accent, with the **visits** badge |
+| `dashboard-coordinator-1440.png` | The coordinator dashboard in the blue accent, with the **to review** badge |
+| `dashboard-management-1440.png` | The management dashboard in the gold accent, with the **placements** badge |
+| `dashboard-admin-1440.png` | The administrator dashboard in the slate accent, with the **events today** badge |
+| `dashboard-student-390.png` | The student dashboard on a 390 px phone: hero stacked, seal hidden, KPI cards single-column |
+| `dashboard-coordinator-390.png` | The coordinator dashboard at 390 px |
+
+Captured in headless Chrome at 1440 × 1000 and 390 × 844 with cleared cookies
+between roles. Each session signed in through the demo buttons on the seeded
+database. The full run is TC-288 to TC-294 in `docs/test-log.md`.

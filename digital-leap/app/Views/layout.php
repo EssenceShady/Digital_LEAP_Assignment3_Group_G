@@ -90,22 +90,36 @@ $navIcons = [
 <div class="leap-boot" data-leap-boot aria-hidden="true">
     <div class="leap-boot-inner">
         <div class="leap-boot-orb">
+            <span class="leap-boot-halo" aria-hidden="true">
+                <picture>
+                    <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                    <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
+                </picture>
+            </span>
             <span class="leap-boot-ring leap-boot-ring-a"></span>
             <span class="leap-boot-ring leap-boot-ring-b"></span>
-            <div class="leap-boot-globe">
-                <picture class="leap-boot-face">
-                    <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
-                    <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
-                </picture>
-                <picture class="leap-boot-face leap-boot-face-back">
-                    <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
-                    <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
-                </picture>
-                <span class="leap-boot-glint"></span>
-            </div>
+            <span class="leap-boot-zoom">
+                <span class="leap-boot-globe">
+                    <picture class="leap-boot-face">
+                        <source type="image/webp" srcset="<?= e(asset('img/earth-globe-sm.webp')) ?> 224w, <?= e(asset('img/earth-globe.webp')) ?> 447w" sizes="(max-width: 720px) 200px, 288px">
+                        <img src="<?= e(asset('img/earth-globe.jpg')) ?>" srcset="<?= e(asset('img/earth-globe-sm.jpg')) ?> 224w, <?= e(asset('img/earth-globe.jpg')) ?> 447w" sizes="(max-width: 720px) 200px, 288px" width="447" height="447" alt="" decoding="async" fetchpriority="high">
+                    </picture>
+                    <picture class="leap-boot-face leap-boot-face-back">
+                        <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                        <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
+                    </picture>
+                    <span class="leap-boot-glint"></span>
+                </span>
+                <span class="leap-boot-flag" aria-hidden="true">
+                    <span class="leap-boot-flag-band leap-boot-flag-green"></span>
+                    <span class="leap-boot-flag-band leap-boot-flag-white"></span>
+                    <span class="leap-boot-flag-band leap-boot-flag-blue"></span>
+                </span>
+            </span>
         </div>
-        <img class="leap-boot-wordmark" src="<?= e(asset('img/leap-wordmark-ivory.png')) ?>" width="1013" height="566" alt="Digital LEAP">
-        <p class="leap-boot-line"><span>Internship management</span><span>Limkokwing University, Sierra Leone</span></p>
+        <p class="leap-boot-name"><span class="leap-boot-rule" aria-hidden="true"></span>Digital LEAP<span class="leap-boot-rule" aria-hidden="true"></span></p>
+        <p class="leap-boot-sub">Internship Management</p>
+        <p class="leap-boot-line"><span>Limkokwing University</span><span>Sierra Leone</span></p>
         <div class="leap-boot-meter"><span></span></div>
         <p class="leap-boot-status">Preparing your workspace</p>
     </div>
@@ -282,24 +296,24 @@ $navIcons = [
             </div>
             <div class="auth-copy">
                 <p class="auth-eyebrow">Limkokwing University · Sierra Leone</p>
-                <h1>Where internships become evidence.</h1>
-                <p class="auth-lead">One workspace for placements, weekly logbooks, supervision, assessment and results — built to work offline on the university’s own machines.</p>
+                <h1>Every placement, on the record.</h1>
+                <p class="auth-lead">Students apply and log their weeks, supervisors review and evaluate, mentors visit, and the office publishes a mark built from evidence. One sign-in opens the workspace your role is allowed to see.</p>
                 <ul class="auth-points">
-                    <li><span aria-hidden="true">&#10003;</span> Submit logbooks from a phone and follow every comment.</li>
+                    <li><span aria-hidden="true">&#10003;</span> Submit a week from a phone and follow every comment.</li>
                     <li><span aria-hidden="true">&#10003;</span> Review, evaluate and moderate with a full audit trail.</li>
-                    <li><span aria-hidden="true">&#10003;</span> Publish results only when the evidence is complete.</li>
+                    <li><span aria-hidden="true">&#10003;</span> Works offline on the university’s own machines.</li>
                 </ul>
             </div>
             <p class="auth-brand-foot">Offline-first · Six roles · Limkokwing University, Sierra Leone</p>
         </section>
         <section class="auth-panel" aria-label="Sign in or register">
             <figure class="auth-strip">
-                <img src="<?= e(asset('img/campus-graduation-960.jpg')) ?>" width="1904" height="680"
-                     srcset="<?= e(asset('img/campus-graduation-960.jpg')) ?> 960w, <?= e(asset('img/campus-graduation.jpg')) ?> 1904w"
+                <img src="<?= e(asset('img/hero-crowd-sm.jpg')) ?>" width="414" height="270"
+                     srcset="<?= e(asset('img/hero-crowd-sm.jpg')) ?> 414w, <?= e(asset('img/hero-crowd.jpg')) ?> 828w"
                      sizes="(max-width: 560px) calc(100vw - 28px), 480px"
-                     alt="Limkokwing graduates in caps and gowns throwing their mortarboards during a graduation ceremony."
+                     alt="A crowd of Limkokwing students celebrating together on campus."
                      decoding="async">
-                <figcaption>Limkokwing graduation</figcaption>
+                <figcaption>Limkokwing students</figcaption>
             </figure>
             <?php foreach (flashes() as $f): ?>
                 <div class="alert alert-<?= e($f['type']) ?>" role="status" data-dismiss>
@@ -336,7 +350,45 @@ $navIcons = [
     </div>
 <?php endif; ?>
 
-<?php if ($user !== null || $isLanding): ?>
+<?php if ($isLanding): ?>
+<footer class="site-foot site-foot--rich">
+    <div class="foot-main">
+        <div class="foot-id">
+            <a class="foot-logo" href="<?= e(url('')) ?>">
+                <img src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="Digital LEAP">
+                <span>Digital LEAP<small>Internship Management</small></span>
+            </a>
+            <p>The internship record for every Limkokwing Sierra Leone student — application, placement, logbook, assessment and result.</p>
+            <p class="foot-campus">Limkokwing University of Creative Technology<br>Sierra Leone</p>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+            <div class="foot-col">
+                <h3>The system</h3>
+                <a href="#workspace">Workspace</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#diva">DIVA assistant</a>
+                <a href="#roles">Roles</a>
+                <a href="#evidence">Evidence</a>
+            </div>
+            <div class="foot-col">
+                <h3>Get started</h3>
+                <a href="<?= e(url('login')) ?>">Sign in</a>
+                <a href="<?= e(url('register')) ?>">Create an account</a>
+                <a href="<?= e(url('forgot')) ?>">Reset a password</a>
+            </div>
+            <div class="foot-col">
+                <h3>Contact</h3>
+                <p>Internship Office<br>Limkokwing University<br>Freetown, Sierra Leone</p>
+                <p class="foot-note">Mon–Fri · 09:00–17:00</p>
+            </div>
+        </nav>
+    </div>
+    <div class="foot-base">
+        <span>© <?= date('Y') ?> Limkokwing University, Sierra Leone</span>
+        <span>Digital LEAP · Final-year project deliverable · Offline-first</span>
+    </div>
+</footer>
+<?php elseif ($user !== null): ?>
 <footer class="site-foot">
     <span class="foot-brand"><img src="<?= e(asset('img/limkokwing-logo.png')) ?>" alt="" aria-hidden="true"> Limkokwing University, Sierra Leone</span>
     <span>Digital LEAP · Internship Management System</span>

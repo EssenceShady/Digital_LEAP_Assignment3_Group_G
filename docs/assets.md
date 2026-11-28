@@ -5,33 +5,67 @@ Every image the running application serves lives in
 service or any other host: the CSP is `script-src 'self'`, and the service
 worker precaches the shell.
 
-## Both scenes are the team's own photographs
+## Every scene is the team's own material
 
-The landing stage and the sign-in surface carry photographs the owner supplied,
-not generated scenes. The landing picture is the **flag-waving crowd outside the
-university building**; the sign-in picture is the **graduation portrait** that
-was already there. The only work done on either is local resampling for size
-and sharpness. No content was added, removed, extended or restyled, so neither
-is captioned "illustrative".
+The landing page and the sign-in surface carry photographs the owner supplied,
+not generated scenes. The landing hero is the **flag-waving crowd** outside the
+university building (`hero-crowd`); the inset beside it is the **campus wall**
+(`campus-wall`); the workflow band is the **table of students reviewing
+documents** (`internship-table`); the evidence section carries the **board
+members in front of the flags** (`board-members`); the closing band shows the
+**Demo Week poster** (`demo-poster`); and the strip above the sign-in form is
+the crowd photograph again. The only work done on any of them is local cropping,
+resampling and WebP encoding. No content was added, removed, extended or
+restyled, so none is captioned "illustrative".
 
 The earlier generated `campus-hero*.jpg` scene and its "Illustrative scene"
 caption were retired on 26 November 2026 at the owner's request; the three files
-were deleted, and no template or stylesheet references them.
+were deleted, and no template or stylesheet references them. The graduation
+backdrop (`campus-graduation*.jpg`) and the old wide campus photo
+(`campus-flags*.jpg`) were retired on 28 November 2026 when the landing and
+sign-in pages were rebuilt; the files remain for reference, but nothing serves
+them.
 
-The flag globe is likewise the owner's artwork: a circular crop of the supplied
-poster, used as the landing stage seal and as the turning coin on the boot
-splash.
+The globes are likewise the owner's artwork: the **flag sphere** is a circular
+crop of the supplied globe poster, used as the landing seal, the orb halo and
+the back face of the boot coin; the **earth globe** (`earth-globe`) is the
+supplied earth render used as the coin's front face. The splash turns them as
+one coin, then zooms the Sierra Leone flag.
 
 ## Provenance table
 
 | File | Pixels | Bytes | Used by | Provenance |
 | --- | --- | --- | --- | --- |
-| `campus-flags.jpg` | 1320 × 741 | 261,246 | Landing `.home-stage-photo` (`src`, `srcset` 1320w) | **Team-supplied photograph.** Resized with PowerShell `System.Drawing`, HighQualityBicubic; no content changed |
-| `campus-flags-960.jpg` | 960 × 539 | 109,329 | `<source media="(max-width: 768px)">` — what a phone downloads | Re-encoded from `campus-flags.jpg` at JPEG quality 76 to stay under the 120 KB phone budget |
-| `globe-flag-sphere.png` | 340 × 340 | 192,590 | Boot splash coin, landing stage seal (PNG fallback) | **Team-supplied artwork.** Circular crop of the supplied globe poster, soft edge and warm rim retained |
-| `globe-flag-sphere.webp` | 340 × 340 | 22,002 | Same two places, WebP candidate | Lossy WebP of the PNG; served first through `<picture>` |
-| `campus-graduation.jpg` | 1904 × 680 | 229,138 | `body.auth-shell` backdrop (full width) | **Team-supplied photograph.** Locally upscaled 2× and sharpened; no content changed |
-| `campus-graduation-960.jpg` | 960 × 343 | 91,675 | `srcset` 960w candidate — the ≤560 px `.auth-strip` and phone download | Downscaled from `campus-graduation.jpg`, under the 120 KB phone budget |
+| `hero-crowd.jpg` | 828 × 540 | 111,025 | Landing hero lead (`srcset` 828w) and the sign-in strip above the form | **Team-supplied photograph** of students celebrating on campus. Locally cropped and resampled; no content changed |
+| `hero-crowd.webp` | 828 × 540 | 87,452 | Same two places, WebP candidate | Lossy WebP of the JPEG; served first through `<picture>` |
+| `hero-crowd-sm.jpg` | 414 × 270 | 38,560 | `srcset` 414w candidate — 1× phones and narrow windows | Downscaled from `hero-crowd.jpg`; chosen only when the layout needs ≤414 px |
+| `hero-crowd-sm.webp` | 414 × 270 | 32,946 | WebP 414w candidate | Lossy WebP of `hero-crowd-sm.jpg` |
+| `campus-wall.png` | 537 × 561 | 336,483 | Landing hero inset (`.home-hero-side`), PNG fallback | **Team-supplied photograph** of the university building. Cropped and resampled |
+| `campus-wall.webp` | 537 × 561 | 32,284 | Same inset, WebP candidate | Lossy WebP of the PNG; served first |
+| `campus-wall-sm.webp` | 269 × 281 | 11,148 | WebP 269w candidate for 1× widths | Downscaled WebP; the PNG fallback keeps the full size |
+| `internship-table.jpg` | 679 × 452 | 57,726 | Landing workflow band (`.home-band`) | **Team-supplied photograph** of students reviewing placement documents. Resampled |
+| `internship-table.webp` | 679 × 452 | 48,102 | Same band, WebP candidate | Lossy WebP of the JPEG |
+| `internship-table-sm.jpg` | 340 × 226 | 20,996 | `srcset` 340w candidate, JPEG fallback | Downscaled from `internship-table.jpg` |
+| `internship-table-sm.webp` | 340 × 226 | 15,000 | WebP 340w candidate | Lossy WebP of the small JPEG |
+| `board-members.jpg` | 1080 × 565 | 110,163 | Landing evidence section (`.home-evidence-photo`) | **Team-supplied photograph** of board members before the flags. Resampled |
+| `board-members.webp` | 1080 × 565 | 75,868 | Same section, WebP candidate | Lossy WebP of the JPEG |
+| `board-members-sm.jpg` | 540 × 283 | 41,499 | `srcset` 540w candidate, JPEG fallback | Downscaled from `board-members.jpg` |
+| `board-members-sm.webp` | 540 × 283 | 28,576 | WebP 540w candidate | Lossy WebP of the small JPEG |
+| `demo-poster.jpg` | 495 × 620 | 83,285 | Landing closing band (`.home-cta-poster`) | **Team-supplied artwork**, the Demo Week poster. No content changed |
+| `demo-poster.webp` | 495 × 620 | 66,186 | Same figure, WebP candidate | Lossy WebP of the JPEG |
+| `demo-poster-sm.jpg` | 248 × 310 | 27,137 | `srcset` 248w candidate, JPEG fallback | Downscaled from `demo-poster.jpg` |
+| `demo-poster-sm.webp` | 248 × 310 | 20,406 | WebP 248w candidate | Lossy WebP of the small JPEG |
+| `earth-globe.jpg` | 447 × 447 | 43,360 | Boot splash coin, front face (PNG-free JPEG fallback) | **Team-supplied earth render.** Circular crop; no content changed |
+| `earth-globe.webp` | 447 × 447 | 39,290 | Splash coin front face, WebP candidate | Lossy WebP of the JPEG |
+| `earth-globe-sm.jpg` | 224 × 224 | 13,338 | `srcset` 224w candidate for 1× splash sizes | Downscaled from `earth-globe.jpg` |
+| `earth-globe-sm.webp` | 224 × 224 | 10,092 | WebP 224w candidate | Lossy WebP of the small JPEG |
+| `globe-flag-sphere.png` | 340 × 340 | 192,590 | Splash orb halo and coin back face (PNG fallback), landing seal (PNG fallback) | **Team-supplied artwork.** Circular crop of the supplied globe poster, soft edge and warm rim retained |
+| `globe-flag-sphere.webp` | 340 × 340 | 22,002 | Same three places, WebP candidate | Lossy WebP of the PNG; served first through `<picture>` |
+| `campus-flags.jpg` | 1320 × 741 | 261,246 | Retired 28 November 2026; nothing serves it | Team-supplied photograph, kept for reference only |
+| `campus-flags-960.jpg` | 960 × 539 | 109,329 | Retired with `campus-flags.jpg` | Downscaled copy, kept for reference only |
+| `campus-graduation.jpg` | 1904 × 680 | 229,138 | Retired 28 November 2026; nothing serves it | Team-supplied photograph, kept for reference only |
+| `campus-graduation-960.jpg` | 960 × 343 | 91,675 | Retired with `campus-graduation.jpg` | Downscaled copy, kept for reference only |
+| `limkokwing-graduation.jpg` | 952 × 340 | 112,666 | Not referenced by the running app | The supplied graduation photograph at its original export size |
 | `leap-badge.png` | 1330 × 1060 | 430,346 | Brand only; kept for the report and previews | Trimmed from `docs/brand-source/leap-badge.jpeg` (supplied badge) |
 | `leap-globe.png` | 456 × 456 | 474,886 | Not referenced by the running app | Circular crop of `docs/brand-source/limkokwing-globe.png`, white removed |
 | `leap-mark.png` | 1158 × 625 | 154,292 | Not referenced by the running app (social/splash plate) | Badge plate cut from the supplied badge |
@@ -44,13 +78,12 @@ splash.
 | `icon-192.png` | 192 × 192 | 8,909 | Web app manifest, favicon, apple-touch-icon | White tile with the ink LEAP wordmark, matching the header `.logo-tile` |
 | `icon-512.png` | 512 × 512 | 36,774 | Web app manifest, maskable icon | Same tile at 512 px |
 | `limkokwing-logo.png` | 130 × 75 | 16,201 | Footer (`site-foot`) and the LUCT lockup | University logo, used to identify the institution |
-| `limkokwing-graduation.jpg` | 952 × 340 | 112,666 | Not referenced by the running app | The supplied graduation photograph at its original export size; superseded by `campus-graduation.jpg` |
 
 The two originals in `docs/brand-source/` are the supplied artwork; everything
 derived from them is recolouring and cut-out work done locally, not redrawing.
-`docs/brand-preview/` holds preview exports of the same family. The graduation
-and campus photographs are likewise the team's own files, resampled rather
-than redrawn.
+`docs/brand-preview/` holds preview exports of the same family. The crowd,
+campus, table, board and poster photographs and the earth render are likewise
+the team's own files, cropped and resampled rather than redrawn.
 
 ## Rules that follow from the table
 
@@ -58,18 +91,23 @@ than redrawn.
    light surfaces and the ivory or gold variant on dark ones.
 2. **Do not stretch the wordmark.** Its ratio is 1.79 : 1; height 28–40 px in
    headers.
-3. **Do not upscale the globe.** The sphere is a 340 px crop shown at most
-   ~210 CSS px (74 % of a 280 px orb), so it stays sharp at 1× and 1.5×
-   density; above that the browser is enlarging it. It is never stretched
+3. **Do not upscale the globes.** The flag sphere is a 340 px crop shown at most
+   ~210 CSS px (the seal and the orb halo), and the earth globe is 447 px shown
+   at most 288 CSS px on the splash coin. Both stay sharp at 1× and 1.5×
+   density; above that the browser is enlarging them. Neither is ever stretched
    wider than square.
-4. **Any picture that is not a photograph says so.** Both landing and sign-in
-   photographs are real and are captioned for place ("Students at Limkokwing
-   University, Sierra Leone", "Limkokwing graduation"). If a generated image is
-   ever added it must carry an "Illustrative scene" caption instead. Team-
+4. **Any picture that is not a photograph says so.** The landing and sign-in
+   photographs are real and are captioned for place (“Limkokwing students ·
+   campus event”, “Campus, Freetown”, “Limkokwing students”), and the closing
+   poster is captioned “End of Semester Demo Week”. If a generated image is
+   ever added it must carry an “Illustrative scene” caption instead. Team-
    supplied photographs are enhanced in place — resampled, sharpened, never
    swapped for a generated stand-in.
-5. **Keep the size budget.** A phone receives `campus-flags-960.jpg` at 109 KB
-   and `campus-graduation-960.jpg` at 92 KB, both under the 120 KB target.
-   Desktop receives the 1320 px campus picture at 261 KB and the 340 px globe
-   as 22 KB of WebP. If a scene is re-exported, re-check the small candidate,
-   the byte count and the `srcset` descriptors together.
+5. **Keep the size budget.** Each new picture ships three candidates: the full
+   WebP for high-density screens, the small WebP/JPEG for 1× widths, and the
+   full JPEG or PNG as a fallback. A 390 px phone at 2× selects the full WebP —
+   87 KB for the hero crowd, 76 KB for the board, 66 KB for the poster, 48 KB
+   for the table and 32 KB for the campus wall, all under the 120 KB target;
+   the 39 KB earth WebP is the only splash image. When a scene is re-exported,
+   re-check every candidate, the byte count and the `srcset` descriptors
+   together.

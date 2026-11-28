@@ -2,9 +2,9 @@
 <div class="auth-card">
     <div class="card auth-card-inner">
         <div class="auth-card-head">
-            <span class="auth-badge">Student and staff sign-in</span>
+            <span class="auth-badge">Internship workspace · 2026/2027</span>
             <h1>Welcome back</h1>
-            <p class="muted">Use the university email address issued by the internship office.</p>
+            <p class="muted">One account for students, host supervisors, mentors and the internship office. Your role decides the workspace you land in.</p>
         </div>
 
         <form method="post" action="<?= e(url('login')) ?>" novalidate data-login-form>
@@ -24,7 +24,7 @@
         </form>
 
         <div class="auth-divider"><span>Explore a demo role</span></div>
-        <p class="demo-hint">Choose a role to load its demo credentials, then press <strong>Sign in</strong>. This is seeded sample data, not a live account.</p>
+        <p class="demo-hint">Pick a role to fill the form with its demo credentials, then press <strong>Sign in</strong>. This is seeded sample data, not a live account.</p>
         <div class="demo-grid">
             <?php
             $demos = [

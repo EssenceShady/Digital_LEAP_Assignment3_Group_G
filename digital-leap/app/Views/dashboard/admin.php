@@ -6,18 +6,30 @@
 /** @var int $today */
 /** @var array $recent */
 ?>
-<div class="page-head">
-    <div>
+<section class="dash-hero" data-accent="admin">
+    <div class="dash-hero-main">
+        <p class="dash-hero-eyebrow"><span class="dash-hero-dot" aria-hidden="true"></span>System administration</p>
         <h1>Administration</h1>
-        <p>Accounts, access control, system settings and the audit trail.</p>
+        <p class="dash-hero-lead">Accounts, access control, system settings and the audit trail. Every privileged action is written down.</p>
+        <div class="page-actions">
+            <a class="btn" href="<?= e(url('admin/users/form')) ?>">Create account</a>
+            <a class="btn btn-outline" href="<?= e(url('admin/audit')) ?>">Audit log</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <a class="btn" href="<?= e(url('admin/users/form')) ?>">Create account</a>
-        <a class="btn btn-outline" href="<?= e(url('admin/audit')) ?>">Audit log</a>
+    <div class="dash-hero-side" aria-hidden="true">
+        <span class="dash-hero-orbit">
+            <span class="dash-hero-seal">
+                <picture>
+                    <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                    <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="108" height="108" alt="" loading="lazy" decoding="async">
+                </picture>
+            </span>
+        </span>
+        <span class="dash-hero-badge"><strong><?= (int) $today ?></strong><small>events today</small></span>
     </div>
-</div>
+</section>
 
-<div class="grid grid-4">
+<div class="grid grid-4 dash-kpis" data-accent="admin">
     <a class="card kpi kpi-link" href="<?= e(url('admin/users')) ?>" data-tour="kpis">
         <span class="kpi-label">Active accounts</span>
         <span class="kpi-value"><?= $activeUsers ?></span>

@@ -31,22 +31,28 @@ The sign-in page offers all six as one-click demo buttons, so no typing on stage
 
 - **Show:** the public landing page. Say what the system does in one sentence:
   it digitises the Digital LEAP internship from ranked preference to published
-  mark. A cold tab opens with the boot splash: the supplied flag globe turns as
-  a coin while the meter fills, then the landing appears.
+  mark. A cold tab opens with the boot splash: the supplied earth globe and flag
+  globe turn as one coin while the meter fills, the globe settles into the Sierra
+  Leone flag, and that flag zooms to fill the screen before the landing appears.
 - **Say:** “Everything you will see runs on this laptop. No external API, no
   cloud service, no account to create.”
-- **If asked about the photo:** the flag-waving crowd on the landing page and
-  the graduation scene on the sign-in page are the team's own photographs,
-  captioned “Students at Limkokwing University, Sierra Leone” and “Limkokwing
-  graduation”. The globe on the splash and the seal on the photo are the
-  owner's artwork. `docs/assets.md` lists where every image came from.
+- **If asked about the photo:** the flag-waving crowd in the landing hero and the
+  crowd strip above the sign-in form are the team's own photograph, captioned
+  “Limkokwing students · campus event” and “Limkokwing students”. The campus
+  inset is captioned “Campus, Freetown”, and the globe on the splash and the seal
+  on the hero are the owner's artwork. `docs/assets.md` lists where every image
+  came from.
 - **Click:** **Student** on the sign-in demo buttons. Land on the dashboard.
 
 ### 0:40 – 2:10 · Student (90 s)
 
-- **Dashboard:** point at the **Internship progress** card — placement, logbook,
-  both evaluations, site visit, report, publication. “One glance answers ‘where
-  am I up to?’.”
+- **Dashboard:** every role lands on a dark hero band in that role's accent
+  colour — a rotating flag-globe seal, a live count badge and the four to six
+  figures counting up as the page settles. “The dashboard is the same system
+  underneath, but it reads as designed for the person in front of it.”
+- **Internship progress:** point at the **Internship progress** card — placement,
+  logbook, both evaluations, site visit, report, publication. “One glance answers
+  ‘where am I up to?’.”
 - **Logbook (Form E):** open week 12. Show the **Daily record** table with the
   week total, then press **Save draft**. “The paper log book, kept.”
 - **Apply / Preferences:** open the five ranked choices. Move one up, show the
@@ -135,7 +141,7 @@ The sign-in page offers all six as one-click demo buttons, so no typing on stage
 
 ### 7:40 – 8:00 · Close (20 s)
 
-- **Say:** “Six roles, one schema, 33 tables, 130 routes and 287 logged test
+- **Say:** “Six roles, one schema, 33 tables, 130 routes and 293 logged test
   cases. It is honest about what it does not do: no external AI, no email
   gateway in this build, and accessibility is a stated gap, not a claim.”
 

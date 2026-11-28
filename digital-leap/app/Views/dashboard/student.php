@@ -13,21 +13,33 @@
 /** @var bool $prefsSubmitted */
 $approved = count(array_filter($entries, static fn (array $e): bool => in_array($e['status'], ['approved', 'mentor_reviewed'], true)));
 ?>
-<div class="page-head">
-    <div>
-        <h1>Welcome back, <?= e(explode(' ', (string) \Leap\Core\Auth::name())[0]) ?></h1>
-        <p><?= $placement ? 'You are on placement at ' . e($placement['org_name']) . '.' : 'Your placement is not active yet.' ?></p>
+<section class="dash-hero" data-accent="student">
+    <div class="dash-hero-main">
+        <p class="dash-hero-eyebrow"><span class="dash-hero-dot" aria-hidden="true"></span>Student workspace</p>
+        <h1>Welcome back, <em><?= e(explode(' ', (string) \Leap\Core\Auth::name())[0]) ?></em></h1>
+        <p class="dash-hero-lead"><?= $placement ? 'You are on placement at ' . e($placement['org_name']) . '. Keep the logbook current — your supervisor and mentor read it week by week.' : 'Your placement is not active yet. Upload your CV and rank your host organisations to get the process moving.' ?></p>
+        <div class="page-actions">
+            <?php if ($placement !== null && $nextWeek !== null): ?>
+                <a class="btn" href="<?= e(url('student/logbook/new')) ?>">New logbook entry</a>
+            <?php endif; ?>
+            <?php if ($placement === null): ?>
+                <a class="btn" href="<?= e(url('student/apply')) ?>">Apply for an internship</a>
+            <?php endif; ?>
+            <a class="btn btn-outline" href="<?= e(url('student/placement')) ?>">My placement</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <?php if ($placement !== null && $nextWeek !== null): ?>
-            <a class="btn" href="<?= e(url('student/logbook/new')) ?>">New logbook entry</a>
-        <?php endif; ?>
-        <?php if ($placement === null): ?>
-            <a class="btn" href="<?= e(url('student/apply')) ?>">Apply for an internship</a>
-        <?php endif; ?>
-        <a class="btn btn-outline" href="<?= e(url('student/placement')) ?>">My placement</a>
+    <div class="dash-hero-side" aria-hidden="true">
+        <span class="dash-hero-orbit">
+            <span class="dash-hero-seal">
+                <picture>
+                    <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                    <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="108" height="108" alt="" loading="lazy" decoding="async">
+                </picture>
+            </span>
+        </span>
+        <span class="dash-hero-badge"><strong><?= (int) $progress ?>%</strong><small>logbook</small></span>
     </div>
-</div>
+</section>
 
 <?php if ($student !== null && $placement === null): ?>
     <section class="card apply-banner" data-tour="tasks">
@@ -57,7 +69,7 @@ $approved = count(array_filter($entries, static fn (array $e): bool => in_array(
     </section>
 <?php endif; ?>
 
-<div class="grid grid-4">
+<div class="grid grid-4 dash-kpis" data-accent="student">
     <a class="card kpi kpi-link" href="<?= e(url('student/placement')) ?>" data-tour="kpis">
         <span class="kpi-label">Placement</span>
         <span class="kpi-value"><?= $placement ? e(ucfirst((string) $placement['status'])) : 'Pending' ?></span>

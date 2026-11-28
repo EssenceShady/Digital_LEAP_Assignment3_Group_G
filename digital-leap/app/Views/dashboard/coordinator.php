@@ -7,18 +7,30 @@
 /** @var array $applications */
 /** @var array $unassigned */
 ?>
-<div class="page-head">
-    <div>
+<section class="dash-hero" data-accent="coordinator">
+    <div class="dash-hero-main">
+        <p class="dash-hero-eyebrow"><span class="dash-hero-dot" aria-hidden="true"></span>Internship office · <?= e(date('Y')) ?></p>
         <h1>Coordinator dashboard</h1>
-        <p>Everything that needs a decision: applications, allocations, missing supervisors, overdue logbooks and grades.</p>
+        <p class="dash-hero-lead">Everything that needs a decision: applications, allocations, missing supervisors, overdue logbooks and grades.</p>
+        <div class="page-actions">
+            <a class="btn" href="<?= e(url('coordinator/applications')) ?>">Applications</a>
+            <a class="btn btn-outline" href="<?= e(url('coordinator/grades')) ?>">Grade sheet</a>
+        </div>
     </div>
-    <div class="page-actions">
-        <a class="btn" href="<?= e(url('coordinator/applications')) ?>">Applications</a>
-        <a class="btn btn-outline" href="<?= e(url('coordinator/grades')) ?>">Grade sheet</a>
+    <div class="dash-hero-side" aria-hidden="true">
+        <span class="dash-hero-orbit">
+            <span class="dash-hero-seal">
+                <picture>
+                    <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                    <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="108" height="108" alt="" loading="lazy" decoding="async">
+                </picture>
+            </span>
+        </span>
+        <span class="dash-hero-badge"><strong><?= (int) $pendingApplications ?></strong><small>to review</small></span>
     </div>
-</div>
+</section>
 
-<div class="grid grid-3">
+<div class="grid grid-3 dash-kpis" data-accent="coordinator">
     <a class="card kpi kpi-link" href="<?= e(url('coordinator/applications')) ?>" data-tour="kpis">
         <span class="kpi-label">Applications to review</span>
         <span class="kpi-value"><?= $pendingApplications ?></span>

@@ -9,7 +9,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
 ?>
 <header class="home-nav">
     <a class="home-brand" href="<?= e(url('')) ?>">
-        <img src="<?= e(asset('img/leap-wordmark-ink.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
+        <img src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
         <span>Digital LEAP<small>Internship management</small></span>
     </a>
     <nav class="home-links" aria-label="On this page">
@@ -20,47 +20,55 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
         <a href="#evidence">Evidence</a>
     </nav>
     <div class="home-actions">
-        <a class="btn btn-quiet" href="<?= e(url('login')) ?>">Sign in</a>
-        <a class="btn btn-gold" href="<?= e(url('register')) ?>">Create account</a>
+        <a class="btn btn-ghost-light" href="<?= e(url('login')) ?>">Sign in</a>
+        <a class="btn btn-lime" href="<?= e(url('register')) ?>">Create account</a>
     </div>
 </header>
 
 <section class="home-hero">
     <div class="home-hero-copy">
-        <p class="home-kicker">Limkokwing University · Sierra Leone</p>
-        <h1>Every internship, from first application to published result.</h1>
+        <p class="home-kicker"><span class="home-kicker-dot" aria-hidden="true"></span>Limkokwing University · Sierra Leone</p>
+        <h1>Every internship, <em>from first application</em> to published result.</h1>
         <p class="home-lead">One workspace for the whole internship: students apply and rank hosts, supervisors review weekly logbooks, mentors assess, and the office publishes a mark built from evidence. DIVA, the assistant inside the system, knows the page you are on and tells you what to do next.</p>
         <div class="home-cta">
-            <a class="btn btn-gold" href="<?= e(url('login')) ?>">Explore the demo</a>
-            <a class="btn btn-outline" href="<?= e(url('register')) ?>">Register as a student</a>
+            <a class="btn btn-lime" href="<?= e(url('login')) ?>">Explore the demo</a>
+            <a class="btn btn-ghost-light" href="<?= e(url('register')) ?>">Register as a student</a>
         </div>
+        <dl class="home-proof">
+            <div><dt>Roles</dt><dd><?= $roleCount ?></dd></div>
+            <div><dt>Settings</dt><dd><?= $permissionCount ?> permissions</dd></div>
+            <div><dt>Tables</dt><dd><?= $tableCount ?></dd></div>
+            <div><dt>Hosts</dt><dd><?= $hostCount ?> active</dd></div>
+        </dl>
     </div>
 
-    <figure class="home-stage">
-        <div class="home-stage-frame">
+    <div class="home-hero-visual">
+        <figure class="home-hero-lead">
             <picture>
-                <source media="(max-width: 768px)" srcset="<?= e(asset('img/campus-flags-960.jpg')) ?>">
-                <img class="home-stage-photo" src="<?= e(asset('img/campus-flags.jpg')) ?>" width="1320" height="741"
-                     srcset="<?= e(asset('img/campus-flags-960.jpg')) ?> 960w, <?= e(asset('img/campus-flags.jpg')) ?> 1320w"
-                     sizes="(max-width: 768px) calc(100vw - 28px), (max-width: 1300px) calc(100vw - 72px), 1168px"
-                     alt="Limkokwing students in dark shirts and suits waving Sierra Leone flags in front of the university building."
+                <source type="image/webp" srcset="<?= e(asset('img/hero-crowd-sm.webp')) ?> 414w, <?= e(asset('img/hero-crowd.webp')) ?> 828w" sizes="(max-width: 720px) 94vw, 46vw">
+                <img src="<?= e(asset('img/hero-crowd.jpg')) ?>" srcset="<?= e(asset('img/hero-crowd-sm.jpg')) ?> 414w, <?= e(asset('img/hero-crowd.jpg')) ?> 828w" sizes="(max-width: 720px) 94vw, 46vw" width="828" height="540"
+                     alt="A packed crowd of Limkokwing students in dark clothing celebrating together on campus."
                      decoding="async" fetchpriority="high">
             </picture>
-            <span class="home-stage-sheen" aria-hidden="true"></span>
-        </div>
-        <picture class="home-stage-seal">
-            <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
-            <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" aria-hidden="true" decoding="async">
-        </picture>
-        <figcaption class="home-stage-caption">Students at Limkokwing University, Sierra Leone</figcaption>
-    </figure>
-
-    <dl class="home-proof">
-        <div><dt>Roles</dt><dd><?= $roleCount ?></dd></div>
-        <div><dt>Settings</dt><dd><?= $permissionCount ?> permissions</dd></div>
-        <div><dt>Tables</dt><dd><?= $tableCount ?></dd></div>
-        <div><dt>Hosts</dt><dd><?= $hostCount ?> active</dd></div>
-    </dl>
+            <figcaption>Limkokwing students · campus event</figcaption>
+        </figure>
+        <figure class="home-hero-side">
+            <picture>
+                <source type="image/webp" srcset="<?= e(asset('img/campus-wall-sm.webp')) ?> 269w, <?= e(asset('img/campus-wall.webp')) ?> 537w" sizes="(max-width: 720px) 44vw, 20vw">
+                <img src="<?= e(asset('img/campus-wall.png')) ?>" width="537" height="561"
+                     alt="The Limkokwing University of Creative Technology building in Sierra Leone."
+                     decoding="async">
+            </picture>
+            <figcaption>Campus, Freetown</figcaption>
+        </figure>
+        <span class="home-hero-seal" aria-hidden="true">
+            <picture>
+                <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
+            </picture>
+        </span>
+        <span class="home-hero-stamp">Est. 2001 · Freetown</span>
+    </div>
 </section>
 
 <section class="home-trust" aria-label="System qualities">
@@ -141,6 +149,17 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
         <h2>One record from application to transcript.</h2>
         <p>The same placement record follows the student through every stage, so nobody retypes a name, a date or a mark.</p>
     </div>
+
+    <figure class="home-band" data-reveal>
+        <picture>
+            <source type="image/webp" srcset="<?= e(asset('img/internship-table-sm.webp')) ?> 340w, <?= e(asset('img/internship-table.webp')) ?> 679w" sizes="(max-width: 900px) 92vw, 58vw">
+            <img src="<?= e(asset('img/internship-table.jpg')) ?>" srcset="<?= e(asset('img/internship-table-sm.jpg')) ?> 340w, <?= e(asset('img/internship-table.jpg')) ?> 679w" sizes="(max-width: 900px) 92vw, 58vw" width="679" height="452"
+                 alt="Limkokwing students reviewing certificates and placement documents together at a table."
+                 loading="lazy" decoding="async">
+        </picture>
+        <figcaption><span>In practice</span>Students and supervisors review the same evidence, on one record.</figcaption>
+    </figure>
+
     <ol class="home-steps">
         <li data-reveal>
             <span class="home-step-no">01</span>
@@ -180,7 +199,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
             <li>Works offline from the guidebook. No cloud service, no API key, no data leaving the campus.</li>
             <li>Points to the action, not just the rule: “Open Logbook → New entry”.</li>
         </ul>
-        <a class="btn btn-outline" href="<?= e(url('login')) ?>">Talk to DIVA in the demo</a>
+        <a class="btn btn-ghost-light" href="<?= e(url('login')) ?>">Talk to DIVA in the demo</a>
     </div>
     <div class="home-chat" aria-hidden="true">
         <div class="home-chat-head">
@@ -242,33 +261,53 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
 </section>
 
 <section class="home-evidence" id="evidence" data-reveal>
-    <div class="home-evidence-copy">
+    <figure class="home-evidence-photo">
+        <picture>
+            <source type="image/webp" srcset="<?= e(asset('img/board-members-sm.webp')) ?> 540w, <?= e(asset('img/board-members.webp')) ?> 1080w" sizes="(max-width: 900px) 92vw, 46vw">
+            <img src="<?= e(asset('img/board-members.jpg')) ?>" srcset="<?= e(asset('img/board-members-sm.jpg')) ?> 540w, <?= e(asset('img/board-members.jpg')) ?> 1080w" sizes="(max-width: 900px) 92vw, 46vw" width="1080" height="565"
+                 alt="Limkokwing board members standing in front of a wall of national flags and United Nations panels."
+                 loading="lazy" decoding="async">
+        </picture>
+        <figcaption><span>Governance</span>Programmes reviewed against national and international benchmarks.</figcaption>
+    </figure>
+    <div class="home-evidence-body">
         <p class="home-kicker">Built for the way internships actually run</p>
         <h2>A grade you can defend.</h2>
         <p>Every submit, review, return, allocation and publication is written to an audit trail with the named user and the time. If a mark is questioned, the evidence behind it is one click away.</p>
+        <dl class="home-facts">
+            <div><dt>Password storage</dt><dd>bcrypt</dd></div>
+            <div><dt>Database access</dt><dd>Prepared statements</dd></div>
+            <div><dt>Audit trail</dt><dd>Append-only</dd></div>
+            <div><dt>External access</dt><dd>Single-use links</dd></div>
+            <div><dt>Hosting</dt><dd>XAMPP, offline</dd></div>
+            <div><dt>Interface</dt><dd>Mobile first</dd></div>
+            <div><dt>Standards</dt><dd>SQL, HTML5, CSS3</dd></div>
+            <div><dt>Licence</dt><dd>MIT</dd></div>
+        </dl>
     </div>
-    <dl class="home-facts">
-        <div><dt>Password storage</dt><dd>bcrypt</dd></div>
-        <div><dt>Database access</dt><dd>Prepared statements</dd></div>
-        <div><dt>Audit trail</dt><dd>Append-only</dd></div>
-        <div><dt>External access</dt><dd>Single-use links</dd></div>
-        <div><dt>Hosting</dt><dd>XAMPP, offline</dd></div>
-        <div><dt>Interface</dt><dd>Mobile first</dd></div>
-        <div><dt>Standards</dt><dd>SQL, HTML5, CSS3</dd></div>
-        <div><dt>Licence</dt><dd>MIT</dd></div>
-    </dl>
 </section>
 
 <section class="home-cta-band" data-reveal>
-    <p class="home-kicker">Try the demonstration</p>
-    <h2>Pick a role. See the real workflow.</h2>
-    <p>Six demo accounts open the same sample cohort — students, placements, logbooks, visits and marks — from a different point of view.</p>
-    <div class="home-role-chips">
-        <span>Student</span><span>Supervisor</span><span>Mentor</span><span>Coordinator</span><span>Management</span><span>Administrator</span>
+    <div class="home-cta-copy">
+        <p class="home-kicker">Try the demonstration</p>
+        <h2>Pick a role.<br>See the real workflow.</h2>
+        <p>Six demo accounts open the same sample cohort — students, placements, logbooks, visits and marks — from a different point of view.</p>
+        <div class="home-role-chips">
+            <span>Student</span><span>Supervisor</span><span>Mentor</span><span>Coordinator</span><span>Management</span><span>Administrator</span>
+        </div>
+        <div class="home-cta">
+            <a class="btn btn-dark" href="<?= e(url('login')) ?>">Open the demo sign-in</a>
+            <a class="btn btn-outline-dark" href="<?= e(url('register')) ?>">Create a student account</a>
+        </div>
+        <p class="home-fineprint">Seeded sample data, reset-ready. Credentials are listed on the sign-in screen and no external service is required.</p>
     </div>
-    <div class="home-cta">
-        <a class="btn btn-gold" href="<?= e(url('login')) ?>">Open the demo sign-in</a>
-        <a class="btn btn-ghost-light" href="<?= e(url('register')) ?>">Create a student account</a>
-    </div>
-    <p class="home-fineprint">Seeded sample data, reset-ready. Credentials are listed on the sign-in screen and no external service is required.</p>
+    <figure class="home-cta-poster">
+        <picture>
+            <source type="image/webp" srcset="<?= e(asset('img/demo-poster-sm.webp')) ?> 248w, <?= e(asset('img/demo-poster.webp')) ?> 495w" sizes="(max-width: 720px) 66vw, 26vw">
+            <img src="<?= e(asset('img/demo-poster.jpg')) ?>" srcset="<?= e(asset('img/demo-poster-sm.jpg')) ?> 248w, <?= e(asset('img/demo-poster.jpg')) ?> 495w" sizes="(max-width: 720px) 66vw, 26vw" width="495" height="620"
+                 alt="Limkokwing end-of-semester Demo Week poster in black and lime."
+                 loading="lazy" decoding="async">
+        </picture>
+        <figcaption>End of Semester Demo Week</figcaption>
+    </figure>
 </section>

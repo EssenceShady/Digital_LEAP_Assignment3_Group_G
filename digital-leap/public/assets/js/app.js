@@ -554,6 +554,53 @@
         });
     }
 
+    function initDashHero() {
+        var hero = document.querySelector('.dash-hero');
+        if (!hero) { return; }
+        if (document.documentElement.getAttribute('data-reduce-motion') === 'on') { return; }
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) { return; }
+        hero.addEventListener('pointermove', function (event) {
+            var box = hero.getBoundingClientRect();
+            if (!box.width || !box.height) { return; }
+            hero.style.setProperty('--mx', ((event.clientX - box.left) / box.width * 100).toFixed(1) + '%');
+            hero.style.setProperty('--my', ((event.clientY - box.top) / box.height * 100).toFixed(1) + '%');
+        });
+    }
+
+    function initDashCount() {
+        var values = document.querySelectorAll('.dash-kpis .kpi-value');
+        if (!values.length) { return; }
+        if (document.documentElement.getAttribute('data-reduce-motion') === 'on') { return; }
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+        values.forEach(function (node) {
+            var text = (node.textContent || '').trim();
+            /* Keep any leading word ("Week ") and trailing mark ("%") intact. */
+            var match = /^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(text);
+            if (!match) { return; }
+            var target = parseFloat(match[2].replace(/,/g, ''));
+            if (!isFinite(target) || target <= 0) { return; }
+            var decimals = (match[2].split('.')[1] || '').length;
+            var grouped = match[2].indexOf(',') !== -1;
+            var start = null;
+            function frame(now) {
+                if (start === null) { start = now; }
+                var progress = Math.min(1, (now - start) / 850);
+                var eased = 1 - Math.pow(1 - progress, 3);
+                var current = target * eased;
+                var shown = decimals
+                    ? current.toFixed(decimals)
+                    : (grouped ? Math.round(current).toLocaleString('en-US') : String(Math.round(current)));
+                node.textContent = match[1] + shown + match[3];
+                if (progress < 1) {
+                    window.requestAnimationFrame(frame);
+                } else {
+                    node.textContent = text;
+                }
+            }
+            window.requestAnimationFrame(frame);
+        });
+    }
+
     function initComments() {
         var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var banner = document.querySelector('[data-reply-banner]');
@@ -1778,6 +1825,8 @@
         initLoading();
         initPrint();
         initBars();
+        initDashHero();
+        initDashCount();
         initComments();
         initDiva();
         initDivaShortcut();
