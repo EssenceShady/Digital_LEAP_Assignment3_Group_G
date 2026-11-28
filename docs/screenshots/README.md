@@ -78,7 +78,7 @@ DIVA composer, and the guided tour at its **Feedback has a home** step. Naming
 is `phase9-<what>-<width>.png`; the files drop the prefix inside the folder
 itself. `phase9/signin-390.png` predates the owner's request to restore the
 supplied photograph and the 28 November restyle, so use
-`phase13/signin-390.png` for anything current. The phase 10 sign-in rows below
+`phase14/signin-390.png` for anything current. The phase 10 sign-in rows below
 are the 25 November state and are kept as history.
 
 ## Phase 10 captures (25 November 2026)
@@ -175,4 +175,20 @@ splash, the rebuilt landing and sign-in pages, and the six role dashboards.
 
 Captured in headless Chrome at 1440 × 1000 and 390 × 844 with cleared cookies
 between roles. Each session signed in through the demo buttons on the seeded
-database. The full run is TC-288 to TC-294 in `docs/test-log.md`.
+database. The full run is TC-288 to TC-295 in `docs/test-log.md`.
+
+## Phase 14 captures (28 November 2026)
+
+Four files in `phase14/` record the demo student account replacement. The
+seeded student row is now **Alie Kross** (`alie.kross@leap.edu.sl`), so the
+phase 13 sign-in captures, which still show the previous demo name, are history.
+
+| File | Shows |
+| --- | --- |
+| `signin-1440.png` | The sign-in page at 1440 with the Student demo button carrying `alie.kross@leap.edu.sl` |
+| `signin-390.png` | The same page on a 390 × 844 phone at DPR 2, one demo card per row |
+| `dashboard-1440.png` | The student dashboard after the one-click sign-in: **Welcome back, Alie**, 92 % logbook, placement at Bright Future Mining |
+| `profile-1440.png` | **Account and security** showing Alie Kross, `alie.kross@leap.edu.sl`, registration 905005601 and the programme badge |
+
+Captured in headless Chrome from the running application on the seeded database;
+the install prompt was dismissed before each frame. The full case is TC-295.

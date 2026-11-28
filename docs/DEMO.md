@@ -16,7 +16,7 @@ a page and the thing on screen that proves the point.
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Student | mohamedalie247@gmail.com | Student@1234 |
+| Student | alie.kross@leap.edu.sl | Student@1234 |
 | Host supervisor | supervisor@brightfuture.sl | Super@1234 |
 | Academic mentor | deborahjulietmoiforay@gmail.com | Mentor@1234 |
 | Coordinator | bayohmusa001@gmail.com | Musa@2026 |
@@ -83,13 +83,13 @@ The sign-in page offers all six as one-click demo buttons, so no typing on stage
 ### 3:05 – 3:50 · Academic mentor (45 s)
 
 - Sign in as mentor.
-- **Students:** search `Mohamed`, status *Active* — one row remains. “The
+- **Students:** search `Kross`, status *Active* — one row remains. “The
   organisation list only holds organisations this mentor is placed with.”
 - **Visits:** show one completed and two scheduled, filtered by date range. Each
   row carries its GPS proof — **Site verified** with the distance, or **Not
   checked in** while a physical visit is still pending. “A physical visit cannot
   be completed until the mentor checks in at the site, within 500 m of the pin.”
-- **Report assessment (Form C):** open Mohamed's report and show the assessment
+- **Report assessment (Form C):** open Alie's report and show the assessment
   criteria; **Mentor evaluation** is advisory and carries no marks.
 
 ### 3:50 – 5:20 · Coordinator (90 s)
@@ -141,7 +141,7 @@ The sign-in page offers all six as one-click demo buttons, so no typing on stage
 
 ### 7:40 – 8:00 · Close (20 s)
 
-- **Say:** “Six roles, one schema, 33 tables, 130 routes and 293 logged test
+- **Say:** “Six roles, one schema, 33 tables, 130 routes and 295 logged test
   cases. It is honest about what it does not do: no external AI, no email
   gateway in this build, and accessibility is a stated gap, not a claim.”
 

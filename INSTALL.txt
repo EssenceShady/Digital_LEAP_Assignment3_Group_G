@@ -123,7 +123,7 @@ All accounts are seeded and active. Passwords are case-sensitive.
   Second mentor             Samuel Kposowa                mentor2@leap.edu.sl              Mentor@1234
   Host supervisor           Joseph Kargbo                 supervisor@brightfuture.sl       Super@1234
   Second supervisor         Hawa Sesay                    supervisor@sierratelecom.sl      Super@1234
-  Student                   Mohamed Alie Kamara           mohamedalie247@gmail.com         Student@1234
+  Student                   Alie Kross                    alie.kross@leap.edu.sl           Student@1234
   Other students            Aisha Koroma                  aisha.koroma@leap.edu.sl         Student@1234
                             Ibrahim Sesay                 ibrahim.sesay@leap.edu.sl        Student@1234
                             Maria Kamara                  maria.kamara@leap.edu.sl         Student@1234
@@ -136,7 +136,7 @@ workflow can be demonstrated without data entry. The final mark is out
 of 200: Practical Internship 100 (logbook 50, Form D 40, student self
 evaluation 10) + Internship Report 75 + Career Fair 25. The
 current-year placements have no mark until the coordinator computes
-one from the completed components; mohamedalie247@gmail.com has a
+one from the completed components; alie.kross@leap.edu.sl has a
 submitted self evaluation and forms part of that demo.
 
 ===============================================================

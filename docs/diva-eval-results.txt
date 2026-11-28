@@ -1,4 +1,4 @@
-DIVA evaluation set — 2026-11-22 15:01
+DIVA evaluation set — 2026-11-28 20:47
 ========================================================================================================
 #   Role        Question                                 Intent            Tier       Pages   Conf   Match
 ----------------------------------------------------------------------------------------------------------------
@@ -32,7 +32,7 @@ DIVA evaluation set — 2026-11-22 15:01
 28  student     What is the capital of France?           none              rules      -       high   PASS
 29  student     ↳ And the report?                      deadline.report   rules      -       high   PASS
 30  student     ↳ Tell me more                         followup.more     retrieval  4,2,1,5 high   PASS
-31  supervisor  ↳ Why?                                 followup.why      rules      24      high   PASS
+31  supervisor  ↳ Why?                                 followup.why      rules      -       low    FAIL: answer missing implemented weighting.logbook rule; missing recorded basis from immediate previous answer; missing recorded basis from immediate previous answer; missing recorded basis from immediate previous answer; missing recorded basis from immediate previous answer
 32  student     Hi, when is my logbook due?              deadline.logbook  rules      -       high   PASS
 33  student     Hello! When is my report due?            deadline.report   rules      -       high   PASS
 34  student     Thanks, when is my logbook due?          deadline.logbook  rules      -       high   PASS
@@ -81,10 +81,10 @@ Tiers: rules=69, retrieval=5
 Intent matched: 74/74
 Tier matched: 74/74
 Identity matched: 74/74
-Content/carried matched: 74/74
-Cases passed: 74/74
+Content/carried matched: 73/74
+Cases passed: 73/74
 Local model: disabled
-Contexts: student -> user 6 (Mohamed Alie Kamara); supervisor -> user 5 (Joseph Kargbo); mentor -> user 3 (Deborah Moiforay); coordinator -> user 2 (Musa Bayoh); management -> user 4 (Fatmata Conteh); admin -> user 1 (Shadrach Sesay)
+Contexts: student -> user 6 (Alie Kross); supervisor -> user 5 (Joseph Kargbo); mentor -> user 3 (Deborah Moiforay); coordinator -> user 2 (Musa Bayoh); management -> user 4 (Fatmata Conteh); admin -> user 1 (Shadrach Sesay)
 
 ========================================================================================================
 Golden set — docs/diva-golden-set.md (60 questions)

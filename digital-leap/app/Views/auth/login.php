@@ -28,7 +28,7 @@
         <div class="demo-grid">
             <?php
             $demos = [
-                ['Student', 'mohamedalie247@gmail.com', 'Student@1234', 'Logbook, placement and results'],
+                ['Student', 'alie.kross@leap.edu.sl', 'Student@1234', 'Logbook, placement and results'],
                 ['Supervisor', 'supervisor@brightfuture.sl', 'Super@1234', 'Review and evaluate'],
                 ['Mentor', 'deborahjulietmoiforay@gmail.com', 'Mentor@1234', 'Students, visits and reports'],
                 ['Coordinator', 'bayohmusa001@gmail.com', 'Musa@2026', 'Allocations, grades and visits'],
