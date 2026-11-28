@@ -890,6 +890,7 @@
             objectUrl: null, lastFocus: null
         };
         var appliedFile = null;
+        var appliedBlob = null;
         var previewUrl = null;
 
         function dims() {
@@ -973,6 +974,7 @@
 
         function updatePreview(blob) {
             if (!avatar) { return; }
+            appliedBlob = blob;
             if (previewUrl && window.URL) { window.URL.revokeObjectURL(previewUrl); }
             previewUrl = window.URL && window.URL.createObjectURL ? window.URL.createObjectURL(blob) : '';
             var current = avatar.querySelector('[data-avatar-current]');
@@ -999,6 +1001,8 @@
         }
 
         function fail(message) {
+            appliedFile = null;
+            if (saveButton) { saveButton.disabled = true; }
             if (hint) {
                 hint.textContent = message;
                 hint.classList.add('error');
@@ -1078,6 +1082,42 @@
             }
             openEditor(file);
         });
+
+        if (avatar) {
+            avatar.addEventListener('click', function () {
+                var current = avatar.querySelector('[data-avatar-current]');
+                if (!current || !current.getAttribute('src')) {
+                    input.click();
+                    return;
+                }
+                if (/^blob:/i.test(current.src) && appliedBlob) {
+                    openEditor(new File([appliedBlob], 'profile-photo.jpg', { type: 'image/jpeg' }));
+                    return;
+                }
+                avatar.setAttribute('aria-busy', 'true');
+                if (hint) {
+                    hint.textContent = 'Opening photo editor…';
+                    hint.classList.remove('error');
+                }
+                fetch(current.currentSrc || current.src)
+                    .then(function (response) {
+                        if (!response.ok) { throw new Error('Photo request failed'); }
+                        return response.blob();
+                    })
+                    .then(function (blob) {
+                        var type = /^image\/(jpeg|png|webp)$/i.test(blob.type) ? blob.type : 'image/jpeg';
+                        var ext = type === 'image/png' ? 'png' : type === 'image/webp' ? 'webp' : 'jpg';
+                        var file = new File([blob], 'profile-photo.' + ext, { type: type });
+                        openEditor(file);
+                    })
+                    .catch(function () {
+                        fail('Your current photo could not be opened. Choose a photo instead.');
+                    })
+                    .then(function () {
+                        avatar.removeAttribute('aria-busy');
+                    });
+            });
+        }
 
         if (zoomInput) {
             zoomInput.addEventListener('input', function () {

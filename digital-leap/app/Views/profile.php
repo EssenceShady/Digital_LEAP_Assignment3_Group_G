@@ -19,7 +19,7 @@ $initialTab = !empty($mustChangePassword) ? 'security' : 'account';
 <section class="account-identity card">
     <form method="post" action="<?= e(url('profile/avatar')) ?>" enctype="multipart/form-data" class="account-photo-form" data-avatar-form>
         <?= csrf_field() ?>
-        <label class="account-avatar" for="avatar-input" aria-label="Choose a new profile photo">
+        <button class="account-avatar" type="button" aria-label="View or adjust your profile photo" data-avatar-edit>
             <?php if ($avatarUrl !== null): ?>
                 <img src="<?= e($avatarUrl) ?>" alt="Your profile photo" data-avatar-current>
             <?php else: ?>
@@ -29,7 +29,7 @@ $initialTab = !empty($mustChangePassword) ? 'security' : 'account';
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4Z"/><circle cx="12" cy="13" r="3.2"/></svg>
                 <span>Edit</span>
             </span>
-        </label>
+        </button>
         <input class="sr-only" type="file" id="avatar-input" name="avatar" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" data-avatar-input>
         <div class="account-photo-copy">
             <strong data-avatar-title><?= $avatarUrl !== null ? 'Profile photo' : 'Add a profile photo' ?></strong>

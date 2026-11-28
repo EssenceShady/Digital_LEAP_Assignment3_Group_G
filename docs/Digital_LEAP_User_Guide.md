@@ -148,12 +148,12 @@ the sign-in notes. The tab you were last on survives a reload, because the addre
 (`#account` or `#security`), and the tab row is fully keyboard operable — arrow keys, Home
 and End move between the two.
 
-**Profile photo.** Choose **Choose photo**, or click the circle, and the browser asks for a
-JPG, PNG or WebP image up to 8 MB. Before anything is sent, a round editor opens over the
-page: drag the picture to frame it, use the zoom slider or the − and + buttons to scale it
-between 100 % and 300 %, or nudge it with the arrow keys. The square is saved as a JPEG and
-clipped to a circle wherever it appears, so the framing you choose here is the framing every
-screen shows. **Use this photo** fills the
+**Profile photo.** Click **Edit** on the circle to open your current photo in the round
+editor, or choose **Choose photo** to start with a different JPG, PNG or WebP image up to
+8 MB. Nothing is sent when the editor opens. Drag the picture to frame it, use the zoom
+slider or the − and + buttons to scale it between 100 % and 300 %, or nudge it with the
+arrow keys. The square is saved as a JPEG and clipped to a circle wherever it appears, so
+the framing you choose here is the framing every screen shows. **Use this photo** fills the
 preview and **Save photo** uploads it; **Cancel** keeps the old one. **Remove** puts your
 initials back. A photo is served only to
 someone who could already see that person in the product — yourself, staff with directory
