@@ -18,22 +18,19 @@
 
     var calm = root.getAttribute('data-reduce-motion') === 'on'
         || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    // The flag globe turns while the wordmark and progress line settle in;
-    // the overlay then fades. Reduced motion skips the spin and the wait.
+    // splash-globe.js announces 'leap:globe' once the first globe frame is on
+    // screen. The five seconds run from that moment, so a slow phone still
+    // gets the full hold instead of watching an empty stage; the ceiling stops
+    // a very slow build from trapping the workspace, and the no-globe timer
+    // below closes the splash if the globe never arrives at all.
     var MIN = calm ? 600 : 5000;
-    var MAX = calm ? 1600 : 5600;
+    var MAX = calm ? 1600 : 6500;
     var started = Date.now();
-    var finished = false;
     var leaving = false;
+    var anchor = 0;
 
     root.classList.add('leap-booting');
     try { window.sessionStorage.setItem(KEY, '1'); } catch (error) { /* no storage */ }
-
-    function finish() {
-        if (finished) { return; }
-        finished = true;
-        window.setTimeout(leave, Math.max(0, MIN - (Date.now() - started)));
-    }
 
     function leave() {
         if (leaving) { return; }
@@ -47,10 +44,16 @@
         }, calm ? 0 : 500);
     }
 
-    if (document.readyState === 'complete') {
-        finish();
-    } else {
-        window.addEventListener('load', finish, { once: true });
-        window.setTimeout(finish, MAX);
-    }
-})();
+    document.addEventListener('leap:globe', function () {
+        if (anchor) { return; }
+        anchor = Date.now();
+        var wait = Math.min(MIN, Math.max(1200, 9000 - (anchor - started)));
+        window.setTimeout(leave, wait);
+    }, { once: true });
+
+    window.setTimeout(function () {
+        if (anchor) { return; }
+        anchor = Date.now();
+        leave();
+    }, MAX);
+}());

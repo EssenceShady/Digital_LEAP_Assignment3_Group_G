@@ -232,3 +232,68 @@ the page. Captured in headless Chrome against the seeded demo database.
 | `diva-page-390.png` | The DIVA page on a 390 phone scrolled to its end |
 
 The full run is TC-304 to TC-308 in `docs/test-log.md`.
+
+## Phase 17 captures (29 November 2026)
+
+Four files in `phase17/` record the globe startup pass. The globe itself is
+unchanged; the captures show the held stage at each layout width with the sharp
+frame on screen. Captured in headless Chrome against the seeded demo database.
+
+| File | Shows |
+| --- | --- |
+| `globe-held-1440.png` | The full stage at 1440 during the hold: flag patchwork, frameless lockup, six chips, **DRAG TO EXPLORE**, wordmark and **PREPARING YOUR WORKSPACE** |
+| `globe-held-768.png` | The same stage at 768 × 1024, globe centred, no horizontal scrollbar |
+| `globe-held-390.png` | The phone stage at 390 × 844 with the lockup still legible |
+| `globe-held-360.png` | The narrowest stage at 360 × 740, chips clipped at the edges as designed |
+
+The full run is TC-309 to TC-313 in `docs/test-log.md`.
+
+## Phase 18 captures (29 November 2026)
+
+Ten files in `phase18/` record the chip-drift and landing-context pass. The
+chip captures are two samples 1.4 s apart; the chips keep their places but have
+shifted by a few pixels, which is the drift. The landing captures show the new
+copy at each width, with the install prompt visible because each run used a
+fresh browser profile. The DIVA capture is the signed-in page.
+
+| File | Shows |
+| --- | --- |
+| `chips-1440-a.png` | The held splash at 1440, first drift sample: all eight chips around the globe |
+| `chips-1440-b.png` | The same stage 1.4 s later, every chip a few pixels from its first position |
+| `chips-390-a.png` | The phone splash at 390 × 844, the four visible chips mid-drift |
+| `landing-1440-hero.png` | The landing hero at 1440 with the rewritten lead and the **Installs to the phone · runs offline** strip |
+| `landing-1440-diva.png` | The DIVA section at 1440: new kicker, the quiet byline under the body, and the chat mock |
+| `landing-1440-evidence.png` | The evidence grid at 1440, including **Mobile first, installable** |
+| `landing-768-hero.png` | The hero at 768 × 1024 |
+| `landing-390-hero.png` | The hero at 390 × 844 with the full lead wrapping cleanly |
+| `landing-390-diva.png` | The DIVA section at 390 × 844 |
+| `diva-credit-page-1440.png` | The signed-in DIVA page at 1440 with the matching **A separate module** credit card in the sidebar |
+
+The full run is TC-314 to TC-319 in `docs/test-log.md`.
+
+## Phase 19 captures (29 November 2026)
+
+Fifteen files in `phase19/` record the chip-clearance, message-thread,
+phone-guidebook and landing-DIVA pass. Chips are two samples 1.4 s apart on the
+same held splash; the install banner and the floating DIVA button appear in most
+signed-in captures because each run used a fresh browser profile.
+
+| File | Shows |
+| --- | --- |
+| `chips-1440-a.png` | The held splash at 1440 after the clearance pass: all eight chips outside the sphere's ring, first drift sample |
+| `chips-1440-b.png` | The same stage 1.4 s later, every chip a few pixels from its first position |
+| `chips-768-a.png` | The stage at 768 × 1024, eight chips, no overlap |
+| `chips-390-a.png` | The phone stage at 390 × 844 with the four visible chips clear of the globe |
+| `thread-1440.png` | The messages conversation at 1440 filling the window: grouped turn, larger bubbles, composer with the audit note under it |
+| `thread-768.png` | The same conversation at 768 × 1024 |
+| `thread-390.png` | The phone conversation at 390 × 844 with the sticky composer |
+| `list-1440.png` | The guidebook page at 1440: each row's **Open in PDF** |
+| `list-768.png` | The same list at 768, rows now carrying **Read page** |
+| `list-390.png` | The phone list at 390 with **Read page** on every row |
+| `reader-1440.png` | The in-app reader at 1440 showing page 7 of 25 with the pager |
+| `reader-390.png` | The phone reader at 390: page 7 as printed, with **Page 6** and **Page 8** |
+| `diva-source-390.png` | DIVA's text page at 390, whose PDF link is replaced by **Open page 7 as printed** |
+| `landing-diva-1440.png` | The DIVA section at 1440 with the LEAP-role copy and no byline |
+| `landing-diva-390.png` | The same section at 390 × 844 |
+
+The full run is TC-320 to TC-324 in `docs/test-log.md`.

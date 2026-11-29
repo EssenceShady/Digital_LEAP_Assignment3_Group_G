@@ -39,6 +39,7 @@ foreach ($members as $member) {
         <?php if ($messages === []): ?>
             <div class="empty"><strong>Nothing said yet</strong>Write the first message below. Everything here stays inside the placement record.</div>
         <?php endif; ?>
+        <?php $prevSender = null; ?>
         <?php foreach ($messages as $m): ?>
             <?php
             $isSystem = $m['kind'] === 'system';
@@ -48,18 +49,24 @@ foreach ($members as $member) {
             $sender = trim((string) ($m['first_name'] ?? '') . ' ' . (string) ($m['last_name'] ?? ''));
             ?>
             <?php if ($isSystem): ?>
+                <?php $prevSender = null; ?>
                 <div class="chat-system" id="m-<?= (int) $m['message_id'] ?>">
                     <span><?= e($m['body']) ?></span>
                     <time datetime="<?= e($m['created_at']) ?>"><?= e(fmt_dt($m['created_at'])) ?></time>
                 </div>
             <?php else: ?>
-                <article class="chat-msg<?= $isMine ? ' is-mine' : '' ?>" id="m-<?= (int) $m['message_id'] ?>">
+                <?php $follow = $senderId === $prevSender; $prevSender = $senderId; ?>
+                <article class="chat-msg<?= $isMine ? ' is-mine' : '' ?><?= $follow ? ' is-follow' : '' ?>" id="m-<?= (int) $m['message_id'] ?>">
                     <?php $avatar = avatar_html(['user_id' => $senderId, 'first_name' => (string) ($m['first_name'] ?? ''), 'last_name' => (string) ($m['last_name'] ?? '')], 'chat-avatar'); ?>
                     <?php if ($senderId > 0): ?><a class="chat-avatar-link" href="<?= e(url('person', ['id' => $senderId])) ?>" aria-label="View <?= e($sender !== '' ? $sender : 'member') ?> profile"><?= $avatar ?></a><?php else: ?><?= $avatar ?><?php endif; ?>
                     <div class="chat-bubble">
                         <div class="chat-meta">
-                            <strong><?php if ($senderId > 0): ?><a class="chat-author" href="<?= e(url('person', ['id' => $senderId])) ?>"><?= e($sender !== '' ? $sender : 'Former user') ?></a><?php else: ?><?= e($sender !== '' ? $sender : 'Former user') ?><?php endif; ?></strong>
-                            <span class="small muted"><?= e(ucwords(str_replace('_', ' ', (string) ($m['role_key'] ?? '')))) ?> · <?= e(fmt_dt($m['created_at'])) ?></span>
+                            <?php if (!$follow): ?>
+                                <strong><?php if ($senderId > 0): ?><a class="chat-author" href="<?= e(url('person', ['id' => $senderId])) ?>"><?= e($sender !== '' ? $sender : 'Former user') ?></a><?php else: ?><?= e($sender !== '' ? $sender : 'Former user') ?><?php endif; ?></strong>
+                                <span class="small muted"><?= e(ucwords(str_replace('_', ' ', (string) ($m['role_key'] ?? '')))) ?> · <?= e(fmt_dt($m['created_at'])) ?></span>
+                            <?php else: ?>
+                                <span class="small muted"><?= e(fmt_dt($m['created_at'])) ?></span>
+                            <?php endif; ?>
                             <?php if ($m['edited_at'] !== null): ?>
                                 <span class="chat-edited" title="Edited <?= e(fmt_dt($m['edited_at'])) ?>">edited</span>
                             <?php endif; ?>
@@ -162,8 +169,8 @@ foreach ($members as $member) {
             <button class="btn" type="submit">Send</button>
         </div>
     </form>
-</section>
 
-<p class="small muted">Messages are part of the placement record. Editing is open for 15 minutes; deleting leaves a visible marker so replies stay readable. Every send, edit and delete is written to the audit log.</p>
+    <p class="chat-note">Messages are part of the placement record. Editing is open for 15 minutes; deleting leaves a visible marker so replies stay readable. Every send, edit and delete is written to the audit log.</p>
+</section>
 
 <script src="<?= e(asset('js/chat.js')) ?>"></script>

@@ -8,27 +8,41 @@
  * The texture is an equirectangular atlas: flags are painted into a grid,
  * the lockup is painted at the centre of the front face, and each screen
  * pixel inside the disc is inverse-rotated to look up its atlas colour.
- * The static PNG stays behind the canvas as the no-JavaScript fallback.
+ * The atlas is 1024 x 512 so the first frame lands quickly on phones; the
+ * static PNG is only fetched when the browser cannot give us a canvas.
  */
 (function () {
     'use strict';
 
     var canvas = document.querySelector('[data-leap-globe]');
-    if (!canvas || !canvas.getContext) { return; }
-
     var overlay = document.querySelector('[data-leap-boot]');
     var root = document.documentElement;
+
+    /* The overlay markup sits in every page. Only paint the globe when this
+       page actually booted; otherwise the hidden canvas would build an atlas
+       and run a 30 fps loop behind every screen for no reason. */
+    if (!canvas || !overlay || !root.classList.contains('leap-booting')) { return; }
+
     var calm = root.getAttribute('data-reduce-motion') === 'on'
         || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     var SIZE = 520;
-    var ATLAS_W = 2048;
-    var ATLAS_H = 1024;
-    var ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) {
+    var ATLAS_W = 1024;
+    var ATLAS_H = 512;
+
+    function showFallback() {
+        var pic = document.querySelector('.leap-boot-fallback');
+        if (!pic) { return; }
+        var source = pic.querySelector('source');
+        var img = pic.querySelector('img');
+        if (source && source.getAttribute('data-srcset')) { source.srcset = source.getAttribute('data-srcset'); }
+        if (img && img.getAttribute('data-src')) { img.src = img.getAttribute('data-src'); }
         root.classList.add('no-globe');
-        return;
     }
+
+    if (!canvas.getContext) { showFallback(); return; }
+    var ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) { showFallback(); return; }
     canvas.width = SIZE;
     canvas.height = SIZE;
 
@@ -473,11 +487,12 @@
     /* The reference lockup: black panel, outlined LIMKOKWING / UNIVERSITY,
        small solid tagline, and SIERRA LEONE reversed out of a white strip. */
     function paintLockup(g, cx, cy) {
-        var w = 520;
-        var h = 236;
+        var s = ATLAS_W / 2048;
+        var w = 520 * s;
+        var h = 236 * s;
         var x = cx - w / 2;
         var y = cy - h / 2;
-        var pad = 24;
+        var pad = 24 * s;
         var serif = 'Georgia, "Times New Roman", serif';
         g.save();
         g.fillStyle = '#070707';
@@ -486,22 +501,22 @@
         g.textBaseline = 'alphabetic';
 
         g.fillStyle = '#ffffff';
-        g.font = '600 46px ' + serif;
-        tracked(g, 'LIMKOKWING', cx, y + 56, 8, 1.6);
-        g.font = '600 60px ' + serif;
-        tracked(g, 'UNIVERSITY', cx, y + 124, 3, 1.8);
+        g.font = '600 ' + (46 * s) + 'px ' + serif;
+        tracked(g, 'LIMKOKWING', cx, y + 56 * s, 8 * s, 1.6 * s);
+        g.font = '600 ' + (60 * s) + 'px ' + serif;
+        tracked(g, 'UNIVERSITY', cx, y + 124 * s, 3 * s, 1.8 * s);
 
         g.fillStyle = 'rgba(255, 255, 255, .7)';
-        g.fillRect(x + pad, y + 138, w - pad * 2, 2);
+        g.fillRect(x + pad, y + 138 * s, w - pad * 2, Math.max(1, 2 * s));
         g.fillStyle = '#ffffff';
-        g.font = '400 13px ' + serif;
-        tracked(g, 'OF CREATIVE TECHNOLOGY', cx, y + 160, 7);
+        g.font = '400 ' + (13 * s) + 'px ' + serif;
+        tracked(g, 'OF CREATIVE TECHNOLOGY', cx, y + 160 * s, 7 * s);
 
         g.fillStyle = '#ffffff';
-        g.fillRect(x, y + 178, w, 58);
+        g.fillRect(x, y + 178 * s, w, 58 * s);
         g.fillStyle = '#070707';
-        g.font = '600 26px ' + serif;
-        tracked(g, 'SIERRA LEONE', cx, y + 216, 9);
+        g.font = '600 ' + (26 * s) + 'px ' + serif;
+        tracked(g, 'SIERRA LEONE', cx, y + 216 * s, 9 * s);
         g.textAlign = 'center';
         g.restore();
     }
@@ -518,25 +533,17 @@
     var HALF = (SIZE - 1) / 2;
     var RADIUS = HALF - 1;
     var N = SIZE * SIZE;
-    var normX = new Float32Array(N);
-    var normY = new Float32Array(N);
-    var normZ = new Float32Array(N);
-    var edge = new Float32Array(N);
-
-    for (var py = 0; py < SIZE; py += 1) {
-        for (var px = 0; px < SIZE; px += 1) {
-            var i = py * SIZE + px;
-            var sx = (px - HALF) / RADIUS;
-            var sy = (HALF - py) / RADIUS;
-            var d2 = sx * sx + sy * sy;
-            if (d2 <= 1) {
-                normX[i] = sx;
-                normY[i] = sy;
-                normZ[i] = Math.sqrt(1 - d2);
-                edge[i] = Math.min(1, (1 - Math.sqrt(d2)) * RADIUS * 0.5);
-            }
-        }
-    }
+    var normX;
+    var normY;
+    var normZ;
+    var edge;
+    var shadeA;
+    var specA;
+    var rimA;
+    var ready = false;
+    var lightX = -0.32;
+    var lightY = 0.52;
+    var lightZ = 0.79;
 
     var image = ctx.createImageData(SIZE, SIZE);
     var pixels = image.data;
@@ -549,15 +556,115 @@
     var lastX = 0;
     var lastY = 0;
     var velocity = 0;
+    var announced = false;
+
+    function announce() {
+        if (announced) { return; }
+        announced = true;
+        document.dispatchEvent(new CustomEvent('leap:globe'));
+    }
+
+    /* A half-size draft drawn the moment the texture exists, so the globe is
+       on screen while the full sphere is still being computed. The browser
+       smooths it up, and the sharp frame replaces it a tick later. */
+    function drawCoarse() {
+        var qSize = SIZE / 2;
+        var draft = document.createElement('canvas');
+        draft.width = qSize;
+        draft.height = qSize;
+        var qc = draft.getContext('2d');
+        if (!qc) { return false; }
+        var qHalf = (qSize - 1) / 2;
+        var qRadius = qHalf - 1;
+        var qImage = qc.createImageData(qSize, qSize);
+        var qPixels = qImage.data;
+        var ca = Math.cos(angle);
+        var sa = Math.sin(angle);
+        var cp = Math.cos(tilt);
+        var sp = Math.sin(tilt);
+        for (var y = 0; y < qSize; y += 1) {
+            for (var x = 0; x < qSize; x += 1) {
+                var out = (y * qSize + x) * 4;
+                var nx = (x - qHalf) / qRadius;
+                var ny = (qHalf - y) / qRadius;
+                var d2 = nx * nx + ny * ny;
+                if (d2 > 1) { continue; }
+                var nz = Math.sqrt(1 - d2);
+                var mx1 = nx * ca - nz * sa;
+                var mz1 = nx * sa + nz * ca;
+                var my0 = ny * cp + mz1 * sp;
+                var mz0 = -ny * sp + mz1 * cp;
+                var u = Math.atan2(mx1, mz0) / (Math.PI * 2) + 0.5;
+                var clampY = my0 > 1 ? 1 : (my0 < -1 ? -1 : my0);
+                var v = 0.5 - Math.asin(clampY) / Math.PI;
+                var tx = (u * ATLAS_W) | 0;
+                var ty = (v * ATLAS_H) | 0;
+                if (tx < 0) { tx = 0; } else if (tx >= ATLAS_W) { tx = ATLAS_W - 1; }
+                if (ty < 0) { ty = 0; } else if (ty >= ATLAS_H) { ty = ATLAS_H - 1; }
+                var src = (ty * ATLAS_W + tx) * 4;
+                var diffuse = nx * lightX + ny * lightY + nz * lightZ;
+                if (diffuse < 0) { diffuse = 0; }
+                var shade = 0.46 + diffuse * 0.78;
+                var spec = nz > 0 ? Math.pow(nx * -0.18 + ny * 0.42 + nz * 0.89, 42) * 90 : 0;
+                var rimT = 1 - nz;
+                var rim = rimT * rimT * rimT * 74;
+                qPixels[out] = Math.min(255, atlasData[src] * shade + spec + rim * 0.55);
+                qPixels[out + 1] = Math.min(255, atlasData[src + 1] * shade + spec + rim * 0.35);
+                qPixels[out + 2] = Math.min(255, atlasData[src + 2] * shade + spec + rim);
+                qPixels[out + 3] = Math.min(1, (1 - Math.sqrt(d2)) * qRadius * 0.5) * 255;
+            }
+        }
+        qc.putImageData(qImage, 0, 0);
+        ctx.clearRect(0, 0, SIZE, SIZE);
+        ctx.drawImage(draft, 0, 0, SIZE, SIZE);
+        announce();
+        return true;
+    }
+
+    /* The sharp sphere. Lighting is fixed to the sphere, not the rotation,
+       so shade, specular and rim are computed once instead of every frame. */
+    function buildFull() {
+        if (ready || !alive()) { return; }
+        normX = new Float32Array(N);
+        normY = new Float32Array(N);
+        normZ = new Float32Array(N);
+        edge = new Float32Array(N);
+        shadeA = new Float32Array(N);
+        specA = new Float32Array(N);
+        rimA = new Float32Array(N);
+        for (var i = 0; i < N; i += 1) {
+            var px = i % SIZE;
+            var py = (i - px) / SIZE;
+            var sx = (px - HALF) / RADIUS;
+            var sy = (HALF - py) / RADIUS;
+            var d2 = sx * sx + sy * sy;
+            if (d2 > 1) { continue; }
+            var nz = Math.sqrt(1 - d2);
+            normX[i] = sx;
+            normY[i] = sy;
+            normZ[i] = nz;
+            edge[i] = Math.min(1, (1 - Math.sqrt(d2)) * RADIUS * 0.5);
+            var diffuse = sx * lightX + sy * lightY + nz * lightZ;
+            if (diffuse < 0) { diffuse = 0; }
+            shadeA[i] = 0.46 + diffuse * 0.78;
+            specA[i] = nz > 0 ? Math.pow(sx * -0.18 + sy * 0.42 + nz * 0.89, 42) * 90 : 0;
+            var rimT = 1 - nz;
+            rimA[i] = rimT * rimT * rimT * 74;
+        }
+        ready = true;
+        draw();
+        if (!calm) {
+            last = 0;
+            raf = window.requestAnimationFrame(frame);
+        }
+    }
 
     function draw() {
+        if (!ready) { drawCoarse(); return; }
         var cy = Math.cos(angle);
         var sy = Math.sin(angle);
         var cp = Math.cos(tilt);
         var sp = Math.sin(tilt);
-        var lightX = -0.32;
-        var lightY = 0.52;
-        var lightZ = 0.79;
 
         for (var k = 0; k < N; k += 1) {
             var out = k * 4;
@@ -584,12 +691,9 @@
             if (ty < 0) { ty = 0; } else if (ty >= ATLAS_H) { ty = ATLAS_H - 1; }
             var src = (ty * ATLAS_W + tx) * 4;
 
-            var diffuse = nx * lightX + ny * lightY + nz * lightZ;
-            if (diffuse < 0) { diffuse = 0; }
-            var shade = 0.46 + diffuse * 0.78;
-
-            var spec = nz > 0 ? Math.pow(nx * -0.18 + ny * 0.42 + nz * 0.89, 42) * 90 : 0;
-            var rim = Math.pow(1 - nz, 3) * 74;
+            var shade = shadeA[k];
+            var spec = specA[k];
+            var rim = rimA[k];
 
             pixels[out] = Math.min(255, atlasData[src] * shade + spec + rim * 0.55);
             pixels[out + 1] = Math.min(255, atlasData[src + 1] * shade + spec + rim * 0.35);
@@ -598,10 +702,12 @@
         }
 
         ctx.putImageData(image, 0, 0);
+        announce();
     }
 
     function alive() {
-        return overlay && overlay.isConnected && !overlay.hidden;
+        return overlay && overlay.isConnected && !overlay.hidden
+            && root.classList.contains('leap-booting');
     }
 
     function frame(now) {
@@ -616,17 +722,6 @@
             if (Math.abs(velocity) < 0.0001) { velocity = 0; }
         }
         draw();
-    }
-
-    function start() {
-        if (calm) {
-            angle = 0.03;
-            tilt = -0.09;
-            draw();
-            return;
-        }
-        draw();
-        raf = window.requestAnimationFrame(frame);
     }
 
     function pointerDown(event) {
@@ -665,7 +760,17 @@
     canvas.addEventListener('pointerleave', pointerUp);
     canvas.style.touchAction = 'none';
 
-    start();
+    if (calm) {
+        angle = 0.03;
+        tilt = -0.09;
+    }
+    /* Show the draft immediately, then build the sharp sphere while it is on
+       screen. The delay gives the browser one paint to commit the draft. */
+    if (!drawCoarse()) {
+        buildFull();
+    } else {
+        window.setTimeout(buildFull, 60);
+    }
 
     /* Stop the loop as soon as the overlay fades, and redraw if the tab
        returns while the splash is still up. */
@@ -673,7 +778,7 @@
         if (document.hidden && raf) {
             window.cancelAnimationFrame(raf);
             raf = 0;
-        } else if (!document.hidden && !raf && alive() && !calm) {
+        } else if (!document.hidden && !raf && alive() && !calm && ready) {
             last = 0;
             raf = window.requestAnimationFrame(frame);
         }

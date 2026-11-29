@@ -77,8 +77,9 @@ supervisor and academic mentor straight away from the day's row, while the full
 week is still emailed when the student submits. Every signed-in role has a
 **Guidebook** page that opens the published 25-page guidebook PDF in the
 browser and offers the same file as a download, with a page list that opens
-the PDF at the chosen page (DIVA's citations keep a plain-text page that links
-back to the PDF). Every signed-in role can ask DIVA,
+the PDF at the chosen page on a computer and the same page inside the app on a
+phone, where PDF viewers ignore the page hint (DIVA's citations keep a
+plain-text page that links back to the document). Every signed-in role can ask DIVA,
 an offline assistant that answers from the account's own records, quotes the
 internship guidebook passage first with its page number, and can comment on a
 report draft without giving a mark.
@@ -231,7 +232,7 @@ rewrites `/student/logbook` to the same front controller.
 | Area | Routes | Examples |
 | --- | ---: | --- |
 | Public and auth | 12 | root, `login`, `register`, `forgot`, `reset`, `token/supervisor` |
-| Shared signed-in | 18 | `dashboard`, `profile`, `settings`, `notifications`, `guidebook`, `guidebook/pdf`, `download`, `logbook/template`, `career-fair/template` |
+| Shared signed-in | 19 | `dashboard`, `profile`, `settings`, `notifications`, `guidebook`, `guidebook/page`, `guidebook/pdf`, `download`, `logbook/template`, `career-fair/template` |
 | Internal API | 2 | `api/sync`, `api/diva` |
 | DIVA | 6 | `diva`, `diva/ask`, `diva/archive`, `diva/source`, `diva/report-check` |
 | Messaging | 8 | `messages`, `messages/thread`, `messages/poll`, `messages/send` |
@@ -302,16 +303,16 @@ Role controllers call `Guard::requireRole()` in their constructors, so a
 mentor cannot open supervisor pages even if a permission mapping is later
 changed by mistake.
 
-Nine routes are gated on `auth` rather than a permission key: `logout`,
+Ten routes are gated on `auth` rather than a permission key: `logout`,
 `feedback`, `download`, `logbook/template`, `career-fair/template`, the two
-`settings` routes and the two `guidebook` routes. They only touch the
+`settings` routes and the three `guidebook` routes. They only touch the
 signed-in member's own account or a published document, so there is no
 object-level question for a permission to answer, and a key of their own
 would have to be added to all six roles. `GET`
 and `POST settings` deliberately do not reuse `profile.edit`: the management
 role reads profiles but may not change account details, and it still needs to
 choose its own text size and email families. Nothing in the settings page
-touches another person's record. The `guidebook` pair is the same decision
+touches another person's record. The `guidebook` routes are the same decision
 seen from the other side: all six roles are meant to read the guidebook, so a
 key held by every role would add nothing a session check does not already
 enforce.

@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const VERSION = 'v19';
+const VERSION = 'v20';
 const SHELL_CACHE = 'leap-shell-' + VERSION;
 const RUNTIME_CACHE = 'leap-runtime-' + VERSION;
 const CACHE_PREFIX = 'leap-';
@@ -32,12 +32,7 @@ const SHELL = [
   'public/assets/img/icon-512.png',
   'public/assets/img/globe-flag-sphere.webp',
   'public/assets/img/globe-flag-sphere.png',
-  'public/assets/img/earth-globe.jpg',
-  'public/assets/img/leap-mark.png',
-  'public/assets/img/leap-badge.png',
   'public/assets/img/leap-wordmark-ink.png',
-  'public/assets/img/leap-wordmark-ivory.png',
-  'public/assets/img/leap-globe.png',
   'public/assets/img/limkokwing-logo.png',
   'public/assets/img/diva-mark-sm.png',
   'public/manifest.webmanifest',

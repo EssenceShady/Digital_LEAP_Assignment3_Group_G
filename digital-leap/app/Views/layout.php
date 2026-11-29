@@ -82,7 +82,7 @@ $navIcons = [
 <link rel="apple-touch-icon" href="<?= e(asset('img/icon-192.png')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 <script src="<?= e(asset('js/boot.js')) ?>"></script>
-<script src="<?= e(asset('js/splash-globe.js')) ?>" defer></script>
+<script src="<?= e(asset('js/splash-globe.js')) ?>" defer fetchpriority="high"></script>
 </head>
 <body class="<?= $user !== null ? 'app-shell' : ($isAuthPage ? 'auth-shell' : 'landing-shell') ?>" data-role="<?= e($user !== null ? (string) Auth::role() : 'guest') ?>" data-page="<?= e($route) ?>">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -97,8 +97,10 @@ $navIcons = [
             <span class="leap-boot-ring leap-boot-ring-c" aria-hidden="true"></span>
             <canvas class="leap-boot-canvas" data-leap-globe width="520" height="520" aria-hidden="true"></canvas>
             <picture class="leap-boot-fallback" aria-hidden="true">
-                <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
-                <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
+                <!-- Held back until splash-globe.js finds no 2d context, so the
+                     canvas path never downloads this image. -->
+                <source type="image/webp" data-srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                <img data-src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
             </picture>
             <ul class="leap-boot-chips" aria-hidden="true">
                 <li class="leap-boot-chip">Design</li>

@@ -175,9 +175,11 @@ message leaves a tombstone so replies keep their place.
 
 **Guidebook.** Every role has **Guidebook** at the foot of the menu. **Open the PDF** shows
 the full 25-page internship guidebook in your browser; **Download PDF** saves the same file
-for printing or keeping. The list below names every page; choosing one opens the same PDF
-at that page in your browser's viewer, so you always read the document itself. DIVA's
-citations still offer the page as plain text, and that text page links back to the PDF.
+for printing or keeping. The list below names every page; on a computer, choosing one opens
+the PDF at that page in your browser's viewer. On a phone the same tap opens that page
+inside Digital LEAP, exactly as printed, with previous and next buttons and an **Open PDF**
+fallback — phone PDF viewers ignore the page in a link. DIVA's citations still offer the
+page as plain text, and that text page links back to the document.
 
 **DIVA.** Every role has the assistant in the left menu. It answers in three ways and names
 which one it used: fixed rules over your own live records, a quoted passage from the

@@ -49,8 +49,8 @@ $prompts = $last !== null ? $last['followups'] : $suggestions;
             <p>Short follow-ups use recent questions in this conversation. Saved answers are snapshots; ask again for current records.</p>
         </details>
         <div class="diva-credit">
-            <strong>DIVA is an independent system</strong>
-            <p>DIVA is the product of Shadrach Saidu Saccoh Sesay, integrated into Digital LEAP as an external feature. It is not part of the Digital LEAP group submission.</p>
+            <strong>A separate module</strong>
+            <p>DIVA is carried inside Digital LEAP and written by Shadrach Saidu Saccoh Sesay.</p>
         </div>
     </aside>
     <div class="diva-main">

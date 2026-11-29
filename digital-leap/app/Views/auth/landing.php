@@ -29,7 +29,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
     <div class="home-hero-copy">
         <p class="home-kicker"><span class="home-kicker-dot" aria-hidden="true"></span>Limkokwing University · Sierra Leone</p>
         <h1>Every internship, <em>from first application</em> to published result.</h1>
-        <p class="home-lead">One workspace for the whole internship: students apply and rank hosts, supervisors review weekly logbooks, mentors assess, and the office publishes a mark built from evidence. DIVA, the assistant inside the system, knows the page you are on and tells you what to do next.</p>
+        <p class="home-lead">One workspace for the whole internship: students apply and rank hosts and log every working day from a phone, supervisors review those entries and assess on site, and the office publishes a mark built from evidence. It installs to the home screen and keeps working without a connection, and DIVA, the assistant inside, reads your own record and names the next step.</p>
         <div class="home-cta">
             <a class="btn btn-lime" href="<?= e(url('login')) ?>">Explore the demo</a>
             <a class="btn btn-ghost-light" href="<?= e(url('register')) ?>">Register as a student</a>
@@ -72,7 +72,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
 </section>
 
 <section class="home-trust" aria-label="System qualities">
-    <span>Runs on XAMPP · no internet</span>
+    <span>Installs to the phone · runs offline</span>
     <span>Every action audited</span>
     <span><?= $roleCount ?> roles, <?= $permissionCount ?> permissions</span>
     <span>Prepared statements · utf8mb4</span>
@@ -173,13 +173,13 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
         </li>
         <li data-reveal>
             <span class="home-step-no">03</span>
-            <strong>Weekly logbook</strong>
-            <p>The student submits a week; the host supervisor reads one focused entry and approves or returns it with a comment.</p>
+            <strong>Daily logbook</strong>
+            <p>The student logs each working day on a phone and checks in on site; the supervisor sees entries as they arrive and returns the week with one approve-or-return decision.</p>
         </li>
         <li data-reveal>
             <span class="home-step-no">04</span>
             <strong>Assessment on evidence</strong>
-            <p>The logbook, Form D and the student's self-evaluation make up Practical Internship; the report and the career fair add their own marks.</p>
+            <p>The logbook, Form D and the self-evaluation make up Practical Internship; the report adds 75 marks and the career fair 25, for a 200-mark total.</p>
         </li>
         <li data-reveal>
             <span class="home-step-no">05</span>
@@ -191,14 +191,13 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
 
 <section class="home-diva" id="diva" data-reveal>
     <div class="home-diva-copy">
-        <p class="home-kicker">DIVA · an independent assistant, integrated here</p>
-        <h2>It knows your dashboard, your deadline and the guidebook.</h2>
-        <p>DIVA is not a chat window bolted on the side. It reads your own live record — the placement, the logbook week, the pending report — and answers with the guidebook page it used and the exact next action to take.</p>
-        <p class="home-credit">DIVA is the independent system of Shadrach Saidu Saccoh Sesay, integrated into Digital LEAP as an external feature. It is not part of the group submission.</p>
+        <p class="home-kicker">DIVA · the assistant inside LEAP</p>
+        <h2>One assistant, the whole placement record.</h2>
+        <p>The student, the supervisor and the office already work from the same record; DIVA is how that record answers back. It reads the live placement, the logbook and the guidebook together, then returns the next action with the page it came from — so routine questions stop at the screen instead of the office, and everyone follows the same rules.</p>
         <ul class="home-ticks">
-            <li>Answers stay inside your permissions, so a student never sees office-only data.</li>
-            <li>Works offline from the guidebook. No cloud service, no API key, no data leaving the campus.</li>
-            <li>Points to the action, not just the rule: “Open Logbook → New entry”.</li>
+            <li>One source of truth, read aloud: the placement, the logbook, the report and the guidebook in a single answer.</li>
+            <li>Permission-scoped by design: a student's DIVA never sees office-only data.</li>
+            <li>On campus and offline: no cloud service, no API key, no placement data leaving the university.</li>
         </ul>
         <a class="btn btn-ghost-light" href="<?= e(url('login')) ?>">Talk to DIVA in the demo</a>
     </div>
@@ -231,17 +230,17 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
         <article class="home-role" data-reveal>
             <span class="home-role-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m8.5 14.5 2 2 4-4"/></svg></span>
             <h3>Student</h3>
-            <p>Apply, rank hosts, submit a week from a phone, download the signed log book, and read results only when they are released.</p>
+            <p>Apply, rank hosts, log each working day from a phone with a site check-in, download the signed log book, and read results only when they are released.</p>
         </article>
         <article class="home-role" data-reveal>
             <span class="home-role-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h5"/><path d="m8 16 2 2 4-4"/></svg></span>
             <h3>Host supervisor</h3>
-            <p>One queue of weeks to review, a single comment box, and Form D evaluation with a weighted total calculated for you.</p>
+            <p>Daily entries arrive as they are written; one queue per week to review, a single comment box, and Form D evaluation with the weighted total calculated for you.</p>
         </article>
         <article class="home-role" data-reveal>
             <span class="home-role-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A4.5 4.5 0 0 1 21 19"/></svg></span>
             <h3>Academic mentor</h3>
-            <p>Follow each assigned student, log a site visit, read the returned weeks, and mark the internship report.</p>
+            <p>Follow each assigned student, check in on site, read the returned weeks, and mark the internship report.</p>
         </article>
         <article class="home-role" data-reveal>
             <span class="home-role-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 12h8"/><path d="M8 16h5"/></svg></span>
@@ -281,7 +280,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
             <div><dt>Audit trail</dt><dd>Append-only</dd></div>
             <div><dt>External access</dt><dd>Single-use links</dd></div>
             <div><dt>Hosting</dt><dd>XAMPP, offline</dd></div>
-            <div><dt>Interface</dt><dd>Mobile first</dd></div>
+            <div><dt>Interface</dt><dd>Mobile first, installable</dd></div>
             <div><dt>Standards</dt><dd>SQL, HTML5, CSS3</dd></div>
             <div><dt>Licence</dt><dd>MIT</dd></div>
         </dl>

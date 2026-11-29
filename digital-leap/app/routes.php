@@ -63,6 +63,7 @@ return [
     // The guidebook is published to every member: reading it needs no record
     // permission, only a signed-in account.
     'GET guidebook' => [GuidebookController::class, 'index', 'auth'],
+    'GET guidebook/page' => [GuidebookController::class, 'page', 'auth'],
     'GET guidebook/pdf' => [DownloadController::class, 'guidebookPdf', 'auth'],
 
     // Internal JSON for the offline shell (same-origin, session, CSRF)
