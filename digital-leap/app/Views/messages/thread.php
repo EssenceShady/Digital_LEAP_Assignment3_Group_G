@@ -7,18 +7,27 @@
 use Leap\Core\Auth;
 
 $me = (int) Auth::id();
-$studentName = trim($conversation['student_first'] . ' ' . $conversation['student_last']);
+$studentName = trim((string) $conversation['student_first'] . ' ' . (string) $conversation['student_last']);
 // The student is a member too; naming them twice in the header reads like a bug.
-$names = array_values(array_filter(
-    array_map(static fn (array $m): string => trim($m['first_name'] . ' ' . $m['last_name']), $members),
-    static fn (string $name): bool => $name !== '' && $name !== $studentName
-));
+$studentUser = null;
+$others = [];
+foreach ($members as $member) {
+    $memberName = trim((string) $member['first_name'] . ' ' . (string) $member['last_name']);
+    if ($memberName === '') {
+        continue;
+    }
+    if ($memberName === $studentName) {
+        $studentUser = $member;
+        continue;
+    }
+    $others[] = $member;
+}
 ?>
 <div class="page-head">
     <div>
         <a class="link-quiet small" href="<?= e(url('messages')) ?>">&larr; All conversations</a>
         <h1><?= e($conversation['subject']) ?></h1>
-        <p><?= e($conversation['org_name']) ?> · <?= e($studentName) ?><?= $names !== [] ? ' · ' . e(implode(', ', $names)) : '' ?></p>
+        <p><?= e($conversation['org_name']) ?> · <?php if ($studentUser !== null): ?><a class="person-link" href="<?= e(url('person', ['id' => (int) $studentUser['user_id']])) ?>"><?= e($studentName) ?></a><?php else: ?><?= e($studentName) ?><?php endif; ?><?php foreach ($others as $member): ?> · <a class="person-link" href="<?= e(url('person', ['id' => (int) $member['user_id']])) ?>"><?= e(trim((string) $member['first_name'] . ' ' . (string) $member['last_name'])) ?></a><?php endforeach; ?></p>
     </div>
     <div class="page-actions">
         <a class="btn btn-outline" href="<?= e(url('messages')) ?>">Back to inbox</a>
@@ -35,6 +44,7 @@ $names = array_values(array_filter(
             $isSystem = $m['kind'] === 'system';
             $isMine = (int) ($m['sender_id'] ?? 0) === $me;
             $deleted = $m['deleted_at'] !== null;
+            $senderId = (int) ($m['sender_id'] ?? 0);
             $sender = trim((string) ($m['first_name'] ?? '') . ' ' . (string) ($m['last_name'] ?? ''));
             ?>
             <?php if ($isSystem): ?>
@@ -44,10 +54,11 @@ $names = array_values(array_filter(
                 </div>
             <?php else: ?>
                 <article class="chat-msg<?= $isMine ? ' is-mine' : '' ?>" id="m-<?= (int) $m['message_id'] ?>">
-                    <?= avatar_html(['user_id' => (int) ($m['sender_id'] ?? 0), 'first_name' => (string) ($m['first_name'] ?? ''), 'last_name' => (string) ($m['last_name'] ?? '')], 'chat-avatar') ?>
+                    <?php $avatar = avatar_html(['user_id' => $senderId, 'first_name' => (string) ($m['first_name'] ?? ''), 'last_name' => (string) ($m['last_name'] ?? '')], 'chat-avatar'); ?>
+                    <?php if ($senderId > 0): ?><a class="chat-avatar-link" href="<?= e(url('person', ['id' => $senderId])) ?>" aria-label="View <?= e($sender !== '' ? $sender : 'member') ?> profile"><?= $avatar ?></a><?php else: ?><?= $avatar ?><?php endif; ?>
                     <div class="chat-bubble">
                         <div class="chat-meta">
-                            <strong><?= e($sender !== '' ? $sender : 'Former user') ?></strong>
+                            <strong><?php if ($senderId > 0): ?><a class="chat-author" href="<?= e(url('person', ['id' => $senderId])) ?>"><?= e($sender !== '' ? $sender : 'Former user') ?></a><?php else: ?><?= e($sender !== '' ? $sender : 'Former user') ?><?php endif; ?></strong>
                             <span class="small muted"><?= e(ucwords(str_replace('_', ' ', (string) ($m['role_key'] ?? '')))) ?> · <?= e(fmt_dt($m['created_at'])) ?></span>
                             <?php if ($m['edited_at'] !== null): ?>
                                 <span class="chat-edited" title="Edited <?= e(fmt_dt($m['edited_at'])) ?>">edited</span>

@@ -9,10 +9,16 @@ $locked = $evaluation !== null && $evaluation['status'] === 'submitted';
 ?>
 <div class="page-head">
     <div>
+        <p class="eyebrow">Advisory form &middot; no marks awarded</p>
         <h1>Academic mentor evaluation</h1>
-        <p>Assess <?= e($placement['first_name'] . ' ' . $placement['last_name']) ?> independently of the host supervisor.</p>
+        <p>Assess <?= e($placement['first_name'] . ' ' . $placement['last_name']) ?> independently of the host supervisor. This is a structured advisory form: it does not add its own marks to the final grade. The coordinator reads it as supporting evidence when moderating the result.</p>
     </div>
     <div class="page-actions"><a class="btn btn-outline" href="<?= e(url('mentor/students')) ?>">Back to students</a></div>
+</div>
+
+<div class="alert alert-info" role="note">
+    <div><strong>How this form counts.</strong>
+    The 100 practical marks come from the log book (50), the host supervisor's Form D (40) and the student's self evaluation (10). Your weighted scores here are advisory: they help the coordinator confirm that the supervisor's assessment is fair, and they are kept on the placement record as evidence.</div>
 </div>
 
 <div class="card">
@@ -39,7 +45,7 @@ $locked = $evaluation !== null && $evaluation['status'] === 'submitted';
 
 <?php if ($locked): ?>
     <div class="card">
-        <div class="card-head"><div><h2>Submitted evaluation</h2><p>Submitted <?= e(fmt_dt($evaluation['submitted_at'])) ?> · total <?= e(number_format((float) $evaluation['total_score'], 2)) ?>%</p></div></div>
+        <div class="card-head"><div><h2>Submitted advisory evaluation</h2><p>Submitted <?= e(fmt_dt($evaluation['submitted_at'])) ?> · advisory total <?= e(number_format((float) $evaluation['total_score'], 2)) ?>%</p></div></div>
         <div class="table-wrap">
             <table class="table table--stack">
                 <thead><tr><th>Criterion</th><th class="right">Maximum</th><th class="right">Weight</th><th class="right">Score</th><th>Comment</th></tr></thead>
@@ -95,7 +101,7 @@ $locked = $evaluation !== null && $evaluation['status'] === 'submitted';
             </div>
             <div class="form-actions">
                 <button class="btn btn-outline" type="submit" name="save" value="1">Save draft</button>
-                <button class="btn" type="submit" name="submit" value="1" id="eval-submit" data-confirm="Submit this evaluation? It is sent to the coordinator and cannot be edited afterwards.">Submit evaluation</button>
+                <button class="btn" type="submit" name="submit" value="1" id="eval-submit" data-confirm="Submit this advisory evaluation? It is sent to the coordinator as supporting evidence, adds no marks to the grade, and cannot be edited afterwards.">Submit advisory evaluation</button>
             </div>
         </section>
     </form>

@@ -48,6 +48,10 @@ $prompts = $last !== null ? $last['followups'] : $suggestions;
             <p>I save chats, but cannot change internship records, approve work or send messages. I have no web access and am not a general-purpose language model.</p>
             <p>Short follow-ups use recent questions in this conversation. Saved answers are snapshots; ask again for current records.</p>
         </details>
+        <div class="diva-credit">
+            <strong>DIVA is an independent system</strong>
+            <p>DIVA is the product of Shadrach Saidu Saccoh Sesay, integrated into Digital LEAP as an external feature. It is not part of the Digital LEAP group submission.</p>
+        </div>
     </aside>
     <div class="diva-main">
         <section class="card diva-chat chat-card" aria-label="Conversation">

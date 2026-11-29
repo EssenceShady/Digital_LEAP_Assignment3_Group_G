@@ -82,46 +82,43 @@ $navIcons = [
 <link rel="apple-touch-icon" href="<?= e(asset('img/icon-192.png')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 <script src="<?= e(asset('js/boot.js')) ?>"></script>
+<script src="<?= e(asset('js/splash-globe.js')) ?>" defer></script>
 </head>
 <body class="<?= $user !== null ? 'app-shell' : ($isAuthPage ? 'auth-shell' : 'landing-shell') ?>" data-role="<?= e($user !== null ? (string) Auth::role() : 'guest') ?>" data-page="<?= e($route) ?>">
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="loadbar" data-loadbar aria-hidden="true"><span></span></div>
 
 <div class="leap-boot" data-leap-boot aria-hidden="true">
-    <div class="leap-boot-inner">
-        <div class="leap-boot-orb">
-            <span class="leap-boot-halo" aria-hidden="true">
-                <picture>
-                    <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
-                    <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
-                </picture>
-            </span>
-            <span class="leap-boot-ring leap-boot-ring-a"></span>
-            <span class="leap-boot-ring leap-boot-ring-b"></span>
-            <span class="leap-boot-zoom">
-                <span class="leap-boot-globe">
-                    <picture class="leap-boot-face">
-                        <source type="image/webp" srcset="<?= e(asset('img/earth-globe-sm.webp')) ?> 224w, <?= e(asset('img/earth-globe.webp')) ?> 447w" sizes="(max-width: 720px) 200px, 288px">
-                        <img src="<?= e(asset('img/earth-globe.jpg')) ?>" srcset="<?= e(asset('img/earth-globe-sm.jpg')) ?> 224w, <?= e(asset('img/earth-globe.jpg')) ?> 447w" sizes="(max-width: 720px) 200px, 288px" width="447" height="447" alt="" decoding="async" fetchpriority="high">
-                    </picture>
-                    <picture class="leap-boot-face leap-boot-face-back">
-                        <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
-                        <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
-                    </picture>
-                    <span class="leap-boot-glint"></span>
-                </span>
-                <span class="leap-boot-flag" aria-hidden="true">
-                    <span class="leap-boot-flag-band leap-boot-flag-green"></span>
-                    <span class="leap-boot-flag-band leap-boot-flag-white"></span>
-                    <span class="leap-boot-flag-band leap-boot-flag-blue"></span>
-                </span>
-            </span>
+    <div class="leap-boot-galaxy" aria-hidden="true"></div>
+    <div class="leap-boot-shell">
+        <div class="leap-boot-stage">
+            <span class="leap-boot-ring leap-boot-ring-a" aria-hidden="true"></span>
+            <span class="leap-boot-ring leap-boot-ring-b" aria-hidden="true"></span>
+            <span class="leap-boot-ring leap-boot-ring-c" aria-hidden="true"></span>
+            <canvas class="leap-boot-canvas" data-leap-globe width="520" height="520" aria-hidden="true"></canvas>
+            <picture class="leap-boot-fallback" aria-hidden="true">
+                <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
+            </picture>
+            <ul class="leap-boot-chips" aria-hidden="true">
+                <li class="leap-boot-chip">Design</li>
+                <li class="leap-boot-chip">Business</li>
+                <li class="leap-boot-chip">Media</li>
+                <li class="leap-boot-chip">Technology</li>
+                <li class="leap-boot-chip">Innovation</li>
+                <li class="leap-boot-chip">Global</li>
+                <li class="leap-boot-chip">DIVA</li>
+                <li class="leap-boot-chip">Connect</li>
+            </ul>
         </div>
-        <p class="leap-boot-name"><span class="leap-boot-rule" aria-hidden="true"></span>Digital LEAP<span class="leap-boot-rule" aria-hidden="true"></span></p>
-        <p class="leap-boot-sub">Internship Management</p>
-        <p class="leap-boot-line"><span>Limkokwing University</span><span>Sierra Leone</span></p>
-        <div class="leap-boot-meter"><span></span></div>
-        <p class="leap-boot-status">Preparing your workspace</p>
+        <p class="leap-boot-drag">Drag to explore</p>
+        <div class="leap-boot-meta">
+            <p class="leap-boot-name"><span class="leap-boot-rule" aria-hidden="true"></span>Digital LEAP<span class="leap-boot-rule" aria-hidden="true"></span></p>
+            <p class="leap-boot-sub">Internship Management</p>
+            <p class="leap-boot-line"><span>Limkokwing University</span><span>Sierra Leone</span></p>
+            <div class="leap-boot-meter"><span></span></div>
+            <p class="leap-boot-status">Preparing your workspace</p>
+        </div>
     </div>
 </div>
 
@@ -132,7 +129,7 @@ $navIcons = [
             <span></span><span></span><span></span>
         </button>
         <a class="brand" href="<?= e(url('dashboard')) ?>" data-tour="brand">
-            <img class="brand-logo" src="<?= e(asset('img/leap-wordmark-ink.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
+            <img class="brand-logo" src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
             <span class="brand-text">Digital LEAP<small>Internship Management</small></span>
         </a>
     </div>

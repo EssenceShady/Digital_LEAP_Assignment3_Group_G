@@ -61,7 +61,7 @@
                         <input type="hidden" name="placement_id" value="<?= (int) $group['placement_id'] ?>">
                         <input type="hidden" name="peer_user_id" value="<?= (int) $peer['user_id'] ?>">
                         <span class="start-person">
-                            <strong><?= e($peer['name']) ?></strong>
+                            <a class="person-link" href="<?= e(url('person', ['id' => (int) $peer['user_id']])) ?>"><strong><?= e($peer['name']) ?></strong></a>
                             <small class="muted"><?= e($peer['role']) ?></small>
                         </span>
                         <label class="sr-only" for="topic-<?= (int) $group['placement_id'] ?>-<?= (int) $peer['user_id'] ?>">Topic</label>

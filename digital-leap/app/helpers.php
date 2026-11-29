@@ -315,7 +315,7 @@ function nav_items(): array
             ['mentor/students', 'My Students'],
             ['mentor/logbook', 'Logbook Review (Form E)'],
             ['mentor/visits', 'Site Visits'],
-            ['mentor/evaluation', 'Mentor evaluation'],
+            ['mentor/evaluation', 'Mentor evaluation (advisory)'],
             ['mentor/reports', 'Report Assessment (Form C)'],
         ],
         'coordinator' => [

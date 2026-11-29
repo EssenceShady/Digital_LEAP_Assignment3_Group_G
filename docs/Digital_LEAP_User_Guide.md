@@ -186,7 +186,9 @@ can describe your records, explain its own limits, and comment on a report draft
 the eight Form E criteria without giving a mark. It cannot approve work, publish a grade or
 send a message, and it says so when asked. Conversations are saved to your own account and
 can be reopened or archived; archiving hides a conversation without deleting it. Answers
-are snapshots, so ask again for current figures.
+are snapshots, so ask again for current figures. DIVA is an independent system owned by
+Shadrach Saidu Saccoh Sesay, provided inside Digital LEAP as an external feature; it is not
+part of the Digital LEAP group project.
 
 **Install it and work offline.** In Chrome or Edge, add Digital LEAP to your home screen from the browser's address-bar install control, or from **How to install this app** in the account menu or on **My settings** — saying **Not now** hides the banner only, and those controls are still there tomorrow. Desktop Firefox has no install button for this kind of app; the settings page says so and points to Chrome or Edge, and everything else works the same there. Once installed, pages you have opened stay readable without a connection, log book edits are saved on the device and sent when you reconnect, and DIVA keeps answering guidebook questions from a copy stored on the device. Answers that need live records are refused honestly while offline and your question is queued; reconnect and the queued questions are sent with one notice. Signing out removes saved DIVA answers and cached pages from the device.
 

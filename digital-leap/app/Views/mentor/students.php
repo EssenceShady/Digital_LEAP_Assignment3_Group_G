@@ -37,7 +37,7 @@
                 <div class="card-head">
                     <div class="cell-person">
                         <?= avatar_html(['user_id' => (int) $placement['student_user'], 'first_name' => (string) $placement['first_name'], 'last_name' => (string) $placement['last_name']], 'avatar avatar-sm') ?>
-                        <div><h2><?= e($placement['first_name'] . ' ' . $placement['last_name']) ?></h2><p><?= e($placement['reg_no']) ?> · <?= e($placement['org_name']) ?></p></div>
+                        <div><h2><a class="person-link" href="<?= e(url('person', ['id' => (int) $placement['student_user']])) ?>"><?= e($placement['first_name'] . ' ' . $placement['last_name']) ?></a></h2><p><?= e($placement['reg_no']) ?> · <?= e($placement['org_name']) ?></p></div>
                     </div>
                     <?= status_badge($placement['status']) ?>
                 </div>

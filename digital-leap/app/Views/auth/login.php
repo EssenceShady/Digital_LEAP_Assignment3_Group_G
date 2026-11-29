@@ -7,6 +7,9 @@
             <p class="muted">One account for students, host supervisors, mentors and the internship office. Your role decides the workspace you land in.</p>
         </div>
 
+        <?php include __DIR__ . '/_social.php'; ?>
+        <div class="auth-divider"><span>or sign in with email</span></div>
+
         <form method="post" action="<?= e(url('login')) ?>" novalidate data-login-form>
             <?= csrf_field() ?>
             <div class="field">

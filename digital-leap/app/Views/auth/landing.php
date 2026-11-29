@@ -45,8 +45,8 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
     <div class="home-hero-visual">
         <figure class="home-hero-lead">
             <picture>
-                <source type="image/webp" srcset="<?= e(asset('img/hero-crowd-sm.webp')) ?> 414w, <?= e(asset('img/hero-crowd.webp')) ?> 828w" sizes="(max-width: 720px) 94vw, 46vw">
-                <img src="<?= e(asset('img/hero-crowd.jpg')) ?>" srcset="<?= e(asset('img/hero-crowd-sm.jpg')) ?> 414w, <?= e(asset('img/hero-crowd.jpg')) ?> 828w" sizes="(max-width: 720px) 94vw, 46vw" width="828" height="540"
+                <source type="image/webp" srcset="<?= e(asset('img/hero-crowd-sm.webp')) ?> 414w, <?= e(asset('img/hero-crowd.webp')) ?> 828w, <?= e(asset('img/hero-crowd-2x.webp')) ?> 1656w" sizes="(max-width: 720px) 94vw, (max-width: 1180px) 68vw, 38vw">
+                <img src="<?= e(asset('img/hero-crowd.jpg')) ?>" srcset="<?= e(asset('img/hero-crowd-sm.jpg')) ?> 414w, <?= e(asset('img/hero-crowd.jpg')) ?> 828w, <?= e(asset('img/hero-crowd-2x.jpg')) ?> 1656w" sizes="(max-width: 720px) 94vw, (max-width: 1180px) 68vw, 38vw" width="828" height="540"
                      alt="A packed crowd of Limkokwing students in dark clothing celebrating together on campus."
                      decoding="async" fetchpriority="high">
             </picture>
@@ -54,8 +54,8 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
         </figure>
         <figure class="home-hero-side">
             <picture>
-                <source type="image/webp" srcset="<?= e(asset('img/campus-wall-sm.webp')) ?> 269w, <?= e(asset('img/campus-wall.webp')) ?> 537w" sizes="(max-width: 720px) 44vw, 20vw">
-                <img src="<?= e(asset('img/campus-wall.png')) ?>" width="537" height="561"
+                <source type="image/webp" srcset="<?= e(asset('img/campus-wall-sm.webp')) ?> 269w, <?= e(asset('img/campus-wall.webp')) ?> 537w, <?= e(asset('img/campus-wall-2x.webp')) ?> 1074w" sizes="(max-width: 720px) 44vw, (max-width: 1180px) 27vw, 16vw">
+                <img src="<?= e(asset('img/campus-wall.png')) ?>" srcset="<?= e(asset('img/campus-wall-2x.jpg')) ?> 1074w" sizes="(max-width: 720px) 44vw, (max-width: 1180px) 27vw, 16vw" width="537" height="561"
                      alt="The Limkokwing University of Creative Technology building in Sierra Leone."
                      decoding="async">
             </picture>
@@ -152,8 +152,8 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
 
     <figure class="home-band" data-reveal>
         <picture>
-            <source type="image/webp" srcset="<?= e(asset('img/internship-table-sm.webp')) ?> 340w, <?= e(asset('img/internship-table.webp')) ?> 679w" sizes="(max-width: 900px) 92vw, 58vw">
-            <img src="<?= e(asset('img/internship-table.jpg')) ?>" srcset="<?= e(asset('img/internship-table-sm.jpg')) ?> 340w, <?= e(asset('img/internship-table.jpg')) ?> 679w" sizes="(max-width: 900px) 92vw, 58vw" width="679" height="452"
+            <source type="image/webp" srcset="<?= e(asset('img/internship-table-sm.webp')) ?> 340w, <?= e(asset('img/internship-table.webp')) ?> 679w, <?= e(asset('img/internship-table-2x.webp')) ?> 1358w" sizes="(max-width: 1240px) 94vw, 1200px">
+            <img src="<?= e(asset('img/internship-table.jpg')) ?>" srcset="<?= e(asset('img/internship-table-sm.jpg')) ?> 340w, <?= e(asset('img/internship-table.jpg')) ?> 679w, <?= e(asset('img/internship-table-2x.jpg')) ?> 1358w" sizes="(max-width: 1240px) 94vw, 1200px" width="679" height="452"
                  alt="Limkokwing students reviewing certificates and placement documents together at a table."
                  loading="lazy" decoding="async">
         </picture>
@@ -191,9 +191,10 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
 
 <section class="home-diva" id="diva" data-reveal>
     <div class="home-diva-copy">
-        <p class="home-kicker">DIVA · the assistant inside the system</p>
+        <p class="home-kicker">DIVA · an independent assistant, integrated here</p>
         <h2>It knows your dashboard, your deadline and the guidebook.</h2>
         <p>DIVA is not a chat window bolted on the side. It reads your own live record — the placement, the logbook week, the pending report — and answers with the guidebook page it used and the exact next action to take.</p>
+        <p class="home-credit">DIVA is the independent system of Shadrach Saidu Saccoh Sesay, integrated into Digital LEAP as an external feature. It is not part of the group submission.</p>
         <ul class="home-ticks">
             <li>Answers stay inside your permissions, so a student never sees office-only data.</li>
             <li>Works offline from the guidebook. No cloud service, no API key, no data leaving the campus.</li>
@@ -263,8 +264,8 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
 <section class="home-evidence" id="evidence" data-reveal>
     <figure class="home-evidence-photo">
         <picture>
-            <source type="image/webp" srcset="<?= e(asset('img/board-members-sm.webp')) ?> 540w, <?= e(asset('img/board-members.webp')) ?> 1080w" sizes="(max-width: 900px) 92vw, 46vw">
-            <img src="<?= e(asset('img/board-members.jpg')) ?>" srcset="<?= e(asset('img/board-members-sm.jpg')) ?> 540w, <?= e(asset('img/board-members.jpg')) ?> 1080w" sizes="(max-width: 900px) 92vw, 46vw" width="1080" height="565"
+            <source type="image/webp" srcset="<?= e(asset('img/board-members-sm.webp')) ?> 540w, <?= e(asset('img/board-members.webp')) ?> 1080w, <?= e(asset('img/board-members-2x.webp')) ?> 1600w" sizes="(max-width: 900px) 90vw, (max-width: 1180px) 94vw, 36vw">
+            <img src="<?= e(asset('img/board-members.jpg')) ?>" srcset="<?= e(asset('img/board-members-sm.jpg')) ?> 540w, <?= e(asset('img/board-members.jpg')) ?> 1080w, <?= e(asset('img/board-members-2x.jpg')) ?> 1600w" sizes="(max-width: 900px) 90vw, (max-width: 1180px) 94vw, 36vw" width="1080" height="565"
                  alt="Limkokwing board members standing in front of a wall of national flags and United Nations panels."
                  loading="lazy" decoding="async">
         </picture>
@@ -303,8 +304,8 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
     </div>
     <figure class="home-cta-poster">
         <picture>
-            <source type="image/webp" srcset="<?= e(asset('img/demo-poster-sm.webp')) ?> 248w, <?= e(asset('img/demo-poster.webp')) ?> 495w" sizes="(max-width: 720px) 66vw, 26vw">
-            <img src="<?= e(asset('img/demo-poster.jpg')) ?>" srcset="<?= e(asset('img/demo-poster-sm.jpg')) ?> 248w, <?= e(asset('img/demo-poster.jpg')) ?> 495w" sizes="(max-width: 720px) 66vw, 26vw" width="495" height="620"
+            <source type="image/webp" srcset="<?= e(asset('img/demo-poster-sm.webp')) ?> 248w, <?= e(asset('img/demo-poster.webp')) ?> 495w, <?= e(asset('img/demo-poster-2x.webp')) ?> 990w" sizes="(max-width: 720px) 64vw, (max-width: 1180px) 30vw, 23vw">
+            <img src="<?= e(asset('img/demo-poster.jpg')) ?>" srcset="<?= e(asset('img/demo-poster-sm.jpg')) ?> 248w, <?= e(asset('img/demo-poster.jpg')) ?> 495w, <?= e(asset('img/demo-poster-2x.jpg')) ?> 990w" sizes="(max-width: 720px) 64vw, (max-width: 1180px) 30vw, 23vw" width="495" height="620"
                  alt="Limkokwing end-of-semester Demo Week poster in black and lime."
                  loading="lazy" decoding="async">
         </picture>

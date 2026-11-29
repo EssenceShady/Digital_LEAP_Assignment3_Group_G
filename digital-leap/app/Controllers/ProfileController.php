@@ -40,6 +40,77 @@ final class ProfileController
         ]);
     }
 
+    /**
+     * Read-only profile of another member. Visibility follows the avatar ACL:
+     * staff with directory access, or people recorded together on a placement,
+     * conversation or log book entry. Contact details stay private.
+     */
+    public function person(): void
+    {
+        $targetId = (int) \qget('id', 0);
+        if ($targetId < 1 || !self::canViewAvatar($targetId)) {
+            http_response_code(404);
+            View::error(404);
+            return;
+        }
+
+        $person = Database::one(
+            'SELECT u.user_id, u.first_name, u.last_name, u.created_at,
+                    r.role_name, r.role_key, o.name AS org_name, o.sector
+             FROM users u
+             JOIN roles r ON r.role_id = u.role_id
+             LEFT JOIN organisation o ON o.org_id = u.organisation_id
+             WHERE u.user_id = ?',
+            [$targetId]
+        );
+        if ($person === null) {
+            http_response_code(404);
+            View::error(404);
+            return;
+        }
+
+        $student = null;
+        if ($person['role_key'] === 'student') {
+            $student = Database::one(
+                'SELECT programme, level, semester FROM student WHERE user_id = ?',
+                [$targetId]
+            );
+        }
+
+        $viewer = (int) Auth::id();
+        $shared = Database::one(
+            'SELECT p.start_date, p.end_date, p.status, p.internship_type, o.name AS org_name
+             FROM placement p
+             JOIN organisation o ON o.org_id = p.org_id
+             WHERE (p.mentor_id = ? OR p.supervisor_id = ? OR p.coordinator_id = ?
+                    OR p.student_id IN (SELECT student_id FROM student WHERE user_id = ?))
+               AND (p.mentor_id = ? OR p.supervisor_id = ? OR p.coordinator_id = ?
+                    OR p.student_id IN (SELECT student_id FROM student WHERE user_id = ?))
+             ORDER BY p.start_date DESC
+             LIMIT 1',
+            [$viewer, $viewer, $viewer, $viewer, $targetId, $targetId, $targetId, $targetId]
+        );
+
+        $conversationId = (int) Database::val(
+            'SELECT a.conversation_id
+             FROM conversation_member a
+             JOIN conversation_member b ON b.conversation_id = a.conversation_id AND b.user_id = ?
+             WHERE a.user_id = ?
+             ORDER BY a.conversation_id DESC
+             LIMIT 1',
+            [$targetId, $viewer]
+        );
+
+        View::render('person', [
+            'title' => trim((string) $person['first_name'] . ' ' . (string) $person['last_name']) . ' · Profile',
+            'person' => $person,
+            'student' => $student,
+            'shared' => $shared,
+            'conversationId' => $conversationId,
+            'isSelf' => $targetId === $viewer,
+        ]);
+    }
+
     public function save(): void
     {
         $userId = (int) Auth::id();

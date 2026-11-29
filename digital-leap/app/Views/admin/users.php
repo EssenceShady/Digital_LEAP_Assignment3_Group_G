@@ -75,7 +75,7 @@ $now = date('Y-m-d H:i:s');
                         <div class="cell-person">
                             <?= avatar_html($user, 'avatar avatar-sm') ?>
                             <div>
-                                <strong><?= e($user['first_name'] . ' ' . $user['last_name']) ?><?= $isSelf ? ' (you)' : '' ?></strong>
+                                <strong><a class="person-link" href="<?= e(url('person', ['id' => $id])) ?>"><?= e($user['first_name'] . ' ' . $user['last_name']) ?></a><?= $isSelf ? ' (you)' : '' ?></strong>
                                 <div class="small muted"><?= e($user['email']) ?></div>
                             </div>
                         </div>

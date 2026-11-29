@@ -18,6 +18,17 @@ the crowd photograph again. The only work done on any of them is local cropping,
 resampling and WebP encoding. No content was added, removed, extended or
 restyled, so none is captioned "illustrative".
 
+On 29 November 2026 every supplied photograph was enhanced in place: each 1x
+WebP was re-encoded from the original export at a higher quality, the half-size
+candidates were resampled from the master instead of a lossy copy, and a
+sharpened 2x candidate was derived for each scene. Retina screens now fetch the
+`-2x` file through `srcset`, and the full-viewport sign-in backdrop uses CSS
+`image-set()`, so the hero, workflow band, evidence photo, poster and sign-in
+background are no longer stretched from a sub-1x file. Nothing was redrawn,
+recoloured or replaced with generated imagery: the pass is resampling, unsharp
+masking and WebP/JPEG re-encoding only, and the `sizes` attributes were
+corrected to the measured layout widths.
+
 The earlier generated `campus-hero*.jpg` scene and its "Illustrative scene"
 caption were retired on 26 November 2026 at the owner's request; the three files
 were deleted, and no template or stylesheet references them. The graduation
@@ -37,24 +48,29 @@ one coin, then zooms the Sierra Leone flag.
 | File | Pixels | Bytes | Used by | Provenance |
 | --- | --- | --- | --- | --- |
 | `hero-crowd.jpg` | 828 × 540 | 111,025 | Landing hero lead (`srcset` 828w) and the sign-in strip above the form | **Team-supplied photograph** of students celebrating on campus. Locally cropped and resampled; no content changed |
-| `hero-crowd.webp` | 828 × 540 | 87,452 | Same two places, WebP candidate | Lossy WebP of the JPEG; served first through `<picture>` |
+| `hero-crowd.webp` | 828 × 540 | 117,762 | Same two places, WebP 1× candidate | Re-encoded 29 Nov 2026 at higher quality from the supplied export |
 | `hero-crowd-sm.jpg` | 414 × 270 | 38,560 | `srcset` 414w candidate — 1× phones and narrow windows | Downscaled from `hero-crowd.jpg`; chosen only when the layout needs ≤414 px |
-| `hero-crowd-sm.webp` | 414 × 270 | 32,946 | WebP 414w candidate | Lossy WebP of `hero-crowd-sm.jpg` |
+| `hero-crowd-sm.webp` | 414 × 270 | 45,734 | WebP 414w candidate | Resampled 29 Nov 2026 from the master, not from a lossy copy |
+| `hero-crowd-2x.jpg` / `.webp` | 1656 × 1080 | 401,618 / 343,706 | Hero 1656w candidate; sign-in `image-set()` 2x | Bicubic upscale of the supplied export with a mild unsharp mask; no content changed |
 | `campus-wall.png` | 537 × 561 | 336,483 | Landing hero inset (`.home-hero-side`), PNG fallback | **Team-supplied photograph** of the university building. Cropped and resampled |
-| `campus-wall.webp` | 537 × 561 | 32,284 | Same inset, WebP candidate | Lossy WebP of the PNG; served first |
-| `campus-wall-sm.webp` | 269 × 281 | 11,148 | WebP 269w candidate for 1× widths | Downscaled WebP; the PNG fallback keeps the full size |
+| `campus-wall.webp` | 537 × 561 | 40,074 | Same inset, WebP 1× candidate | Re-encoded 29 Nov 2026 at higher quality from the PNG master |
+| `campus-wall-sm.webp` | 269 × 281 | 16,656 | WebP 269w candidate for 1× widths | Resampled 29 Nov 2026 from the master |
+| `campus-wall-2x.jpg` / `.webp` | 1074 × 1122 | 148,206 / 99,482 | Inset 1074w candidate | Bicubic upscale with a mild unsharp mask; no content changed |
 | `internship-table.jpg` | 679 × 452 | 57,726 | Landing workflow band (`.home-band`) | **Team-supplied photograph** of students reviewing placement documents. Resampled |
-| `internship-table.webp` | 679 × 452 | 48,102 | Same band, WebP candidate | Lossy WebP of the JPEG |
+| `internship-table.webp` | 679 × 452 | 64,630 | Same band, WebP 1× candidate | Re-encoded 29 Nov 2026 at higher quality |
 | `internship-table-sm.jpg` | 340 × 226 | 20,996 | `srcset` 340w candidate, JPEG fallback | Downscaled from `internship-table.jpg` |
-| `internship-table-sm.webp` | 340 × 226 | 15,000 | WebP 340w candidate | Lossy WebP of the small JPEG |
+| `internship-table-sm.webp` | 340 × 226 | 23,268 | WebP 340w candidate | Resampled 29 Nov 2026 from the master |
+| `internship-table-2x.jpg` / `.webp` | 1358 × 904 | 224,556 / 170,528 | Band 1358w candidate — the band is ~1200 px wide at desktop | Bicubic upscale with a mild unsharp mask; no content changed |
 | `board-members.jpg` | 1080 × 565 | 110,163 | Landing evidence section (`.home-evidence-photo`) | **Team-supplied photograph** of board members before the flags. Resampled |
-| `board-members.webp` | 1080 × 565 | 75,868 | Same section, WebP candidate | Lossy WebP of the JPEG |
+| `board-members.webp` | 1080 × 565 | 105,004 | Same section, WebP 1× candidate | Re-encoded 29 Nov 2026 at higher quality |
 | `board-members-sm.jpg` | 540 × 283 | 41,499 | `srcset` 540w candidate, JPEG fallback | Downscaled from `board-members.jpg` |
-| `board-members-sm.webp` | 540 × 283 | 28,576 | WebP 540w candidate | Lossy WebP of the small JPEG |
+| `board-members-sm.webp` | 540 × 282 | 43,356 | WebP 540w candidate | Resampled 29 Nov 2026 from the master |
+| `board-members-2x.jpg` / `.webp` | 1600 × 837 | 251,107 / 175,062 | Evidence photo 1600w candidate | Bicubic upscale with a mild unsharp mask; no content changed |
 | `demo-poster.jpg` | 495 × 620 | 83,285 | Landing closing band (`.home-cta-poster`) | **Team-supplied artwork**, the Demo Week poster. No content changed |
-| `demo-poster.webp` | 495 × 620 | 66,186 | Same figure, WebP candidate | Lossy WebP of the JPEG |
+| `demo-poster.webp` | 495 × 620 | 83,860 | Same figure, WebP 1× candidate | Re-encoded 29 Nov 2026 at higher quality |
 | `demo-poster-sm.jpg` | 248 × 310 | 27,137 | `srcset` 248w candidate, JPEG fallback | Downscaled from `demo-poster.jpg` |
-| `demo-poster-sm.webp` | 248 × 310 | 20,406 | WebP 248w candidate | Lossy WebP of the small JPEG |
+| `demo-poster-sm.webp` | 248 × 310 | 28,596 | WebP 248w candidate | Resampled 29 Nov 2026 from the master |
+| `demo-poster-2x.jpg` / `.webp` | 990 × 1240 | 287,662 / 220,896 | Poster 990w candidate | Bicubic upscale with a mild unsharp mask; no content changed |
 | `earth-globe.jpg` | 447 × 447 | 43,360 | Boot splash coin, front face (PNG-free JPEG fallback) | **Team-supplied earth render.** Circular crop; no content changed |
 | `earth-globe.webp` | 447 × 447 | 39,290 | Splash coin front face, WebP candidate | Lossy WebP of the JPEG |
 | `earth-globe-sm.jpg` | 224 × 224 | 13,338 | `srcset` 224w candidate for 1× splash sizes | Downscaled from `earth-globe.jpg` |

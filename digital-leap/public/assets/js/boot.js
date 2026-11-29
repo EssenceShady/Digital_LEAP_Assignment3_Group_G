@@ -18,11 +18,10 @@
 
     var calm = root.getAttribute('data-reduce-motion') === 'on'
         || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    // The globe spins, becomes the Sierra Leone flag and rushes the camera in
-    // roughly 2.2 s; the overlay then fades. Reduced motion skips straight to
-    // the static wordmark.
-    var MIN = calm ? 600 : 2200;
-    var MAX = calm ? 1600 : 3600;
+    // The flag globe turns while the wordmark and progress line settle in;
+    // the overlay then fades. Reduced motion skips the spin and the wait.
+    var MIN = calm ? 600 : 2600;
+    var MAX = calm ? 1600 : 4000;
     var started = Date.now();
     var finished = false;
     var leaving = false;
@@ -45,7 +44,7 @@
         overlay.classList.add('is-leaving');
         window.setTimeout(function () {
             overlay.hidden = true;
-        }, calm ? 0 : 460);
+        }, calm ? 0 : 500);
     }
 
     if (document.readyState === 'complete') {

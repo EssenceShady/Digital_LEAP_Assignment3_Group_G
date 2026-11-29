@@ -484,7 +484,7 @@ final class MentorController
         }
 
         View::render('mentor/evaluation', [
-            'title' => 'Mentor evaluation',
+            'title' => 'Academic mentor evaluation (advisory)',
             'placements' => $placements,
             'placement' => $placement,
             'criteria' => $criteria,

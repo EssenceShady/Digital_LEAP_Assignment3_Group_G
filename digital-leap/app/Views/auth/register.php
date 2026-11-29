@@ -12,6 +12,9 @@ $chosenProgramme = (string) ($old['programme'] ?? '');
             <p class="muted">Register once, then submit host-organisation preferences for the internship office to review.</p>
         </div>
 
+        <?php include __DIR__ . '/_social.php'; ?>
+        <div class="auth-divider"><span>or register with your details</span></div>
+
         <form method="post" action="<?= e(url('register')) ?>" novalidate>
             <?= csrf_field() ?>
             <p class="form-section-title">Your details</p>

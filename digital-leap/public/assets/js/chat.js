@@ -39,6 +39,12 @@
     }
 
     window.requestAnimationFrame(endOfThread);
+    // Fonts and images settle after first paint; re-run once so the newest
+    // message still rests above the composer.
+    if (document.readyState !== 'complete') {
+        window.addEventListener('load', endOfThread, { once: true });
+    }
+    window.setTimeout(endOfThread, 350);
 
     document.querySelectorAll('[data-reply]').forEach(function (button) {
         button.addEventListener('click', function () {

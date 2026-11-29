@@ -9,6 +9,12 @@ Assignment 2: ranked preferences, placement allocation, weekly logbooks,
 supervisor and mentor evaluation, internship reports, weighted marking,
 moderation, publication and management reporting.
 
+> **DIVA ownership.** DIVA, the Digital Internship Virtual Assistant, is an
+> independent system designed and owned by Shadrach Saidu Saccoh Sesay. It is
+> integrated into Digital LEAP as an external feature and is not part of this
+> group submission. See `docs/DIVA-OWNERSHIP.md`, which also sets out the
+> optional, off-by-default design for a paid online model tier.
+
 **Running demo:** [open a GitHub Codespace](https://codespaces.new/EssenceShady/Digital_LEAP_Assignment3_Group_G)
 — the container builds PHP 8 + Apache and MariaDB, imports the demo seed and
 publishes the app on a forwarded HTTPS link. See `deploy/README.md` §4 for the

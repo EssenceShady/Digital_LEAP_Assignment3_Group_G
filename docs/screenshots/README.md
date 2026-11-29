@@ -192,3 +192,22 @@ phase 13 sign-in captures, which still show the previous demo name, are history.
 
 Captured in headless Chrome from the running application on the seeded database;
 the install prompt was dismissed before each frame. The full case is TC-295.
+
+## Phase 15 captures (29 November 2026)
+
+Six files in `phase15/` record the whole-system interaction pass: sortable
+tables on desktop and phones, the compact mobile sort control, and the
+on-view chart bars. Every frame is the dark Limkokwing palette, captured in
+headless Chrome against the seeded demo database with cookies cleared between
+roles.
+
+| File | Shows |
+| --- | --- |
+| `table-sort-users-1440.png` | `admin/users` with the **Account** column sorted ascending: the gold arrow on the active heading and the amber flash on the sorted cells |
+| `table-sort-grades-1440.png` | The coordinator grade sheet after sorting **Total**; the active heading carries the arrow and the column flashes |
+| `table-sort-control-390.png` | The phone grade sheet: **Sort by** select and **Ascending** toggle above the stacked cards, with Organisation sorted alphabetically |
+| `table-stacked-390.png` | The grade sheet as stacked cards, the sort heading row hidden, one card per placement |
+| `kpi-bars-1440.png` | Management **Quality indicators** after the bars have grown on view: twelve weekly columns and the grade, placement and visit meters filled to their values |
+| `kpi-bars-390.png` | The same page on a 390 × 844 phone: stacked organisation cards and filled status meters, no sideways scroll |
+
+The full run is TC-296 to TC-303 in `docs/test-log.md`.

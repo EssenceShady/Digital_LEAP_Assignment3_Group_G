@@ -19,11 +19,12 @@ $me = (int) Auth::id();
         $isMine = (int) $comment['user_id'] === $me;
         $parentAuthor = trim((string) ($comment['parent_first'] ?? '') . ' ' . (string) ($comment['parent_last'] ?? ''));
         ?>
+        <?php $commentAvatar = avatar_html(['user_id' => (int) $comment['user_id'], 'first_name' => (string) $comment['first_name'], 'last_name' => (string) $comment['last_name']], 'chat-avatar'); ?>
         <article class="chat-msg<?= $isMine ? ' is-mine' : '' ?>" id="comment-<?= (int) $comment['comment_id'] ?>">
-            <?= avatar_html(['user_id' => (int) $comment['user_id'], 'first_name' => (string) $comment['first_name'], 'last_name' => (string) $comment['last_name']], 'chat-avatar') ?>
+            <?php if ((int) $comment['user_id'] > 0): ?><a class="chat-avatar-link" href="<?= e(url('person', ['id' => (int) $comment['user_id']])) ?>" aria-label="View <?= e($author !== '' ? $author : 'member') ?> profile"><?= $commentAvatar ?></a><?php else: ?><?= $commentAvatar ?><?php endif; ?>
             <div class="chat-bubble">
                 <div class="chat-meta">
-                    <strong><?= e($author) ?></strong>
+                    <strong><?php if ((int) $comment['user_id'] > 0): ?><a class="chat-author" href="<?= e(url('person', ['id' => (int) $comment['user_id']])) ?>"><?= e($author) ?></a><?php else: ?><?= e($author) ?><?php endif; ?></strong>
                     <span class="small muted"><?= e($comment['role_name']) ?> · <?= e(fmt_dt($comment['created_at'])) ?></span>
                 </div>
                 <?php if ($parentAuthor !== ''): ?>

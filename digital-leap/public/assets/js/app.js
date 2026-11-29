@@ -186,6 +186,23 @@
         });
     }
 
+    function initSocialAuth() {
+        var note = document.querySelector('[data-social-note]');
+        if (!note) { return; }
+        var copy = {
+            google: 'Google sign-in is enabled on the hosted deployment, where the browser can reach Google. This build runs offline, so sign in with your Limkokwing email and password below — it opens the same workspace.',
+            apple: 'Apple sign-in is enabled on the hosted deployment, where the browser can reach Apple. This build runs offline, so sign in with your Limkokwing email and password below — it opens the same workspace.'
+        };
+        document.querySelectorAll('[data-social]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                note.textContent = copy[button.getAttribute('data-social')] || copy.google;
+                note.hidden = false;
+                var email = document.getElementById('email');
+                if (email) { email.focus(); }
+            });
+        });
+    }
+
     function initClickRows() {
         document.querySelectorAll('[data-href]').forEach(function (node) {
             if (!node.hasAttribute('tabindex') && !node.closest('a, button')) {
@@ -542,16 +559,38 @@
     }
 
     function initBars() {
-        window.requestAnimationFrame(function () {
-            document.querySelectorAll('[data-width]').forEach(function (bar) {
+        var bars = Array.prototype.slice.call(document.querySelectorAll('[data-width], [data-height]'));
+        if (!bars.length) { return; }
+        var reduced = document.documentElement.getAttribute('data-reduce-motion') === 'on'
+            || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        function paint(bar) {
+            if (bar.hasAttribute('data-width')) {
                 var width = parseFloat(bar.getAttribute('data-width') || '0');
                 bar.style.width = Math.max(0, Math.min(100, width)) + '%';
-            });
-            document.querySelectorAll('[data-height]').forEach(function (bar) {
+            } else {
                 var height = parseFloat(bar.getAttribute('data-height') || '0');
                 bar.style.height = Math.max(0, Math.min(100, height)) + '%';
-            });
-        });
+            }
+        }
+
+        /* Fill when the bar is actually on screen, so the growth is seen
+           instead of finishing below the fold. */
+        if (!reduced && 'IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) { return; }
+                    paint(entry.target);
+                    observer.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -4% 0px', threshold: 0.15 });
+            bars.forEach(function (bar) { observer.observe(bar); });
+        } else {
+            window.requestAnimationFrame(function () { bars.forEach(paint); });
+        }
+
+        /* Printing before scrolling must not produce empty tracks. */
+        window.addEventListener('beforeprint', function () { bars.forEach(paint); });
     }
 
     function initDashHero() {
@@ -568,11 +607,12 @@
     }
 
     function initDashCount() {
-        var values = document.querySelectorAll('.dash-kpis .kpi-value');
+        var values = Array.prototype.slice.call(document.querySelectorAll('.kpi-value, .tracker-percent'));
         if (!values.length) { return; }
         if (document.documentElement.getAttribute('data-reduce-motion') === 'on') { return; }
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
-        values.forEach(function (node) {
+
+        function animate(node) {
             var text = (node.textContent || '').trim();
             /* Keep any leading word ("Week ") and trailing mark ("%") intact. */
             var match = /^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(text);
@@ -598,6 +638,218 @@
                 }
             }
             window.requestAnimationFrame(frame);
+        }
+
+        if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) { return; }
+                    observer.unobserve(entry.target);
+                    animate(entry.target);
+                });
+            }, { threshold: 0.4 });
+            values.forEach(function (node) { observer.observe(node); });
+        } else {
+            values.forEach(animate);
+        }
+    }
+
+    /* Every data table becomes sortable without touching each view: click a
+       heading (or focus it and press Enter) to sort, click again to reverse.
+       Numeric and date columns are detected from their own cells. */
+    function initTableSort() {
+        var collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+        var PLACEHOLDERS = { '': 1, '—': 1, '-': 1, 'n/a': 1, 'none': 1 };
+
+        function cellText(cell) {
+            var explicit = cell.getAttribute('data-sort');
+            return (explicit !== null ? explicit : (cell.textContent || '')).trim().replace(/\s+/g, ' ');
+        }
+
+        function columnType(rows, index) {
+            var numeric = 0;
+            var dates = 0;
+            var seen = 0;
+            rows.slice(0, 40).forEach(function (row) {
+                var cell = row.cells[index];
+                if (!cell) { return; }
+                var text = cellText(cell);
+                if (PLACEHOLDERS[text.toLowerCase()]) { return; }
+                seen += 1;
+                if (/^[-+]?\d[\d,]*(?:\.\d+)?%?$/.test(text)) { numeric += 1; }
+                if (!isNaN(Date.parse(text)) && /\d/.test(text) && /[a-z\/-]/i.test(text)) { dates += 1; }
+            });
+            if (seen && numeric === seen) { return 'number'; }
+            if (seen && dates === seen) { return 'date'; }
+            return 'text';
+        }
+
+        function sortValue(cell, type) {
+            var text = cellText(cell);
+            if (PLACEHOLDERS[text.toLowerCase()]) { return null; }
+            if (type === 'number') {
+                var n = parseFloat(text.replace(/[^0-9.+-]/g, ''));
+                return isFinite(n) ? n : null;
+            }
+            if (type === 'date') {
+                var t = Date.parse(text);
+                return isNaN(t) ? null : t;
+            }
+            return text;
+        }
+
+        var controlIndex = 0;
+        document.querySelectorAll('table.table').forEach(function (table) {
+            if (table.classList.contains('matrix-table') || table.hasAttribute('data-no-sort')) { return; }
+            var head = table.tHead;
+            var body = table.tBodies[0];
+            if (!head || !body || body.rows.length < 2 || !head.rows.length) { return; }
+            var header = head.rows[head.rows.length - 1];
+            var rows = Array.prototype.slice.call(body.rows).map(function (row, i) {
+                return { row: row, order: i };
+            });
+            var sorters = [];
+
+            Array.prototype.forEach.call(header.cells, function (th, index) {
+                if (!th.textContent.trim() || th.hasAttribute('data-no-sort') || th.colSpan > 1) { return; }
+                th.classList.add('is-sortable');
+                th.setAttribute('role', 'button');
+                th.setAttribute('tabindex', '0');
+                th.setAttribute('aria-sort', 'none');
+                th.title = 'Sort by ' + th.textContent.trim();
+
+                /* Start at -1 so the first click sorts ascending. */
+                var direction = -1;
+                function apply() {
+                    var column = columnType(rows.map(function (item) { return item.row; }), index);
+                    rows.sort(function (a, b) {
+                        var av = sortValue(a.row.cells[index], column);
+                        var bv = sortValue(b.row.cells[index], column);
+                        if (av === null && bv === null) { return a.order - b.order; }
+                        if (av === null) { return 1; }
+                        if (bv === null) { return -1; }
+                        var result = column === 'text' ? collator.compare(String(av), String(bv)) : (av < bv ? -1 : av > bv ? 1 : 0);
+                        return result === 0 ? a.order - b.order : result * direction;
+                    });
+                    var fragment = document.createDocumentFragment();
+                    rows.forEach(function (item) { fragment.appendChild(item.row); });
+                    body.appendChild(fragment);
+                    Array.prototype.forEach.call(header.cells, function (other) {
+                        other.setAttribute('aria-sort', other === th ? (direction === 1 ? 'ascending' : 'descending') : 'none');
+                    });
+                    Array.prototype.forEach.call(rows, function (item) {
+                        var cell = item.row.cells[index];
+                        if (!cell) { return; }
+                        cell.classList.remove('is-sorted-cell');
+                        void cell.offsetWidth;
+                        cell.classList.add('is-sorted-cell');
+                    });
+                }
+
+                function activate() {
+                    direction = direction === 1 ? -1 : 1;
+                    apply();
+                }
+
+                function sortBy(dir) {
+                    direction = dir === 'desc' ? -1 : 1;
+                    apply();
+                }
+                sorters.push({ label: th.textContent.trim(), sort: sortBy });
+
+                th.addEventListener('click', activate);
+                th.addEventListener('keydown', function (event) {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        activate();
+                    }
+                });
+            });
+
+            /* Stacked cards hide their heading row on phones, so the same
+               sorter gets a compact control above the table. CSS keeps it
+               hidden while the headings themselves are clickable. */
+            if (table.classList.contains('table--stack') && sorters.length) {
+                var wrap = table.closest('.table-wrap');
+                var host = wrap ? wrap.parentNode : table.parentNode;
+                if (host) {
+                    var bar = document.createElement('div');
+                    bar.className = 'table-sort-bar';
+                    bar.setAttribute('role', 'group');
+                    bar.setAttribute('aria-label', 'Sort rows');
+                    var label = document.createElement('label');
+                    label.textContent = 'Sort by';
+                    var select = document.createElement('select');
+                    select.className = 'table-sort-select';
+                    select.id = 'table-sort-' + (controlIndex += 1);
+                    label.setAttribute('for', select.id);
+                    var keep = document.createElement('option');
+                    keep.value = '';
+                    keep.textContent = 'Original order';
+                    select.appendChild(keep);
+                    sorters.forEach(function (sorter, i) {
+                        var option = document.createElement('option');
+                        option.value = String(i);
+                        option.textContent = sorter.label;
+                        select.appendChild(option);
+                    });
+                    var toggle = document.createElement('button');
+                    toggle.type = 'button';
+                    toggle.className = 'btn btn-sm btn-quiet';
+                    toggle.textContent = 'Ascending';
+                    toggle.disabled = true;
+                    toggle.setAttribute('aria-label', 'Toggle sort direction');
+
+                    function restore() {
+                        rows.sort(function (a, b) { return a.order - b.order; });
+                        var fragment = document.createDocumentFragment();
+                        rows.forEach(function (item) { fragment.appendChild(item.row); });
+                        body.appendChild(fragment);
+                        Array.prototype.forEach.call(header.cells, function (cell) {
+                            cell.setAttribute('aria-sort', 'none');
+                        });
+                        Array.prototype.forEach.call(rows, function (item) {
+                            Array.prototype.forEach.call(item.row.cells, function (cell) {
+                                cell.classList.remove('is-sorted-cell');
+                            });
+                        });
+                    }
+
+                    select.addEventListener('change', function () {
+                        var sorter = sorters[parseInt(select.value, 10)];
+                        if (!sorter) {
+                            toggle.disabled = true;
+                            toggle.removeAttribute('data-dir');
+                            toggle.textContent = 'Ascending';
+                            restore();
+                            return;
+                        }
+                        toggle.disabled = false;
+                        toggle.setAttribute('data-dir', 'asc');
+                        toggle.textContent = 'Ascending';
+                        sorter.sort('asc');
+                    });
+                    toggle.addEventListener('click', function () {
+                        var sorter = sorters[parseInt(select.value, 10)];
+                        if (!sorter) { return; }
+                        var next = toggle.getAttribute('data-dir') === 'asc' ? 'desc' : 'asc';
+                        toggle.setAttribute('data-dir', next);
+                        toggle.textContent = next === 'asc' ? 'Ascending' : 'Descending';
+                        sorter.sort(next);
+                    });
+
+                    bar.appendChild(label);
+                    bar.appendChild(select);
+                    bar.appendChild(toggle);
+                    host.insertBefore(bar, wrap || table);
+                }
+            }
+
+            if (header.cells.length > 1) {
+                table.setAttribute('data-sort-ready', '1');
+                // Faint guide so users can discover the headings.
+                table.classList.add('table-sortable');
+            }
         });
     }
 
@@ -1817,6 +2069,7 @@
         initPasswords();
         initPasswordMeters();
         initDemoRoles();
+        initSocialAuth();
         initClickRows();
         initAlerts();
         initTour();
@@ -1827,6 +2080,7 @@
         initBars();
         initDashHero();
         initDashCount();
+        initTableSort();
         initComments();
         initDiva();
         initDivaShortcut();

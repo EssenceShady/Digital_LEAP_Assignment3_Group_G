@@ -40,6 +40,9 @@ return [
     // Shared signed-in pages
     'GET dashboard' => [DashboardController::class, 'index', 'dashboard.view'],
     'GET profile' => [ProfileController::class, 'show', 'profile.view'],
+    // Read-only profile of someone you already work with. The controller runs
+    // the avatar ACL, so a shared placement, conversation or log book is enough.
+    'GET person' => [ProfileController::class, 'person', 'auth'],
     'POST profile' => [ProfileController::class, 'save', 'profile.edit'],
     'POST profile/cv' => [ProfileController::class, 'cv', 'profile.edit'],
     'POST profile/avatar' => [ProfileController::class, 'avatarUpload', 'profile.edit'],
