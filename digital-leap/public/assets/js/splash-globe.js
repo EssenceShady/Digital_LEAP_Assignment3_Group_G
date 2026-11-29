@@ -69,15 +69,18 @@
     }
 
     function crescent(g, cx, cy, r, color) {
+        /* Outer disc with the offset inner disc cut out by the even-odd rule.
+           destination-out punched transparent pixels through the whole atlas,
+           and those read back as black once the sphere is shaded. */
+        var ox = cx + r * 0.34;
+        var oy = cy - r * 0.12;
+        var ir = r * 0.86;
         g.fillStyle = color;
         g.beginPath();
-        g.arc(cx, cy, r, 0, Math.PI * 2);
-        g.fill();
-        g.globalCompositeOperation = 'destination-out';
-        g.beginPath();
-        g.arc(cx + r * 0.34, cy - r * 0.12, r * 0.86, 0, Math.PI * 2);
-        g.fill();
-        g.globalCompositeOperation = 'source-over';
+        g.arc(cx, cy, r, 0, Math.PI * 2, false);
+        g.moveTo(ox + ir, oy);
+        g.arc(ox, oy, ir, 0, Math.PI * 2, false);
+        g.fill('evenodd');
     }
 
     function cross(g, x, y, w, h, color, thickness, nordic) {
@@ -133,65 +136,285 @@
         g.restore();
     }
 
-    /* Each painter receives (g, x, y, w, h) for one atlas cell. */
-    var FLAGS = [
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#1EB53A', '#ffffff', '#0072C6']); },           // Sierra Leone
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#008751', '#ffffff', '#008751'], true); },      // Nigeria
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#CE1126', '#FCD116', '#006B3F']); star(g, x + w / 2, y + h / 2, h * 0.2, '#111111'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#000000', '#ffffff', '#BB0000', '#ffffff', '#006600']); g.fillStyle = '#BB0000'; g.beginPath(); g.moveTo(x + w * 0.25, y); g.lineTo(x + w * 0.4, y); g.lineTo(x + w * 0.4, y + h); g.lineTo(x + w * 0.25, y + h); g.fill(); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#007A4D', '#ffffff', '#002395']); g.fillStyle = '#DE3831'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x, y + h); g.fill(); },
-        function (g, x, y, w, h) { g.fillStyle = '#CE1126'; g.fillRect(x, y, w, h); star(g, x + w / 2, y + h / 2, h * 0.24, '#006233'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#00853F', '#FDEF42', '#E31B23'], true); star(g, x + w / 2, y + h / 2, h * 0.17, '#00853F'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#007A5E', '#CE1126', '#FCD116'], true); star(g, x + w / 2, y + h / 2, h * 0.16, '#FCD116'); },
-        function (g, x, y, w, h) { g.fillStyle = '#1EB53A'; g.fillRect(x, y, w, h); g.fillStyle = '#00A3DD'; g.beginPath(); g.moveTo(x, y + h); g.lineTo(x + w, y + h); g.lineTo(x + w, y + h * 0.2); g.fill(); g.fillStyle = '#000'; g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + h * 0.2); g.lineTo(x + w, y + h); g.fill(); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#000000', '#FCDC04', '#D90000', '#000000', '#FCDC04', '#D90000']); disc(g, x + w / 2, y + h / 2, h * 0.2, '#ffffff'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#00A1DE', '#FAD201', '#20603D']); disc(g, x + w * 0.72, y + h * 0.4, h * 0.12, '#E5BE01'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#078930', '#FCDD09', '#DA121A']); disc(g, x + w / 2, y + h / 2, h * 0.14, '#0F47AF'); star(g, x + w / 2, y + h / 2, h * 0.11, '#FCDD09'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#CE1126', '#0C1C8C', '#3A7728']); g.fillStyle = '#fff'; g.fillRect(x, y + h * 0.3, w, h * 0.06); g.fillRect(x, y + h * 0.63, w, h * 0.06); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#BF0A30', '#ffffff', '#BF0A30', '#ffffff', '#BF0A30', '#ffffff', '#BF0A30']); g.fillStyle = '#002868'; g.fillRect(x, y, w * 0.36, h * 0.4); star(g, x + w * 0.18, y + h * 0.2, h * 0.11, '#fff'); },
-        function (g, x, y, w, h) { g.fillStyle = '#fff'; g.fillRect(x, y, w, h); for (var i = 0; i < 7; i += 1) { g.fillStyle = i % 2 ? '#fff' : '#CC0001'; g.fillRect(x, y + (h / 7) * i, w, h / 7); } g.fillStyle = '#010066'; g.fillRect(x, y, w * 0.42, h * 0.54); star(g, x + w * 0.21, y + h * 0.27, h * 0.12, '#FFCC00'); crescent(g, x + w * 0.3, y + h * 0.27, h * 0.09, '#FFCC00'); },
-        function (g, x, y, w, h) { g.fillStyle = '#DE2910'; g.fillRect(x, y, w, h); star(g, x + w * 0.22, y + h * 0.34, h * 0.2, '#FFDE00'); star(g, x + w * 0.42, y + h * 0.2, h * 0.07, '#FFDE00'); star(g, x + w * 0.46, y + h * 0.38, h * 0.07, '#FFDE00'); star(g, x + w * 0.44, y + h * 0.56, h * 0.07, '#FFDE00'); star(g, x + w * 0.36, y + h * 0.64, h * 0.07, '#FFDE00'); },
-        function (g, x, y, w, h) { g.fillStyle = '#fff'; g.fillRect(x, y, w, h); disc(g, x + w / 2, y + h / 2, h * 0.28, '#BC002D'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#FF9933', '#ffffff', '#138808']); disc(g, x + w / 2, y + h / 2, h * 0.1, '#000080'); },
-        function (g, x, y, w, h) { g.fillStyle = '#01411C'; g.fillRect(x, y, w, h); g.fillStyle = '#fff'; g.fillRect(x, y, w * 0.24, h); crescent(g, x + w * 0.62, y + h * 0.44, h * 0.2, '#fff'); star(g, x + w * 0.72, y + h * 0.28, h * 0.08, '#fff'); },
-        function (g, x, y, w, h) { g.fillStyle = '#006A4E'; g.fillRect(x, y, w, h); disc(g, x + w * 0.46, y + h / 2, h * 0.26, '#F42A41'); },
-        function (g, x, y, w, h) { unionJack(g, x, y, w, h); },
-        function (g, x, y, w, h) { for (var i = 0; i < 13; i += 1) { g.fillStyle = i % 2 ? '#fff' : '#B22234'; g.fillRect(x, y + (h / 13) * i, w, h / 13); } g.fillStyle = '#3C3B6E'; g.fillRect(x, y, w * 0.42, h * 0.54); g.fillStyle = '#fff'; for (var r = 0; r < 4; r += 1) { for (var c = 0; c < 5; c += 1) { g.fillRect(x + w * 0.05 + c * w * 0.075, y + h * 0.08 + r * h * 0.11, 2.5, 2.5); } } },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#0055A4', '#ffffff', '#EF4135'], true); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#000000', '#DD0000', '#FFCE00']); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#009246', '#ffffff', '#CE2B37'], true); },
-        function (g, x, y, w, h) { g.fillStyle = '#009C3B'; g.fillRect(x, y, w, h); g.fillStyle = '#FFDF00'; g.beginPath(); g.moveTo(x + w / 2, y + h * 0.14); g.lineTo(x + w * 0.86, y + h / 2); g.lineTo(x + w / 2, y + h * 0.86); g.lineTo(x + w * 0.14, y + h / 2); g.fill(); disc(g, x + w / 2, y + h / 2, h * 0.21, '#002776'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#74ACDF', '#ffffff', '#74ACDF']); disc(g, x + w / 2, y + h / 2, h * 0.1, '#F6B40E'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#006847', '#ffffff', '#CE1126'], true); disc(g, x + w / 2, y + h / 2, h * 0.1, '#8B5A2B'); },
-        function (g, x, y, w, h) { g.fillStyle = '#fff'; g.fillRect(x, y, w, h); g.fillStyle = '#D80621'; g.fillRect(x, y, w * 0.25, h); g.fillRect(x + w * 0.75, y, w * 0.25, h); star(g, x + w / 2, y + h / 2, h * 0.24, '#D80621'); },
-        function (g, x, y, w, h) { g.fillStyle = '#00247D'; g.fillRect(x, y, w, h); g.fillStyle = '#fff'; star(g, x + w * 0.7, y + h * 0.3, h * 0.1, '#fff'); star(g, x + w * 0.78, y + h * 0.56, h * 0.07, '#fff'); star(g, x + w * 0.62, y + h * 0.64, h * 0.07, '#fff'); star(g, x + w * 0.3, y + h * 0.5, h * 0.06, '#fff'); unionJack(g, x, y, w * 0.42, h * 0.5); },
-        function (g, x, y, w, h) { g.fillStyle = '#00247D'; g.fillRect(x, y, w, h); unionJack(g, x, y, w * 0.44, h * 0.5); star(g, x + w * 0.72, y + h * 0.36, h * 0.08, '#CC142B'); star(g, x + w * 0.82, y + h * 0.56, h * 0.08, '#CC142B'); },
-        function (g, x, y, w, h) { g.fillStyle = '#009B3A'; g.fillRect(x, y, w, h); g.strokeStyle = '#FED100'; g.lineWidth = h * 0.16; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + h); g.stroke(); g.fillStyle = '#000'; g.fillRect(x + w * 0.45, y, w * 0.1, h); },
-        function (g, x, y, w, h) { g.fillStyle = '#DA1A35'; g.fillRect(x, y, w, h); g.fillStyle = '#000'; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + h); g.lineTo(x + w * 0.55, y); g.fill(); g.fillStyle = '#fff'; g.fillRect(x + w * 0.5, y, w * 0.06, h); },
-        function (g, x, y, w, h) { g.fillStyle = '#006C35'; g.fillRect(x, y, w, h); g.strokeStyle = '#fff'; g.lineWidth = Math.max(2, h * 0.035); g.beginPath(); g.moveTo(x + w * 0.18, y + h * 0.7); g.lineTo(x + w * 0.82, y + h * 0.7); g.stroke(); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#00732F', '#ffffff', '#000000']); g.fillStyle = '#FF0000'; g.fillRect(x, y, w * 0.26, h); },
-        function (g, x, y, w, h) { g.fillStyle = '#8A1538'; g.fillRect(x, y, w, h); g.fillStyle = '#fff'; for (var i = 0; i < 9; i += 1) { g.beginPath(); g.moveTo(x, y + (h / 9) * i); g.lineTo(x + w * 0.3, y + (h / 9) * (i + 0.5)); g.lineTo(x, y + (h / 9) * (i + 1)); g.fill(); } },
-        function (g, x, y, w, h) { g.fillStyle = '#E30A17'; g.fillRect(x, y, w, h); crescent(g, x + w * 0.42, y + h / 2, h * 0.22, '#fff'); star(g, x + w * 0.6, y + h / 2, h * 0.09, '#fff'); },
-        function (g, x, y, w, h) { g.fillStyle = '#fff'; g.fillRect(x, y, w, h); disc(g, x + w / 2, y + h / 2, h * 0.2, '#CD2E3A'); g.fillStyle = '#0047A0'; g.beginPath(); g.arc(x + w / 2, y + h / 2, h * 0.2, Math.PI, 0); g.fill(); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#CE1126', '#ffffff']); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#A51931', '#ffffff', '#2D2A4A', '#ffffff', '#A51931']); g.fillStyle = '#2D2A4A'; g.fillRect(x, y + h * 0.35, w, h * 0.3); },
-        function (g, x, y, w, h) { g.fillStyle = '#DA251D'; g.fillRect(x, y, w, h); star(g, x + w / 2, y + h / 2, h * 0.26, '#FFFF00'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#0038A8', '#CE1126']); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w * 0.4, y + h / 2); g.lineTo(x, y + h); g.fill(); disc(g, x + w * 0.12, y + h * 0.3, h * 0.06, '#FCD116'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#ED2939', '#ffffff']); crescent(g, x + w * 0.3, y + h * 0.32, h * 0.16, '#fff'); star(g, x + w * 0.38, y + h * 0.2, h * 0.05, '#fff'); star(g, x + w * 0.42, y + h * 0.32, h * 0.05, '#fff'); star(g, x + w * 0.38, y + h * 0.44, h * 0.05, '#fff'); },
-        function (g, x, y, w, h) { g.fillStyle = '#8D153A'; g.fillRect(x, y, w, h); g.fillStyle = '#FF7900'; g.fillRect(x + w * 0.18, y, w * 0.12, h); g.fillStyle = '#00534E'; g.fillRect(x + w * 0.32, y, w * 0.12, h); g.fillStyle = '#FFB700'; g.fillRect(x + w * 0.46, y, w * 0.14, h); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#EE161F', '#ffffff', '#EE161F']); star(g, x + w / 2, y + h / 2, h * 0.16, '#00A651'); },
-        function (g, x, y, w, h) { g.fillStyle = '#046A38'; g.fillRect(x, y, w * 0.4, h); g.fillStyle = '#DA020E'; g.fillRect(x + w * 0.4, y, w * 0.6, h); disc(g, x + w * 0.4, y + h / 2, h * 0.22, '#FFE900'); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#AA151B', '#F1BF00', '#AA151B']); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#AE1C28', '#ffffff', '#21468B']); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#000000', '#FDDA24', '#EF3340'], true); },
-        function (g, x, y, w, h) { g.fillStyle = '#006AA7'; g.fillRect(x, y, w, h); cross(g, x, y, w, h, '#FECC00', h * 0.16, true); },
-        function (g, x, y, w, h) { g.fillStyle = '#BA0C2F'; g.fillRect(x, y, w, h); cross(g, x, y, w, h, '#fff', h * 0.2, true); cross(g, x, y, w, h, '#00205B', h * 0.1, true); },
-        function (g, x, y, w, h) { g.fillStyle = '#C8102E'; g.fillRect(x, y, w, h); cross(g, x, y, w, h, '#fff', h * 0.12, true); },
-        function (g, x, y, w, h) { g.fillStyle = '#fff'; g.fillRect(x, y, w, h); cross(g, x, y, w, h, '#002F6C', h * 0.22, true); },
-        function (g, x, y, w, h) { g.fillStyle = '#D52B1E'; g.fillRect(x, y, w, h); cross(g, x, y, w, h, '#fff', h * 0.2); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#ffffff', '#DC143C']); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#0057B7', '#FFD700']); },
-        function (g, x, y, w, h) { bands(g, x, y, w, h, ['#009A49', '#fff', '#FF7900'], true); }
+    function triangle(g, a1, b1, a2, b2, a3, b3, color) {
+        g.fillStyle = color;
+        g.beginPath();
+        g.moveTo(a1, b1);
+        g.lineTo(a2, b2);
+        g.lineTo(a3, b3);
+        g.closePath();
+        g.fill();
+    }
+
+    /* One painter per country. Each receives (g, x, y, w, h) for its atlas cell. */
+    var FLAGS = {
+        sierra: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#1EB53A', '#ffffff', '#0072C6']); },
+        nigeria: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#008751', '#ffffff', '#008751'], true); },
+        ghana: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#CE1126', '#FCD116', '#006B3F']); star(g, x + w / 2, y + h / 2, h * 0.2, '#111111'); },
+        kenya: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#000000', '#ffffff', '#BB0000', '#ffffff', '#006600']); },
+        tanzania: function (g, x, y, w, h) {
+            g.fillStyle = '#1EB53A';
+            g.fillRect(x, y, w, h);
+            triangle(g, x + w, y + h * 0.12, x + w, y + h, x, y + h, '#00A3DD');
+            g.strokeStyle = '#FCD116';
+            g.lineWidth = Math.max(2, h * 0.17);
+            g.beginPath(); g.moveTo(x, y + h); g.lineTo(x + w, y); g.stroke();
+            g.strokeStyle = '#000000';
+            g.lineWidth = Math.max(2, h * 0.12);
+            g.beginPath(); g.moveTo(x, y + h); g.lineTo(x + w, y); g.stroke();
+        },
+        uganda: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#000000', '#FCDC04', '#D90000', '#000000', '#FCDC04', '#D90000']); disc(g, x + w / 2, y + h / 2, h * 0.2, '#ffffff'); },
+        rwanda: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#00A1DE', '#FAD201', '#20603D']); disc(g, x + w * 0.72, y + h * 0.4, h * 0.12, '#E5BE01'); },
+        burundi: function (g, x, y, w, h) {
+            g.fillStyle = '#CE1126';
+            g.fillRect(x, y, w, h);
+            g.strokeStyle = '#ffffff';
+            g.lineWidth = Math.max(2, h * 0.12);
+            g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + h); g.moveTo(x + w, y); g.lineTo(x, y + h); g.stroke();
+            disc(g, x + w / 2, y + h / 2, h * 0.2, '#ffffff');
+            star(g, x + w / 2, y + h / 2, h * 0.12, '#1EB53A');
+        },
+        ethiopia: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#078930', '#FCDD09', '#DA121A']); disc(g, x + w / 2, y + h / 2, h * 0.15, '#0F47AF'); star(g, x + w / 2, y + h / 2, h * 0.1, '#FCDD09'); },
+        eritrea: function (g, x, y, w, h) {
+            triangle(g, x, y, x + w, y, x, y + h, '#12A0D7');
+            triangle(g, x, y, x + w, y + h, x, y + h, '#0F8B3C');
+            triangle(g, x, y, x + w * 0.45, y + h / 2, x, y + h, '#DA121A');
+            g.strokeStyle = '#FCDD09';
+            g.lineWidth = Math.max(2, h * 0.05);
+            g.beginPath(); g.arc(x + w * 0.18, y + h / 2, h * 0.14, Math.PI * 0.9, Math.PI * 2.1); g.stroke();
+        },
+        djibouti: function (g, x, y, w, h) {
+            bands(g, x, y, w, h, ['#6AB2E7', '#12AD2B']);
+            triangle(g, x, y, x + w * 0.5, y + h / 2, x, y + h, '#ffffff');
+            star(g, x + w * 0.16, y + h / 2, h * 0.1, '#D7141A');
+        },
+        somalia: function (g, x, y, w, h) { g.fillStyle = '#4189DD'; g.fillRect(x, y, w, h); star(g, x + w / 2, y + h / 2, h * 0.26, '#ffffff'); },
+        sudan: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#D21034', '#ffffff', '#000000']); triangle(g, x, y, x + w * 0.4, y + h / 2, x, y + h, '#007229'); },
+        egypt: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#CE1126', '#ffffff', '#000000']); disc(g, x + w / 2, y + h / 2, h * 0.09, '#C09300'); },
+        libya: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#E70013', '#000000', '#239E46']); crescent(g, x + w / 2, y + h / 2, h * 0.18, '#ffffff'); star(g, x + w / 2 + h * 0.14, y + h / 2, h * 0.07, '#ffffff'); },
+        tunisia: function (g, x, y, w, h) { g.fillStyle = '#E70013'; g.fillRect(x, y, w, h); disc(g, x + w / 2, y + h / 2, h * 0.27, '#ffffff'); crescent(g, x + w / 2, y + h / 2, h * 0.17, '#E70013'); star(g, x + w / 2 + h * 0.13, y + h / 2, h * 0.07, '#E70013'); },
+        algeria: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#006233', '#ffffff'], true); crescent(g, x + w / 2 + w * 0.03, y + h / 2, h * 0.2, '#D21034'); star(g, x + w / 2 + w * 0.13, y + h / 2, h * 0.09, '#D21034'); },
+        morocco: function (g, x, y, w, h) { g.fillStyle = '#C1272D'; g.fillRect(x, y, w, h); star(g, x + w / 2, y + h / 2, h * 0.24, '#006233'); },
+        mauritania: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#D01C1F', '#00A95C', '#D01C1F']); crescent(g, x + w / 2, y + h * 0.52, h * 0.2, '#FFD700'); star(g, x + w / 2, y + h * 0.34, h * 0.07, '#FFD700'); },
+        mali: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#14B53A', '#FCD116', '#CE1126'], true); },
+        guinea: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#CE1126', '#FCD116', '#009460'], true); },
+        senegal: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#00853F', '#FDEF42', '#E31B23'], true); star(g, x + w / 2, y + h / 2, h * 0.17, '#00853F'); },
+        gambia: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#CE1126', '#0C1C8C', '#3A7728']); g.fillStyle = '#ffffff'; g.fillRect(x, y + h * 0.3, w, h * 0.06); g.fillRect(x, y + h * 0.63, w, h * 0.06); },
+        guinea_bissau: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#FCD116', '#009E49']); g.fillStyle = '#CE1126'; g.fillRect(x, y, w * 0.34, h); star(g, x + w * 0.17, y + h * 0.62, h * 0.12, '#000000'); },
+        niger: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#E05206', '#ffffff', '#0DB02B']); disc(g, x + w / 2, y + h / 2, h * 0.12, '#E05206'); },
+        burkina: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#EF2B2D', '#009E49']); star(g, x + w / 2, y + h / 2, h * 0.16, '#FCD116'); },
+        ivory: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#F77F00', '#ffffff', '#009E60'], true); },
+        togo: function (g, x, y, w, h) {
+            bands(g, x, y, w, h, ['#006A4E', '#FFCE00', '#006A4E', '#FFCE00', '#006A4E']);
+            g.fillStyle = '#D21034';
+            g.fillRect(x, y, w * 0.36, h * 0.4);
+            star(g, x + w * 0.18, y + h * 0.2, h * 0.1, '#ffffff');
+        },
+        benin: function (g, x, y, w, h) {
+            bands(g, x, y, w, h, ['#FCD116', '#E8112D']);
+            g.fillStyle = '#008751';
+            g.fillRect(x, y, w * 0.34, h);
+        },
+        cameroon: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#007A5E', '#CE1126', '#FCD116'], true); star(g, x + w / 2, y + h / 2, h * 0.16, '#FCD116'); },
+        car: function (g, x, y, w, h) {
+            bands(g, x, y, w, h, ['#003082', '#ffffff', '#009E49', '#FFCE00'], true);
+            g.fillStyle = '#D21034';
+            g.fillRect(x, y, w * 0.16, h);
+            star(g, x + w * 0.08, y + h * 0.5, h * 0.07, '#FFCE00');
+        },
+        chad: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#002664', '#FECB00', '#C60C30'], true); },
+        congo: function (g, x, y, w, h) {
+            g.fillStyle = '#009543';
+            g.fillRect(x, y, w, h);
+            triangle(g, x, y, x + w, y, x + w, y + h, '#FBDE4A');
+            triangle(g, x, y + h, x + w, y + h, x, y, '#DC241F');
+        },
+        drc: function (g, x, y, w, h) {
+            g.fillStyle = '#007FFF';
+            g.fillRect(x, y, w, h);
+            g.strokeStyle = '#F7D618';
+            g.lineWidth = h * 0.16;
+            g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + h); g.stroke();
+            g.strokeStyle = '#CE1021';
+            g.lineWidth = h * 0.07;
+            g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + h); g.stroke();
+            star(g, x + w * 0.24, y + h * 0.26, h * 0.12, '#F7D618');
+        },
+        gabon: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#009E60', '#FCD116', '#3A75C4']); },
+        eq_guinea: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#3E9A00', '#ffffff', '#E32118']); triangle(g, x, y, x + w * 0.38, y + h / 2, x, y + h, '#0073C6'); },
+        angola: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#CE1126', '#000000']); g.strokeStyle = '#F9D616'; g.lineWidth = Math.max(2, h * 0.05); g.beginPath(); g.arc(x + w * 0.5, y + h * 0.52, h * 0.13, 0, Math.PI * 2); g.stroke(); },
+        zambia: function (g, x, y, w, h) {
+            g.fillStyle = '#198A00';
+            g.fillRect(x, y, w, h);
+            g.fillStyle = '#DE2010';
+            g.fillRect(x + w * 0.66, y, w * 0.12, h);
+            g.fillStyle = '#000000';
+            g.fillRect(x + w * 0.78, y, w * 0.12, h);
+            g.fillStyle = '#EF7D00';
+            g.fillRect(x + w * 0.9, y, w * 0.1, h);
+            g.beginPath(); g.arc(x + w * 0.7, y + h * 0.2, h * 0.07, 0, Math.PI * 2); g.fill();
+        },
+        malawi: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#000000', '#CE1126', '#339E35']); disc(g, x + w / 2, y + h * 0.3, h * 0.12, '#CE1126'); },
+        mozambique: function (g, x, y, w, h) {
+            bands(g, x, y, w, h, ['#009739', '#F8D000', '#000000', '#F8D000', '#D21034']);
+            triangle(g, x, y, x + w * 0.42, y + h / 2, x, y + h, '#D21034');
+            star(g, x + w * 0.16, y + h * 0.5, h * 0.08, '#F8D000');
+        },
+        zimbabwe: function (g, x, y, w, h) {
+            bands(g, x, y, w, h, ['#009739', '#FCE300', '#D21034', '#000000', '#D21034', '#FCE300', '#009739']);
+            triangle(g, x, y, x + w * 0.34, y + h / 2, x, y + h, '#ffffff');
+            star(g, x + w * 0.12, y + h * 0.5, h * 0.08, '#D21034');
+        },
+        botswana: function (g, x, y, w, h) {
+            g.fillStyle = '#75AADB';
+            g.fillRect(x, y, w, h);
+            g.fillStyle = '#ffffff';
+            g.fillRect(x, y + h * 0.4, w, h * 0.2);
+            g.fillStyle = '#000000';
+            g.fillRect(x, y + h * 0.45, w, h * 0.1);
+        },
+        namibia: function (g, x, y, w, h) {
+            g.fillStyle = '#003580';
+            g.fillRect(x, y, w, h);
+            triangle(g, x, y + h, x + w, y + h, x + w, y, '#009543');
+            g.strokeStyle = '#ffffff';
+            g.lineWidth = Math.max(2, h * 0.08);
+            g.beginPath(); g.moveTo(x, y + h); g.lineTo(x + w, y); g.stroke();
+            g.strokeStyle = '#D21034';
+            g.lineWidth = Math.max(2, h * 0.05);
+            g.beginPath(); g.moveTo(x, y + h); g.lineTo(x + w, y); g.stroke();
+            disc(g, x + w * 0.2, y + h * 0.24, h * 0.08, '#FFCE00');
+        },
+        south_africa: function (g, x, y, w, h) {
+            g.fillStyle = '#DE3831';
+            g.fillRect(x, y, w, h * 0.5);
+            g.fillStyle = '#002395';
+            g.fillRect(x, y + h * 0.5, w, h * 0.5);
+            g.fillStyle = '#ffffff';
+            g.fillRect(x, y + h * 0.42, w, h * 0.16);
+            g.fillStyle = '#007A4D';
+            g.fillRect(x, y + h * 0.46, w, h * 0.08);
+            triangle(g, x, y + h * 0.5, x + w * 0.36, y + h * 0.5, x, y + h * 0.08, '#000000');
+            triangle(g, x, y + h * 0.5, x + w * 0.36, y + h * 0.5, x, y + h * 0.92, '#000000');
+            triangle(g, x, y + h * 0.42, x + w * 0.3, y + h * 0.5, x, y + h * 0.58, '#FFB612');
+        },
+        madagascar: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#FC3D32', '#007E3A']); g.fillStyle = '#ffffff'; g.fillRect(x, y, w * 0.32, h); },
+        comoros: function (g, x, y, w, h) {
+            bands(g, x, y, w, h, ['#FFC61E', '#ffffff', '#CE1126', '#3A75C4']);
+            crescent(g, x + w * 0.24, y + h * 0.5, h * 0.18, '#ffffff');
+            star(g, x + w * 0.34, y + h * 0.32, h * 0.05, '#ffffff');
+            star(g, x + w * 0.36, y + h * 0.68, h * 0.05, '#ffffff');
+        },
+        mauritius: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#EA2839', '#1A206D', '#FFD500', '#00A551']); },
+        malaysia: function (g, x, y, w, h) {
+            g.fillStyle = '#ffffff';
+            g.fillRect(x, y, w, h);
+            for (var i = 0; i < 7; i += 1) {
+                g.fillStyle = i % 2 ? '#ffffff' : '#CC0001';
+                g.fillRect(x, y + (h / 7) * i, w, h / 7);
+            }
+            g.fillStyle = '#010066';
+            g.fillRect(x, y, w * 0.44, h * 0.54);
+            star(g, x + w * 0.2, y + h * 0.26, h * 0.12, '#FFCC00');
+            crescent(g, x + w * 0.3, y + h * 0.26, h * 0.08, '#FFCC00');
+        },
+        pakistan: function (g, x, y, w, h) { g.fillStyle = '#01411C'; g.fillRect(x, y, w, h); g.fillStyle = '#ffffff'; g.fillRect(x, y, w * 0.24, h); crescent(g, x + w * 0.62, y + h * 0.44, h * 0.2, '#ffffff'); star(g, x + w * 0.72, y + h * 0.28, h * 0.07, '#ffffff'); },
+        bangladesh: function (g, x, y, w, h) { g.fillStyle = '#006A4E'; g.fillRect(x, y, w, h); disc(g, x + w * 0.46, y + h / 2, h * 0.26, '#F42A41'); },
+        maldives: function (g, x, y, w, h) { g.fillStyle = '#D21034'; g.fillRect(x, y, w, h); g.fillStyle = '#007E3A'; g.fillRect(x + w * 0.14, y + h * 0.16, w * 0.72, h * 0.68); crescent(g, x + w * 0.52, y + h / 2, h * 0.2, '#ffffff'); },
+        saudi: function (g, x, y, w, h) { g.fillStyle = '#006C35'; g.fillRect(x, y, w, h); g.strokeStyle = '#ffffff'; g.lineWidth = Math.max(2, h * 0.035); g.beginPath(); g.moveTo(x + w * 0.16, y + h * 0.44); g.lineTo(x + w * 0.84, y + h * 0.44); g.stroke(); g.beginPath(); g.moveTo(x + w * 0.3, y + h * 0.66); g.lineTo(x + w * 0.7, y + h * 0.66); g.stroke(); },
+        uae: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#00732F', '#ffffff', '#000000']); g.fillStyle = '#FF0000'; g.fillRect(x, y, w * 0.26, h); },
+        qatar: function (g, x, y, w, h) {
+            g.fillStyle = '#ffffff';
+            g.fillRect(x, y, w, h);
+            g.fillStyle = '#8A1538';
+            g.fillRect(x + w * 0.3, y, w * 0.7, h);
+            g.beginPath();
+            g.moveTo(x + w * 0.3, y);
+            for (var i = 0; i < 9; i += 1) {
+                g.lineTo(x + w * (i % 2 ? 0.3 : 0.22), y + (h / 9) * (i + 0.5));
+            }
+            g.lineTo(x + w * 0.3, y + h);
+            g.closePath();
+            g.fill();
+        },
+        kuwait: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#007A3D', '#ffffff', '#CE1126']); triangle(g, x, y, x + w * 0.3, y + h / 2, x, y + h, '#000000'); },
+        bahrain: function (g, x, y, w, h) { g.fillStyle = '#ffffff'; g.fillRect(x, y, w, h); g.fillStyle = '#CE1126'; g.fillRect(x + w * 0.3, y, w * 0.7, h); g.beginPath(); g.moveTo(x + w * 0.3, y); for (var i = 0; i < 5; i += 1) { g.lineTo(x + w * (i % 2 ? 0.3 : 0.22), y + (h / 5) * (i + 0.5)); } g.lineTo(x + w * 0.3, y + h); g.closePath(); g.fill(); },
+        oman: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#ffffff', '#DB161B', '#008000']); g.fillStyle = '#DB161B'; g.fillRect(x, y, w * 0.26, h); },
+        jordan: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#000000', '#ffffff', '#007A3D']); triangle(g, x, y, x + w * 0.4, y + h / 2, x, y + h, '#CE1126'); star(g, x + w * 0.13, y + h * 0.5, h * 0.08, '#ffffff'); },
+        palestine: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#000000', '#ffffff', '#009736']); triangle(g, x, y, x + w * 0.42, y + h / 2, x, y + h, '#EE2A35'); },
+        syria: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#CE1126', '#ffffff', '#000000']); star(g, x + w * 0.42, y + h / 2, h * 0.07, '#007A3D'); star(g, x + w * 0.58, y + h / 2, h * 0.07, '#007A3D'); },
+        iraq: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#CE1126', '#ffffff', '#000000']); g.fillStyle = '#007A3D'; g.fillRect(x + w * 0.36, y + h * 0.4, w * 0.28, h * 0.07); },
+        lebanon: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#EE161F', '#ffffff', '#EE161F']); triangle(g, x + w / 2, y + h * 0.2, x + w * 0.7, y + h * 0.8, x + w * 0.3, y + h * 0.8, '#00A651'); },
+        turkey: function (g, x, y, w, h) { g.fillStyle = '#E30A17'; g.fillRect(x, y, w, h); crescent(g, x + w * 0.42, y + h / 2, h * 0.22, '#ffffff'); star(g, x + w * 0.6, y + h / 2, h * 0.09, '#ffffff'); },
+        azerbaijan: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#0092BC', '#E4002B', '#00AF66']); crescent(g, x + w * 0.46, y + h / 2, h * 0.14, '#ffffff'); star(g, x + w * 0.55, y + h / 2, h * 0.07, '#ffffff'); },
+        kazakhstan: function (g, x, y, w, h) { g.fillStyle = '#00AFCA'; g.fillRect(x, y, w, h); disc(g, x + w / 2, y + h * 0.4, h * 0.15, '#FEC50C'); g.fillStyle = '#FEC50C'; g.fillRect(x + w * 0.3, y + h * 0.62, w * 0.4, h * 0.07); },
+        kyrgyzstan: function (g, x, y, w, h) {
+            g.fillStyle = '#E8112D';
+            g.fillRect(x, y, w, h);
+            disc(g, x + w / 2, y + h / 2, h * 0.22, '#FFEF00');
+            g.strokeStyle = '#E8112D';
+            g.lineWidth = Math.max(1, h * 0.02);
+            for (var i = 0; i < 8; i += 1) {
+                var a2 = (Math.PI / 4) * i;
+                g.beginPath();
+                g.moveTo(x + w / 2, y + h / 2);
+                g.lineTo(x + w / 2 + Math.cos(a2) * h * 0.18, y + h / 2 + Math.sin(a2) * h * 0.18);
+                g.stroke();
+            }
+        },
+        uzbekistan: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#1EB53A', '#ffffff', '#0099B5']); g.fillStyle = '#CE1126'; g.fillRect(x, y + h * 0.31, w, h * 0.04); g.fillRect(x, y + h * 0.65, w, h * 0.04); crescent(g, x + w * 0.2, y + h * 0.2, h * 0.09, '#ffffff'); },
+        turkmenistan: function (g, x, y, w, h) { g.fillStyle = '#00843D'; g.fillRect(x, y, w, h); g.fillStyle = '#D22630'; g.fillRect(x + w * 0.3, y, w * 0.12, h); crescent(g, x + w * 0.72, y + h * 0.26, h * 0.1, '#ffffff'); star(g, x + w * 0.78, y + h * 0.44, h * 0.04, '#ffffff'); },
+        afghanistan: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#000000', '#D32011', '#007A36'], true); disc(g, x + w / 2, y + h / 2, h * 0.09, '#ffffff'); },
+        iran: function (g, x, y, w, h) { bands(g, x, y, w, h, ['#239F40', '#ffffff', '#DA0000']); disc(g, x + w / 2, y + h / 2, h * 0.12, '#DA0000'); },
+        china: function (g, x, y, w, h) {
+            g.fillStyle = '#DE2910';
+            g.fillRect(x, y, w, h);
+            star(g, x + w * 0.22, y + h * 0.32, h * 0.2, '#FFDE00');
+            star(g, x + w * 0.42, y + h * 0.18, h * 0.07, '#FFDE00');
+            star(g, x + w * 0.46, y + h * 0.36, h * 0.07, '#FFDE00');
+            star(g, x + w * 0.44, y + h * 0.54, h * 0.07, '#FFDE00');
+            star(g, x + w * 0.36, y + h * 0.64, h * 0.07, '#FFDE00');
+        },
+        usa: function (g, x, y, w, h) {
+            for (var i = 0; i < 13; i += 1) {
+                g.fillStyle = i % 2 ? '#ffffff' : '#B22234';
+                g.fillRect(x, y + (h / 13) * i, w, Math.ceil(h / 13) + 1);
+            }
+            g.fillStyle = '#3C3B6E';
+            g.fillRect(x, y, w * 0.44, h * 0.54);
+            g.fillStyle = '#ffffff';
+            for (var r = 0; r < 4; r += 1) {
+                for (var c = 0; c < 5; c += 1) {
+                    g.fillRect(x + w * 0.06 + c * w * 0.08, y + h * 0.09 + r * h * 0.11, 3, 3);
+                }
+            }
+        },
+        uk: function (g, x, y, w, h) { unionJack(g, x, y, w, h); },
+        south_korea: function (g, x, y, w, h) {
+            g.fillStyle = '#ffffff';
+            g.fillRect(x, y, w, h);
+            disc(g, x + w / 2, y + h / 2, h * 0.2, '#CD2E3A');
+            g.fillStyle = '#0047A0';
+            g.beginPath();
+            g.arc(x + w / 2, y + h / 2, h * 0.2, Math.PI, 0);
+            g.fill();
+            g.fillStyle = '#000000';
+            g.fillRect(x + w * 0.16, y + h * 0.16, w * 0.16, h * 0.05);
+            g.fillRect(x + w * 0.68, y + h * 0.79, w * 0.16, h * 0.05);
+        }
+    };
+
+    /* Fixed patchwork, sewn like the reference clip: mostly African flags with
+       Malaysia and the crescent nations around the lockup. Spans are 1/16ths. */
+    var PLAN = [
+        [['mauritania', 2], ['mali', 2], ['niger', 2], ['chad', 2], ['sudan', 2], ['ethiopia', 2], ['somalia', 2], ['senegal', 2]],
+        [['kenya', 2], ['ghana', 2], ['nigeria', 1], ['cameroon', 1], ['niger', 1], ['mauritania', 2], ['malaysia', 2], ['morocco', 1], ['tunisia', 1], ['algeria', 1], ['uk', 1], ['egypt', 1]],
+        [['guinea', 1], ['sierra', 1], ['car', 1], ['cameroon', 1], ['kenya', 1], ['nigeria', 1], ['mauritania', 1], ['malaysia', 1], ['mali', 1], ['senegal', 1], ['niger', 1], ['chad', 1], ['sudan', 1], ['ethiopia', 1], ['tanzania', 1], ['somalia', 1]],
+        [['gambia', 1], ['sierra', 1], ['car', 1], ['togo', 1], ['benin', 1], ['cameroon', 1], ['ghana', 1], ['sudan', 1], ['ethiopia', 1], ['somalia', 1], ['pakistan', 1], ['turkey', 1], ['saudi', 1], ['uae', 1], ['qatar', 1], ['oman', 1]],
+        [['sierra', 1], ['usa', 1], ['ivory', 1], ['ghana', 1], ['togo', 1], ['nigeria', 1], ['cameroon', 1], ['morocco', 1], ['algeria', 1], ['libya', 1], ['pakistan', 1], ['china', 1], ['saudi', 1], ['uae', 1], ['djibouti', 1], ['maldives', 1]],
+        [['guinea', 1], ['ivory', 1], ['ghana', 1], ['togo', 1], ['nigeria', 1], ['cameroon', 1], ['sierra', 1], ['tanzania', 2], ['uganda', 1], ['kenya', 1], ['ethiopia', 1], ['rwanda', 1], ['burundi', 1], ['car', 1], ['somalia', 1]],
+        [['zambia', 1], ['south_korea', 1], ['mozambique', 1], ['zimbabwe', 1], ['botswana', 1], ['namibia', 1], ['angola', 1], ['car', 1], ['cameroon', 1], ['togo', 1], ['ghana', 1], ['ivory', 1], ['nigeria', 1], ['mali', 1], ['senegal', 1], ['gambia', 1]],
+        [['south_africa', 2], ['namibia', 2], ['botswana', 2], ['zimbabwe', 2], ['mozambique', 2], ['madagascar', 2], ['comoros', 2], ['mauritius', 2]]
     ];
 
     var atlas = document.createElement('canvas');
@@ -201,51 +424,85 @@
     if (!a) { return; }
 
     (function paintAtlas() {
-        a.fillStyle = '#10261b';
+        var seam = 2;
+        a.fillStyle = '#f2efe6';
         a.fillRect(0, 0, ATLAS_W, ATLAS_H);
-        var rows = 8;
-        var cols = 12;
-        var cw = ATLAS_W / cols;
-        var ch = ATLAS_H / rows;
-        var seed = 7;
-        for (var r = 0; r < rows; r += 1) {
-            for (var c = 0; c < cols; c += 1) {
-                seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-                var flag = FLAGS[seed % FLAGS.length];
-                a.save();
-                a.beginPath();
-                a.rect(c * cw, r * ch, cw - 2, ch - 2);
-                a.clip();
-                a.translate(c * cw, r * ch);
-                flag(a, 0, 0, cw - 2, ch - 2);
-                a.restore();
+        var rowH = ATLAS_H / PLAN.length;
+        for (var r = 0; r < PLAN.length; r += 1) {
+            var row = PLAN[r];
+            var units = 0;
+            var n;
+            for (n = 0; n < row.length; n += 1) { units += row[n][1]; }
+            var x = 0;
+            for (n = 0; n < row.length; n += 1) {
+                var key = row[n][0];
+                var cw = (row[n][1] / units) * ATLAS_W;
+                var paint = FLAGS[key];
+                if (paint) {
+                    a.save();
+                    a.beginPath();
+                    a.rect(x, r * rowH, cw - seam, rowH - seam);
+                    a.clip();
+                    a.translate(x, r * rowH);
+                    paint(a, 0, 0, cw - seam, rowH - seam);
+                    a.restore();
+                }
+                x += cw;
             }
         }
         paintLockup(a, ATLAS_W / 2, ATLAS_H / 2);
     }());
 
+    function tracked(g, text, cx, y, spacing, strokeWidth) {
+        var i;
+        var widths = [];
+        var total = spacing * (text.length - 1);
+        for (i = 0; i < text.length; i += 1) {
+            widths[i] = g.measureText(text.charAt(i)).width;
+            total += widths[i];
+        }
+        var x = cx - total / 2;
+        if (strokeWidth) { g.lineWidth = strokeWidth; g.strokeStyle = g.fillStyle; }
+        g.textAlign = 'left';
+        for (i = 0; i < text.length; i += 1) {
+            if (strokeWidth) { g.strokeText(text.charAt(i), x, y); } else { g.fillText(text.charAt(i), x, y); }
+            x += widths[i] + spacing;
+        }
+    }
+
+    /* The reference lockup: black panel, outlined LIMKOKWING / UNIVERSITY,
+       small solid tagline, and SIERRA LEONE reversed out of a white strip. */
     function paintLockup(g, cx, cy) {
-        var w = 470;
-        var h = 300;
+        var w = 520;
+        var h = 236;
         var x = cx - w / 2;
         var y = cy - h / 2;
+        var pad = 24;
+        var serif = 'Georgia, "Times New Roman", serif';
         g.save();
-        g.fillStyle = '#ffffff';
-        g.fillRect(x - 6, y - 6, w + 12, h + 12);
-        g.fillStyle = '#0a0a0a';
+        g.fillStyle = '#070707';
         g.fillRect(x, y, w, h);
-        g.fillStyle = '#ffffff';
         g.textAlign = 'center';
         g.textBaseline = 'alphabetic';
-        g.font = '600 44px Georgia, "Times New Roman", serif';
-        g.fillText('LIMKOKWING', cx, y + 72);
-        g.font = '600 62px Georgia, "Times New Roman", serif';
-        g.fillText('UNIVERSITY', cx, y + 140);
-        g.font = '400 17px Georgia, "Times New Roman", serif';
-        g.fillText('O F   C R E A T I V E   T E C H N O L O G Y', cx, y + 178);
-        g.fillRect(x + 40, y + 206, w - 80, 2);
-        g.font = '600 34px Georgia, "Times New Roman", serif';
-        g.fillText('S I E R R A   L E O N E', cx, y + 258);
+
+        g.fillStyle = '#ffffff';
+        g.font = '600 46px ' + serif;
+        tracked(g, 'LIMKOKWING', cx, y + 56, 8, 1.6);
+        g.font = '600 60px ' + serif;
+        tracked(g, 'UNIVERSITY', cx, y + 124, 3, 1.8);
+
+        g.fillStyle = 'rgba(255, 255, 255, .7)';
+        g.fillRect(x + pad, y + 138, w - pad * 2, 2);
+        g.fillStyle = '#ffffff';
+        g.font = '400 13px ' + serif;
+        tracked(g, 'OF CREATIVE TECHNOLOGY', cx, y + 160, 7);
+
+        g.fillStyle = '#ffffff';
+        g.fillRect(x, y + 178, w, 58);
+        g.fillStyle = '#070707';
+        g.font = '600 26px ' + serif;
+        tracked(g, 'SIERRA LEONE', cx, y + 216, 9);
+        g.textAlign = 'center';
         g.restore();
     }
 
@@ -283,9 +540,9 @@
 
     var image = ctx.createImageData(SIZE, SIZE);
     var pixels = image.data;
-    var angle = 0.32;       /* yaw */
-    var tilt = -0.14;       /* pitch, negative lifts the north pole toward us */
-    var spin = 0.16;        /* radians per second */
+    var angle = 0.03;       /* yaw */
+    var tilt = -0.09;       /* pitch, negative lifts the north pole toward us */
+    var spin = 0.05;        /* radians per second */
     var last = 0;
     var raf = 0;
     var dragging = false;
@@ -363,8 +620,8 @@
 
     function start() {
         if (calm) {
-            angle = 0.42;
-            tilt = -0.1;
+            angle = 0.03;
+            tilt = -0.09;
             draw();
             return;
         }

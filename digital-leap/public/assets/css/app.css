@@ -2431,6 +2431,15 @@ body.app-shell .site-foot { margin-left: 0; }
     .foot-main { grid-template-columns: 1fr; }
 }
 
+/* The brand + links + buttons row is about 720px wide, so a 768px tablet
+   leaves it ~19px proud of the viewport and shows a horizontal scrollbar.
+   Hide the in-page links a little earlier than the rest of the landing grid. */
+@media (max-width: 830px) {
+    .home-nav { flex-wrap: wrap; gap: 12px; }
+    .home-links { display: none; }
+    .home-actions { margin-left: auto; }
+}
+
 @media (max-width: 760px) {
     .home-nav { flex-wrap: wrap; gap: 12px; padding: 14px 0; }
     .home-links { display: none; }
@@ -3907,7 +3916,9 @@ body[data-page="messages/thread"] .chat-stream { flex: 1 1 auto; min-height: 0; 
     max-height: min(62vh, 620px);
     padding: clamp(14px, 2vw, 20px);
     overflow-y: auto;
-    overscroll-behavior: contain;
+    /* Let the wheel hand off to the page at the list's end, so the section
+       below the chat stays reachable instead of trapping the scroll. */
+    overscroll-behavior-y: auto;
     scroll-behavior: smooth;
 }
 .chat-system {
@@ -5108,7 +5119,7 @@ html.no-globe .leap-boot-fallback { display: block; }
     height: 100%;
     border-radius: inherit;
     background: linear-gradient(90deg, var(--lime, #8fae4b), #d9e8a8);
-    animation: leapMeter 2.6s cubic-bezier(.25, .6, .2, 1) forwards;
+    animation: leapMeter 4.6s cubic-bezier(.25, .6, .2, 1) forwards;
 }
 .leap-boot-status {
     margin: 0;

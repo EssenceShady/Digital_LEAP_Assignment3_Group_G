@@ -20,8 +20,8 @@
         || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     // The flag globe turns while the wordmark and progress line settle in;
     // the overlay then fades. Reduced motion skips the spin and the wait.
-    var MIN = calm ? 600 : 2600;
-    var MAX = calm ? 1600 : 4000;
+    var MIN = calm ? 600 : 5000;
+    var MAX = calm ? 1600 : 5600;
     var started = Date.now();
     var finished = false;
     var leaving = false;

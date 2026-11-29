@@ -211,3 +211,24 @@ roles.
 | `kpi-bars-390.png` | The same page on a 390 × 844 phone: stacked organisation cards and filled status meters, no sideways scroll |
 
 The full run is TC-296 to TC-303 in `docs/test-log.md`.
+
+## Phase 16 captures (29 November 2026)
+
+Nine files in `phase16/` record the splash and scroll pass: the rebuilt
+flag-globe splash at desktop, tablet and phone widths, the drag interaction,
+and the two chat surfaces after the wheel has been handed from the list to
+the page. Captured in headless Chrome against the seeded demo database.
+
+| File | Shows |
+| --- | --- |
+| `splash-1440.png` | The rebuilt globe at 1440: dense national-flag patchwork with light seams and the frameless **LIMKOKWING UNIVERSITY / SIERRA LEONE** lockup, held on screen |
+| `splash-768.png` | The same stage at 768 × 1024 with no horizontal scrollbar after the nav fix |
+| `splash-390.png` | The stage on a 390 × 844 phone, globe still centred and legible |
+| `globe-drag-before.png` | The globe at rest with the lockup on the front centre |
+| `globe-drag-after.png` | The same globe after a real pointer drag: the lockup and flags have turned to the right edge of the sphere |
+| `messages-chain-1440.png` | The messages thread at 1440 after the wheel reached the list end and the page continued to its bottom, footnote in view |
+| `diva-chain-1440.png` | DIVA at 1440 after the chat log scrolled to 828 px and the page carried on to 151 px, the sections below now reachable |
+| `messages-page-390.png` | The messages page on a 390 phone scrolled to its end |
+| `diva-page-390.png` | The DIVA page on a 390 phone scrolled to its end |
+
+The full run is TC-304 to TC-308 in `docs/test-log.md`.
