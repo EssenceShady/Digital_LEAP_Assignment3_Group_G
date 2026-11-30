@@ -197,9 +197,19 @@
         ['greeting', /^(hi+|hello+|hey+|good (morning|afternoon|evening|day))[\s\p{P}]*$/iu],
         ['gratitude', /^(thanks|thank you|thx|cheers)[\s\p{P}]*$/iu],
         ['capabilities', /^(help|what can you (not )?do|what do you do|who are you|what are you|what is diva|who is diva|what can diva do)/i],
+        ['forms.list', /\b(?:what|which|all|list)\b[^?]*\bforms\b|\bhow many forms\b|\bforms\b[^?]*\b(?:system|used|needed|required)\b/i],
+        ['form.self_evaluation', /self[\s-]?(evaluation|assessment)|form e\b.*\b(self|student)|self appraisal/i],
+        ['form.e', /form e\b|assessment sheet|semester 8 assessment/i],
+        ['form.d', /form[\s-]?d\s*[12]?\b|d1 form|d2 form|host supervisor evaluation|supervisor evaluation form/i],
+        ['form.a2', /form[\s-]?a\s*2\b|\ba2\b.*form|industrial training agreement/i],
+        ['form.a3', /form[\s-]?a\s*3\b|\ba3\b.*form|placement agreement/i],
+        ['form.b', /form[\s-]?b\b|industrial training notification/i],
+        ['form.c', /form[\s-]?c\b|student['’]s report form/i],
+        ['role.who', /^who\b.*\b(approv\w*|return\w*|reject\w*|assess\w*|mark\w*|grade\w*|evaluat\w*|allocat\w*|publish\w*|sign\w*|complet\w*|upload\w*|writ\w*|manag\w*|creat\w*|verif\w*|moderat\w*)\b|\bwhich role\b|\bwhat role\b|\bwhose (job|task|responsibility)\b|\bwho is responsible\b/i],
+        ['duty', /(how (do|can|should) i|can i|may i|i want to|i need to|help me|let me)\b.*\b(approv\w*|return\w*|assess\w*|mark\w*|publish\w*|allocat\w*|moderat\w*|sign\w*|upload\w*|writ\w*|creat\w*.*\buser|reset\w*.*\bpassword|complet\w*.*\bform d)\b/i],
         ['weighting.logbook', /log\s*book.*(weight|percent|mark)|weight.*log\s*book/i],
         ['weighting', /weight(ing)?|rubric|criteria|how.*(marked|assessed)|form e|assessment.*percent/i],
-        ['evaluation', /form d\b|supervisor evaluation|self[- ]evaluation|evaluation form/i],
+        ['evaluation', /form d\b|supervisor evaluation|mentor evaluation|evaluation form|how.*evaluat/i],
         ['internship.duration', /how many weeks|how long|duration|16 weeks/i],
         ['internship.type', /in[\s-]?house|external|types? of internship|two types/i],
         ['deadline.career_fair', /career\s*fair|participation report/i],
@@ -262,8 +272,9 @@
     function categoryFor(intent, tier) {
         if (!intent) { return tier === 'retrieval' ? 'guidebook' : 'out_of_scope'; }
         if (intent === 'greeting' || intent === 'gratitude' || intent === 'capabilities') { return 'self'; }
-        if (/^weighting|^evaluation|^internship\./.test(intent)) { return 'assessment'; }
-        if (intent === 'howto') { return 'guidebook'; }
+        if (/^(weighting|evaluation$|internship\.|forms\.list$|form\.self_evaluation$|form\.e$|form\.d$)/.test(intent)) { return 'assessment'; }
+        if (/^form\./.test(intent)) { return 'guidebook'; }
+        if (intent === 'howto' || intent === 'role.who' || intent === 'duty') { return 'guidebook'; }
         return 'records';
     }
 
@@ -381,6 +392,171 @@
                 + 'Final mark: ' + known + ' of ' + a.total + ', which is ' + percent + '%.';
         }
         return { answer: answer, numbers: String(known + ' ' + maxKnown + ' ' + a.total + ' ' + a.practical + ' ' + a.report + ' ' + a.career_fair) };
+    }
+
+    /* --- system knowledge: forms and task ownership --------------------- */
+
+    // The seven forms and the ownership of each task are shipped in
+    // diva-index.json from DivaSystem.php, so the device answers them from
+    // the same source as the server.
+
+    function sys() {
+        return index.system || { forms: {}, duties: [], roles: {} };
+    }
+
+    function roleTitle(name) {
+        var roles = sys().roles || {};
+        return roles[name] || 'your role';
+    }
+
+    function pageSource(number) {
+        var page = pageOf(number);
+        if (!page) { return null; }
+        return { page: number, snippet: trim(page.text, 700), score: 1, coverage: 1 };
+    }
+
+    function withPages(sources, pages) {
+        for (var i = 0; i < pages.length; i++) {
+            var present = false;
+            for (var s = 0; s < sources.length; s++) { if (sources[s].page === pages[i]) { present = true; } }
+            if (present) { continue; }
+            var source = pageSource(pages[i]);
+            if (source) { sources.push(source); }
+        }
+        return sources;
+    }
+
+    function formKeys() {
+        var forms = sys().forms || {};
+        var order = ['a2', 'a3', 'b', 'c', 'd', 'e', 'self'];
+        var keys = [];
+        for (var i = 0; i < order.length; i++) { if (forms[order[i]]) { keys.push(order[i]); } }
+        return keys;
+    }
+
+    function formsAnswer(key) {
+        var forms = sys().forms || {};
+        var caller = role();
+        var evidence = [];
+        var sources = [];
+        var answerText = '';
+
+        if (!key) {
+            var lines = [];
+            var mine = [];
+            var keys = formKeys();
+            for (var i = 0; i < keys.length; i++) {
+                var item = forms[keys[i]];
+                lines.push('· ' + item.name + ' (' + item.pages + ') — ' + roleTitle(item.owner) + ' completes it ' + item.when + '.');
+                if (item.owner === caller) { mine.push(item.name); }
+                evidence.push({ type: 'guidebook_citation', value: 'Guidebook ' + item.pages, page: item.source });
+                sources = withPages(sources, [item.source]);
+            }
+            answerText = 'Digital LEAP and the guidebook use these internship forms:\n\n' + lines.join('\n') + '\n\n'
+                + 'Form C is the internship report the mentor marks, Form D is the host supervisor\'s workplace evaluation, and Form E is the marking sheet; the self evaluation is Form E\'s own 10% student row. A2, A3 and B are placement paperwork the internship office holds, and their facts are recorded on the placement record rather than on a separate screen.\n\n'
+                + (mine.length === 0
+                    ? 'No form in this list is completed by ' + roleTitle(caller) + '; your role reads their results on its own pages.'
+                    : 'Yours to complete: ' + mine.join(', ') + '.');
+            evidence.push({ type: 'rule', value: 'forms list: seven forms, owners and pages' });
+            return { answer: answerText, evidence: evidence, sources: sources.slice(0, 4) };
+        }
+
+        var form = forms[key];
+        if (!form) {
+            return {
+                answer: 'I do not have that form in the copy on this device.',
+                evidence: [{ type: 'rule', value: 'form not in the shipped system map' }],
+                sources: [],
+            };
+        }
+        var mineForm = form.owner === caller;
+
+        if (key === 'self') {
+            answerText = 'The self evaluation is the student\'s own 10% component of Practical Internship and a row of Form E. It is not Form D — Form D is the host supervisor\'s assessment of the student.\n\n'
+                + 'The student scores their own conduct and performance against the department criteria on the Student self evaluation page, records evidence for each score and submits; the criterion weights must total 100. In the marking model it is 10 of the 100 practical marks, alongside Form D at 40 and the logbook at 50 (guidebook page 24).\n\n'
+                + (mineForm
+                    ? 'This is your task: open the self evaluation, score each criterion honestly and submit it before the practical marks are compiled.'
+                    : 'Only the student writes this form. As ' + roleTitle(caller) + ', you can read the submitted score on the grade sheet, but you never fill it in for them.');
+            evidence.push({ type: 'rule', value: 'self evaluation: Form E 10% student row' });
+            evidence.push({ type: 'guidebook_citation', value: 'Guidebook page 24', page: 24 });
+            sources = withPages(retrieve('self evaluation form e practical marks', 2), [24]);
+            return { answer: answerText, evidence: evidence, sources: sources };
+        }
+
+        answerText = form.name + ' (' + form.pages + ') is completed by ' + roleTitle(form.owner) + ', ' + form.when + ': ' + form.purpose + '.\n\n'
+            + 'Where it lives in Digital LEAP: ' + form.where + '.';
+
+        if (key === 'd') {
+            answerText += '\n\nIt has two rounds. The student hands Form D1 to the host supervisor in week 6 and Form D2 in week 12; when D2 is complete the student and supervisor sign, the company stamps every page, and both forms return to the internship coordinator (guidebook pages 9–10). In the marking model Form D is 40 of the 100 practical marks, alongside the logbook at 50 and the self evaluation at 10 (page 24).';
+        }
+        if (key === 'e') {
+            answerText += '\n\nModule One weights Form D at 40, the student self evaluation at 10 and the logbook at 50, total 100. Module Two weights the eight report criteria: introduction 5, organisation background 15, internship position 20, difficulties 10, work environment 10, evaluation 20, conclusion 5 and layout 15 (page 24). Digital LEAP stores the practical weights and checks report drafts against those criteria; the final mark also includes the Career Fair.';
+        }
+
+        answerText += '\n\n' + (mineForm
+            ? (form.route
+                ? 'That makes this your task, and the link below opens the page where you do it.'
+                : 'This one is signed on paper before the placement starts; your placement record and the signed placement letter carry the same commitment.')
+            : 'That form is not something ' + roleTitle(caller) + ' does; ' + roleTitle(form.owner) + ' owns it. Your role can read the result on its own pages.');
+
+        evidence.push({ type: 'rule', value: form.name + ' — ' + form.pages });
+        evidence.push({ type: 'guidebook_citation', value: 'Guidebook ' + form.pages, page: form.source });
+        var pages = [form.source];
+        if (key === 'd') { pages = [9, 10, 25, 24]; }
+        if (key === 'e') { pages = [24, 25]; }
+        sources = withPages(retrieve(form.name + ' ' + form.purpose, 2), pages);
+        return { answer: answerText, evidence: evidence, sources: sources };
+    }
+
+    function dutyActing(lower) {
+        return /\b(how (do|can|should) i|can i|may i|am i (allowed|able) to|i want to|i need to|help me|let me)\b/i.test(lower)
+            || /^(approv\w*|assess\w*|mark\w*|grade\w*|publish\w*|allocat\w*|moderat\w*|creat\w*|reset\w*|sign\w*|complet\w*|upload\w*|writ\w*)\b/i.test(lower);
+    }
+
+    function dutyFor(question, explicit) {
+        if (!explicit && !dutyActing(question.toLowerCase())) { return null; }
+        var duties = sys().duties || [];
+        for (var i = 0; i < duties.length; i++) {
+            var re = new RegExp(duties[i].pattern, 'i');
+            if (re.test(question)) { return duties[i]; }
+        }
+        return null;
+    }
+
+    function dutyAnswer(question) {
+        var caller = role();
+        var duty = dutyFor(question, true);
+        var evidence = [];
+        var sources = [];
+
+        if (!duty) {
+            return {
+                answer: 'Three roles share the internship work: ' + roleTitle('student') + ' writes the logbook, self evaluation and report and applies to hosts; '
+                    + roleTitle('supervisor') + ' approves the weekly logbook and completes Form D; '
+                    + roleTitle('mentor') + ' assesses the report and visits the site; and '
+                    + roleTitle('coordinator') + ' allocates placements, compiles marks and publishes results. '
+                    + 'Tell me the task and I will name the role that owns it.',
+                evidence: [{ type: 'rule', value: 'task ownership summary by role' }],
+                sources: withPages([], [24]),
+            };
+        }
+
+        var mine = duty.owner === caller;
+        var answerText;
+        if (mine) {
+            answerText = duty.title.charAt(0).toUpperCase() + duty.title.slice(1) + ' is your task as ' + roleTitle(caller) + '.\n\n' + duty.own;
+        } else {
+            answerText = duty.title.charAt(0).toUpperCase() + duty.title.slice(1) + ' is ' + roleTitle(duty.owner) + '\'s task, not one a ' + caller + ' account can do here.\n\n'
+                + duty.detail + '\n\n'
+                + 'As ' + roleTitle(caller) + ' you can follow what happens on your own pages; the action itself stays with ' + roleTitle(duty.owner) + '.';
+        }
+
+        evidence.push({ type: 'rule', value: 'task owner: ' + duty.title + ' — ' + roleTitle(duty.owner) });
+        if (duty.page) {
+            evidence.push({ type: 'guidebook_citation', value: 'Guidebook page ' + duty.page, page: duty.page });
+            sources = withPages(retrieve(duty.title + ' ' + duty.detail, 2), [duty.page]);
+        }
+        return { answer: answerText, evidence: evidence, sources: sources };
     }
 
     function guideAnswer(sources) {
@@ -620,8 +796,20 @@
                     answerText = 'You are welcome. Ask me about the guidebook or the marking model any time — they work without a connection.';
                     evidence = [{ type: 'rule', value: 'gratitude' }];
                 } else if (intent === 'capabilities') {
-                    answerText = 'I am DIVA, the Digital Internship Virtual Assistant, running here on your device.\n\nOffline I can: quote the 25-page internship guidebook with page numbers; explain the 200-mark assessment model and do the arithmetic; and repeat answers this device saved while online.\n\nOffline I cannot read live records, save a conversation, approve work or send messages. Those need the server.';
+                    answerText = 'I am DIVA, the Digital Internship Virtual Assistant, running here on your device.\n\nOffline I can: quote the 25-page internship guidebook with page numbers; explain the 200-mark assessment model and do the arithmetic; explain the seven internship forms and which role completes each; say which role owns an internship task; and repeat answers this device saved while online.\n\nOffline I cannot read live records, save a conversation, approve work or send messages. Those need the server.';
                     evidence = [{ type: 'rule', value: 'self-description' }];
+                } else if (/^forms\.list$|^form\./.test(intent)) {
+                    var formKey = intent === 'forms.list' ? null : intent.replace('form.', '');
+                    if (formKey === 'self_evaluation') { formKey = 'self'; }
+                    var formOut = formsAnswer(formKey);
+                    answerText = formOut.answer;
+                    evidence = formOut.evidence;
+                    sources = formOut.sources;
+                } else if (intent === 'role.who' || intent === 'duty') {
+                    var dutyOut = dutyAnswer(working);
+                    answerText = dutyOut.answer;
+                    evidence = dutyOut.evidence;
+                    sources = dutyOut.sources;
                 } else if (intent === 'weighting' || intent === 'weighting.logbook') {
                     var worked = arithmetic(working);
                     if (worked) {
@@ -1019,8 +1207,9 @@
         var input = document.querySelector('[data-diva-form] textarea[name="question"]');
         if (input) {
             input.addEventListener('keydown', function (event) {
-                if (event.key === 'Enter' && !event.shiftKey) {
+                if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
                     event.preventDefault();
+                    if (!input.value.trim()) { return; }
                     var form = input.closest('form');
                     if (form) { form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }
                 }

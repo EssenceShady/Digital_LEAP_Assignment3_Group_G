@@ -1622,6 +1622,10 @@
         field.addEventListener('keydown', function (event) {
             if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
                 event.preventDefault();
+                // diva-offline.js sends the question and clears the box; only
+                // submit here when that engine is absent. Submitting a cleared
+                // box is what raised the native "fill out this field" bubble.
+                if (event.defaultPrevented || !field.value.trim()) { return; }
                 if (form.dataset.submitting !== '1') { form.requestSubmit(); }
             }
         });
@@ -1632,8 +1636,7 @@
             if (event.defaultPrevented) { return; }
             if (!field.value.trim()) {
                 event.preventDefault();
-                field.setCustomValidity('Type a question first.');
-                field.reportValidity();
+                field.focus();
             }
         });
         document.addEventListener('submit', function (event) {

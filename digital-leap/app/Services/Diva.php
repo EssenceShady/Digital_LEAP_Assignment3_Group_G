@@ -20,6 +20,7 @@ final class Diva
     use DivaCritique;
     use DivaGuide;
     use DivaContract;
+    use DivaSystem;
 
     public const RUBRIC = [
         ['key' => 'introduction', 'label' => 'Introduction', 'weight' => 5, 'page' => 24,
@@ -77,9 +78,19 @@ final class Diva
         'deadline.career_fair' => '/career\s*fair|participation report/i',
         'deadline.report' => '/report.*(deadline|due|when)|deadline.*report|when.*(submit|upload).*report/i',
         'deadline.logbook' => '/log\s*book.*(deadline|due|when|late)|week.*(due|deadline)|next entry/i',
+        'forms.list' => '/\b(?:what|which|all|list)\b[^?]*\bforms\b|\bhow many forms\b|\bforms\b[^?]*\b(?:system|used|needed|required)\b/i',
+        'form.self_evaluation' => '/self[\s-]?(evaluation|assessment)|form e\b.*\b(self|student)|self appraisal/i',
+        'form.e' => '/form e\b|assessment sheet|semester 8 assessment/i',
+        'form.d' => '/form[\s-]?d\s*[12]?\b|d1 form|d2 form|host supervisor evaluation|supervisor evaluation form/i',
+        'form.a2' => '/form[\s-]?a\s*2\b|\ba2\b.*form|industrial training agreement/i',
+        'form.a3' => '/form[\s-]?a\s*3\b|\ba3\b.*form|placement agreement/i',
+        'form.b' => '/form[\s-]?b\b|industrial training notification/i',
+        'form.c' => '/form[\s-]?c\b|student[\'’]s report form/i',
+        'role.who' => '/^who\b.*\b(approv\w*|return\w*|reject\w*|assess\w*|mark\w*|grade\w*|evaluat\w*|allocat\w*|publish\w*|sign\w*|complet\w*|upload\w*|writ\w*|manag\w*|creat\w*|verif\w*|moderat\w*)\b|\bwhich role\b|\bwhat role\b|\bwhose (job|task|responsibility)\b|\bwho is responsible\b/i',
+        'duty' => '/(how (do|can|should) i|can i|may i|i want to|i need to|help me|let me)\b.*\b(approv\w*|return\w*|assess\w*|mark\w*|publish\w*|allocat\w*|moderat\w*|sign\w*|upload\w*|writ\w*|creat\w*.*\buser|reset\w*.*\bpassword|complet\w*.*\bform d)\b/i',
         'weighting.logbook' => '/log\s*book.*(weight|percent|mark)|weight.*log\s*book|how.*log\s*book.*(assessed|graded)/i',
         'weighting' => '/weight(ing)?|form e|rubric|criteria|how.*(marked|assessed)|assessment.*percent/i',
-        'evaluation' => '/form d\b|supervisor evaluation|self[- ]evaluation|mentor evaluation|evaluation form|how.*evaluat/i',
+        'evaluation' => '/form d\b|supervisor evaluation|mentor evaluation|evaluation form|how.*evaluat/i',
         'queue' => '/pending|waiting|queue|to review|to assess|unmarked/i',
         'accounts' => '/users|accounts|roles|audit log|login attempts/i',
         'overview' => '/overview|summary|how many (placements|applications|students|results|marks|accounts|users|records)|status of placements|kpi|indicator/i',
@@ -107,6 +118,16 @@ final class Diva
         'deadline.career_fair' => 'Career Fair deadline',
         'deadline.report' => 'report deadline',
         'deadline.logbook' => 'logbook deadline',
+        'forms.list' => 'the internship forms',
+        'form.self_evaluation' => 'the student self evaluation',
+        'form.e' => 'Form E, the assessment sheet',
+        'form.d' => 'Form D, the supervisor evaluation',
+        'form.a2' => 'Form A2, the training agreement',
+        'form.a3' => 'Form A3, the placement agreement',
+        'form.b' => 'Form B, the training notification',
+        'form.c' => 'Form C, the student report',
+        'role.who' => 'which role owns the task',
+        'duty' => 'task ownership by role',
         'weighting.logbook' => 'logbook weighting',
         'weighting' => 'assessment weights',
         'evaluation' => 'evaluation forms',
@@ -282,7 +303,7 @@ final class Diva
                     }
                 }
             } else {
-                $facts = self::factsFor($intent);
+                $facts = self::factsFor($intent, $working);
                 $sources = self::retrieve($working, 3);
 
                 if ($facts !== null) {
@@ -533,6 +554,29 @@ final class Diva
         return self::STOP;
     }
 
+    /**
+     * The system knowledge that the offline device must mirror: the seven
+     * forms, who owns each internship task, and the role titles. Regex
+     * sources are shipped without delimiters so the JS engine can build them.
+     *
+     * @return array{forms:array,duties:array,roles:array}
+     */
+    public static function systemKnowledge(): array
+    {
+        $duties = [];
+        foreach (self::duties() as $duty) {
+            $pattern = (string) $duty['pattern'];
+            $end = strrpos($pattern, '/');
+            $duty['pattern'] = $end > 0 ? substr($pattern, 1, $end - 1) : $pattern;
+            $duties[] = $duty;
+        }
+        return [
+            'forms' => self::forms(),
+            'duties' => $duties,
+            'roles' => self::roleTitles(),
+        ];
+    }
+
     public static function localStatus(): string
     {
         return self::$localOutcome ?? 'disabled';
@@ -593,9 +637,10 @@ final class Diva
         }
 
         return "I am DIVA — Digital Internship Virtual Assistant — the assistant built into Digital LEAP.\n\n"
-            . "I answer in this order: first your role-scoped live records through built-in rules (your placement, logbook, deadlines, results); then direct quotations from the 25-page internship guidebook with the page number; and nothing else. There is no web access and no cloud model; an optional local model may only rephrase what I retrieved.\n\n"
+            . "I answer in this order: first your role-scoped live records and the system's own rules (your placement, logbook, deadlines, results, every internship form and which role owns each task); then direct quotations from the 25-page internship guidebook with the page number; and nothing else. There is no web access and no cloud model; an optional local model may only rephrase what I retrieved.\n\n"
             . 'As ' . ($label === 'administrator' ? 'an administrator' : 'a ' . $label) . ' you can open ' . $count . " pages, and I can explain their purpose and prerequisites:\n\n"
             . implode("\n", $lines)
+            . "\n\nI know the seven forms the internship uses: A2, A3, B, C, D1/D2 and E. Ask me what a form is for, who completes it, or which forms still need you; if a task belongs to another role I name that role instead of guessing."
             . "\n\nWhat I cannot do: change internship records, approve or return work, send messages, give a mark, or answer about anything outside this internship system."
             . "\n\nYour questions and answers are saved locally to your account. You can reopen or archive conversations; archiving does not delete their stored messages. Saved answers are snapshots, so ask again for current records."
             . "\n\nAsk me what is due, quote a guidebook topic, or ask \u{201C}what should I do next?\u{201D}.";

@@ -125,10 +125,10 @@ $prompts = $last !== null ? $last['followups'] : $suggestions;
                     <div class="chip-row"><?php foreach (array_slice($prompts, 0, 3) as $prompt): ?><button type="submit" class="chip" name="question" value="<?= e($prompt) ?>"><?= e($prompt) ?></button><?php endforeach; ?></div>
                 </form>
             <?php endif; ?>
-            <form class="chat-composer diva-composer" method="post" action="<?= e(url('diva/ask')) ?>" data-diva-form>
+            <form class="chat-composer diva-composer" method="post" action="<?= e(url('diva/ask')) ?>" data-diva-form novalidate>
                 <?= csrf_field() ?><input type="hidden" name="chat_id" value="<?= $chatId ?>"><input type="hidden" name="from" value="<?= e($from) ?>">
                 <label class="sr-only" for="question">Your question</label>
-                <textarea id="question" name="question" rows="2" maxlength="500" required placeholder="Ask DIVA about your internship…" aria-describedby="diva-composer-hint"><?= e($question) ?></textarea>
+                <textarea id="question" name="question" rows="2" maxlength="500" aria-required="true" placeholder="Ask DIVA about your internship…" aria-describedby="diva-composer-hint"><?= e($question) ?></textarea>
                 <div class="chat-composer-actions">
                     <span class="hint" id="diva-composer-hint">Enter to send · Shift+Enter for a new line · <span data-diva-count><?= mb_strlen($question) ?></span>/500</span>
                     <button class="btn" type="submit">Send question <span aria-hidden="true">↑</span></button>

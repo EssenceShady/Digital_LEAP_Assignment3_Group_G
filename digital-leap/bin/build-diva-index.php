@@ -64,6 +64,7 @@ $index = [
     ], Diva::RUBRIC),
     'synonyms' => Diva::synonyms(),
     'stop' => Diva::stopwords(),
+    'system' => Diva::systemKnowledge(),
     'pages' => $pages,
     'chunks' => $chunks,
 ];

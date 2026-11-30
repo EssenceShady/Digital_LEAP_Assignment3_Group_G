@@ -13,12 +13,23 @@ use Leap\Core\Database;
 trait DivaFacts
 {
     /** @return array{answer:string,links:list<array>}|null */
-    private static function factsFor(?string $intent): ?array
+    private static function factsFor(?string $intent, string $question = ''): ?array
     {
         if ($intent === null) {
             return null;
         }
         $role = Auth::role();
+
+        $system = self::systemFactsFor($intent, $question, $role);
+        if ($system !== null) {
+            return $system;
+        }
+        // "Can I approve a logbook?" is a role question even when its words
+        // also match a records rule; the owning role is answered first.
+        $duty = self::dutyFor($role, $question, false);
+        if ($duty !== null) {
+            return self::dutyAnswer($role, $question, false);
+        }
 
         if ($intent === 'capabilities') {
             return [
@@ -185,7 +196,7 @@ trait DivaFacts
         ];
         $label = $labels[$intent] ?? 'That record';
         return [
-            'answer' => $label . ' belong to students, so I can only read your own. Your role sees the records on its own pages; I will not show another person\'s work.',
+            'answer' => $label . ' belong to the student, so I only read them for the student who owns the record. As ' . self::roleTitle((string) Auth::role()) . ', you see the records your own pages carry; I will not show another person\'s work.',
             'links' => self::links([
                 self::link('Open report assessment', 'mentor/reports'),
                 self::link('Open the review queue', 'supervisor/queue'),

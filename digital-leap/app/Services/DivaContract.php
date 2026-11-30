@@ -147,7 +147,7 @@ trait DivaContract
         if (str_starts_with($intent, 'followup.')) {
             return 'memory';
         }
-        if (in_array($intent, ['weighting', 'weighting.logbook', 'evaluation', 'internship.duration', 'internship.type'], true)) {
+        if (in_array($intent, ['weighting', 'weighting.logbook', 'evaluation', 'internship.duration', 'internship.type', 'forms.list', 'form.self_evaluation', 'form.e', 'form.d'], true)) {
             return 'assessment';
         }
         if (in_array($intent, ['apply', 'allocation', 'deadline.career_fair', 'deadline.report', 'deadline.logbook', 'queue', 'overview', 'accounts', 'results', 'report.status', 'logbook.status', 'progress', 'placement'], true)) {
@@ -183,7 +183,7 @@ trait DivaContract
             }
         }
 
-        if (in_array($intent, ['weighting', 'weighting.logbook', 'evaluation', 'internship.duration', 'internship.type'], true)) {
+        if (in_array($intent, ['weighting', 'weighting.logbook', 'evaluation', 'internship.duration', 'internship.type', 'forms.list', 'form.self_evaluation', 'form.e', 'form.d'], true)) {
             $a = self::ASSESSMENT;
             $evidence[] = [
                 'type' => 'figure',
