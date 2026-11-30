@@ -997,3 +997,25 @@ the report (TC-01 to TC-332) and the checklist stay true.
 | The boot splash reads as one sequence with the launcher. The splash palette moved from near-black violet to the charcoal/sage of the shell (`#080a09` base, sage and gold radial washes), chips, drag hint, wordmark rule and status line were re-toned, a bottom scrim (`.leap-boot::after`, 26 % of the stage, to `#0b0d0c`) blends the splash into the first painted page, and the phone stage grew from `min(70vw, 40vh, 300px)` to `min(74vw, 42vh, 312px)`. Measured at 390 × 844 and 360 × 740: four corner chips, the sphere, the drag hint, the wordmark block, meter and status line all sit inside the viewport with `scrollWidth` equal to the viewport and 0 exceptions. Evidence: `shots-mobile/final-login.png`, `shots-mobile/after360-login.png` (scratch, outside the repository) | Pass |
 | Phone text and layout cleared the audit. A new unlayered phone block (inside screen-only `max-width: 768px` / `560px` queries, so desktop and print are untouched) raises the muted ink to 7.6:1 on the shell, sets body text to 16 px, page titles to `clamp(1.55rem, 7.2vw, 2rem)`, eyebrows 12.2 px, hints, receipt lines, account captions, drawer labels and the DIVA launcher label all to 12–13 px, 16 px form text (no iOS zoom), and hides the redundant Online pill and the middle chips. The install prompt became a one-row bar above the DIVA button (title, Install, Not now; the description is hidden at ≤ 560 px) and any page under it gains bottom padding through `body:has(.install-prompt:not([hidden]))`. Measured with `shot-mobile.mjs` on the landing, sign-in (after the 5 s splash), dashboard, logbook, DIVA, messages and profile: 0 elements under 12 px, 0 contrast failures, no horizontal overflow and 0 console exceptions at 390 × 844 and 360 × 740. The audit now skips elements whose own surface is a gradient and disabled controls, which is what produced the earlier false 1.04:1 readings on the lime buttons | Pass |
 | Nothing else moved. Changed: `public/manifest.webmanifest`, `app/Views/layout.php` (two meta tags), `public/assets/css/app.css` 205,535 → 211,803 bytes (braces 1,858 / 1,858, balanced, 5,881 lines), `public/assets/css/offline.css` (the cream offline card is now charcoal, with the gold badge and lime action), `sw.js` `v22` → `v23`, the three icons, and `docs/assets.md` (icon rows and the splash rule). `php -l` passes on `layout.php`; `node --check` passes on `sw.js`; `bin/diva-eval.php --golden` exits 0 (golden 60/60, route 60/60, citation 32/32, refusal 3/3). No route, schema, permission, seed, guidebook PDF or `config/config.php` change. Nothing committed or pushed | Pass |
+
+## Sign-in, landing and workspace microcopy floor (30 November 2026)
+
+The first phone pass measured the dashboard, logbook, DIVA, messages and
+profile, but its audit skipped every element that painted its own gradient,
+so the sign-in card and the landing labels were never actually measured. A
+stricter geometry walk over every text node found them: the sign-in kicker sat
+at 9.9 px, the workspace badge and photo captions at 10.2 and 9 px, the demo
+role e-mails at 11.8 px, and inside the workspace the demo strip, tracker
+states, message meta and sortable table headings were still 10–11 px. The same
+pass also raised the landing page's real copy — kickers, proof labels, footer
+headings and notes — while leaving `.preview` and `.home-chat`, which are
+`aria-hidden` pictures of the app rather than its interface, at their
+miniature scale.
+
+Recorded without a new test number so the numbered suite (TC-01 to TC-332)
+stays true.
+
+| Check | Result |
+| --- | --- |
+| Sign-in, landing and workspace text is at least 12 px on a phone. Unlayered rules inside the screen-only `max-width: 768px` block raise the sign-in kicker to 12.8 px, the badge, divider, demo-role e-mails, section kickers, proof labels, footer headings and notes to 12.2–12.8 px, the header calls to action to 12.5 px, the hero photo captions to 12.5 px, and inside the workspace the demo strip badge, tracker states, timeline and comment timestamps, sort label and thread meta to 12.2–12.5 px, the tracker dot to 12.2 px and table headings to 12.8 px. Measured with headless Chrome over CDP at 390 × 844 and 360 × 740: sign-in 0 text nodes under 12 px, landing 0 (excluding the aria-hidden mock blocks), dashboard, weekly logbook, logbook entry and messages 0 each; `scrollWidth` never exceeded the viewport and the only console entry is the deliberate 404 probe | Pass |
+| Nothing else moved. `public/assets/css/app.css` 211,803 → 213,806 bytes, 5,914 lines, braces 1,880 / 1,880. `sw.js` `v23` → `v24` because `app.css` is precached in the shell, so an installed copy would otherwise keep the old sizes. No route, controller, view markup, schema, permission, seed, guidebook PDF or `config/config.php` change. Local changes are not committed or pushed | Pass |

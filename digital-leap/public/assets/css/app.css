@@ -5811,6 +5811,39 @@ body[data-page="guidebook/page"] .main { padding-bottom: calc(96px + var(--safe-
     .sidebar-avatar { font-size: .8rem; }
     .sidebar-campus { color: #9aa08f; font-size: .76rem; }
     .diva-fab span { font-size: .78rem; }
+    /* Sign-in microcopy and the photo captions were still 8–10 px: a caption
+       nobody can read does not tell a phone user what the picture shows. */
+    .auth-brand-top .auth-kicker { font-size: .8rem; letter-spacing: .1em; }
+    .auth-badge, .auth-divider { font-size: .78rem; letter-spacing: .1em; }
+    .demo-role-mail { font-size: .8rem; }
+    .auth-strip figcaption,
+    .home-hero-lead figcaption,
+    .home-hero-side figcaption { font-size: .78rem; letter-spacing: .08em; }
+    .home-cta-poster figcaption { font-size: .8rem; }
+    .home-band figcaption span,
+    .home-evidence-photo figcaption span { font-size: .76rem; letter-spacing: .12em; }
+    /* Landing copy gets the same floor. Text inside .preview and .home-chat is
+       a picture of the app (those blocks are aria-hidden) and keeps its scale. */
+    .home-kicker { font-size: .76rem; letter-spacing: .14em; }
+    .home-proof dt { font-size: .76rem; letter-spacing: .12em; }
+    .home-trust span { font-size: .8rem; }
+    .home-hero .home-cta .btn,
+    .home-cta-band .home-cta .btn { font-size: .86rem; }
+    .foot-logo small { font-size: .76rem; letter-spacing: .12em; }
+    .foot-col h3 { font-size: .78rem; letter-spacing: .14em; }
+    .foot-col .foot-note, .foot-id .foot-campus, .foot-base { font-size: .78rem; letter-spacing: .08em; }
+    .home-actions .btn { font-size: .78rem; }
+    .home-facts dt { font-size: .76rem; letter-spacing: .12em; }
+    .home-role-chips span { font-size: .8rem; }
+
+    /* Inside the workspace: the demo strip, the tracker and message meta were
+       the remaining 10–11 px lines once the sign-in screen was clean. */
+    .demo-strip-badge, .tracker-state, .thread-meta { font-size: .78rem; }
+    .tracker-dot { font-size: .76rem; }
+    .timeline .when, .comment .when { font-size: .78rem; }
+    .table-sort-bar label { font-size: .78rem; letter-spacing: .06em; }
+    .table th { font-size: .8rem; }
+    .start-person small { font-size: .8rem; }
 
     .card { border-color: rgba(238, 240, 231, .16); }
 
@@ -5849,7 +5882,7 @@ body[data-page="guidebook/page"] .main { padding-bottom: calc(96px + var(--safe-
     .icon-btn, .nav-toggle { width: 42px; height: 42px; }
 
     .home-nav { padding: 12px 0; }
-    .home-nav .btn { min-height: 40px; font-size: .72rem; }
+    .home-nav .btn { min-height: 40px; font-size: .78rem; padding: 0 10px; }
 
     /* A full sheet is too much furniture on a phone; one row, one promise. */
     .install-prompt {
