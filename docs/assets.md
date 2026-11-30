@@ -91,8 +91,9 @@ one coin, then zooms the Sierra Leone flag.
 | `diva-logo.png` | 840 × 823 | 209,458 | Preview/screenshots only | DIVA brain mark, part of the supplied badge |
 | `diva-mark.png` | 256 × 256 | 42,076 | DIVA page header | 96 px derivative of the DIVA mark, enlarged for retina |
 | `diva-mark-sm.png` | 96 × 96 | 11,159 | Corner launcher and DIVA header | Compact transparent draft of the same mark |
-| `icon-192.png` | 192 × 192 | 8,909 | Web app manifest, favicon, apple-touch-icon | White tile with the ink LEAP wordmark, matching the header `.logo-tile` |
-| `icon-512.png` | 512 × 512 | 36,774 | Web app manifest, maskable icon | Same tile at 512 px |
+| `icon-192.png` | 192 × 192 | 55,491 | Web app manifest, favicon, apple-touch-icon, shortcuts | Gold LEAP wordmark on a charcoal/sage gradient tile, rounded 22%; rasterised locally from the supplied gold wordmark |
+| `icon-512.png` | 512 × 512 | 325,021 | Web app manifest, install surfaces | Same tile at 512 px |
+| `icon-maskable-512.png` | 512 × 512 | 323,598 | Web app manifest `purpose: maskable`; precached by the service worker | Full-bleed version (no rounded corners) with the wordmark at 54% width so Android's circle/squircle crop cannot clip it |
 | `limkokwing-logo.png` | 130 × 75 | 16,201 | Footer (`site-foot`) and the LUCT lockup | University logo, used to identify the institution |
 
 The two originals in `docs/brand-source/` are the supplied artwork; everything
@@ -127,3 +128,9 @@ the team's own files, cropped and resampled rather than redrawn.
    the 39 KB earth WebP is the only splash image. When a scene is re-exported,
    re-check every candidate, the byte count and the `srcset` descriptors
    together.
+6. **The launcher splash is the same charcoal as the app.** Android draws its
+   own splash from `manifest.webmanifest` (icon on `background_color`), so the
+   manifest name is the short “Digital LEAP”, `background_color` and
+   `theme_color` stay `#0b0d0c`, and the icon must be the gold-on-charcoal tile.
+   A cream or white manifest tile is how the old splash reappeared after the
+   in-app flag-globe sequence was redesigned.

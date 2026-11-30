@@ -1,6 +1,6 @@
 {
   "id": "../",
-  "name": "Digital LEAP — Internship Management",
+  "name": "Digital LEAP",
   "short_name": "Digital LEAP",
   "description": "Placements, logbooks, supervision and assessment for Limkokwing University Sierra Leone. Works offline on the university's own machines.",
   "lang": "en",
@@ -10,8 +10,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#f6f3ec",
-  "theme_color": "#111315",
+  "background_color": "#0b0d0c",
+  "theme_color": "#0b0d0c",
   "categories": ["education", "productivity"],
   "icons": [
     {
@@ -27,7 +27,7 @@
       "purpose": "any"
     },
     {
-      "src": "assets/img/icon-512.png",
+      "src": "assets/img/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

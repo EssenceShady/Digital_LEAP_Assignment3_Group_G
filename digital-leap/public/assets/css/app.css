@@ -4909,12 +4909,24 @@ html[data-reduce-motion="on"] .dash-hero-main > * { animation: none; }
     place-items: center;
     padding: calc(24px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom));
     overflow: hidden;
-    color: #efeadd;
-    background: #06040a;
+    color: #eef0e7;
+    background: #080a09;
     overscroll-behavior: contain;
 }
 html.leap-booting .leap-boot,
 .leap-boot.is-leaving { display: grid; }
+
+/* The lower edge fades into the page colour, so the globe screen and the
+   workspace behind it read as one surface instead of two films.
+   Sits above the galaxy and below the shell (z-index 1). */
+.leap-boot::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 26%;
+    background: linear-gradient(180deg, rgba(11, 13, 12, 0), rgba(11, 13, 12, .82) 58%, #0b0d0c);
+    pointer-events: none;
+}
 .leap-boot.is-leaving {
     opacity: 0;
     transform: scale(1.03);
@@ -4928,9 +4940,9 @@ html.leap-booting .leap-boot,
     inset: 0;
     pointer-events: none;
     background:
-        radial-gradient(58% 52% at 50% 40%, #2c1049 0%, #1b0a31 36%, #0d0718 70%, #06040a 100%),
-        radial-gradient(40% 34% at 14% 84%, rgba(122, 42, 196, .22), transparent 70%),
-        radial-gradient(36% 30% at 88% 16%, rgba(74, 118, 168, .16), transparent 70%);
+        radial-gradient(58% 52% at 50% 38%, #1b2419 0%, #131a15 34%, #0c100d 68%, #080a09 100%),
+        radial-gradient(42% 36% at 12% 86%, rgba(143, 174, 75, .18), transparent 72%),
+        radial-gradient(38% 32% at 90% 14%, rgba(216, 183, 92, .12), transparent 72%);
 }
 .leap-boot-galaxy::before {
     content: "";
@@ -5039,9 +5051,9 @@ html.no-globe .leap-boot-fallback { display: block; }
     /* No backdrop-filter here: blurring a moving pill over a repainting
        canvas is what made the drift stutter. A solid translucent fill keeps
        the text legible and lets the compositor move the chip as one layer. */
-    background: linear-gradient(180deg, rgba(24, 17, 40, .9), rgba(12, 8, 24, .84));
+    background: linear-gradient(180deg, rgba(26, 32, 28, .92), rgba(12, 16, 13, .86));
     box-shadow: 0 8px 20px rgba(0, 0, 0, .34);
-    color: #d5cfe2;
+    color: #dfe5d6;
     font-size: .58rem;
     font-weight: 700;
     letter-spacing: .16em;
@@ -5086,7 +5098,7 @@ html.no-globe .leap-boot-fallback { display: block; }
     padding: 6px 14px;
     border: 1px solid rgba(255, 255, 255, .12);
     border-radius: 999px;
-    color: #a9a2bb;
+    color: #a9b29d;
     font-size: .56rem;
     font-weight: 650;
     letter-spacing: .24em;
@@ -5096,7 +5108,7 @@ html.no-globe .leap-boot-fallback { display: block; }
     content: "";
     width: 14px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #a9a2bb);
+    background: linear-gradient(90deg, transparent, #a9b29d);
 }
 
 .leap-boot-meta {
@@ -5109,7 +5121,7 @@ html.no-globe .leap-boot-fallback { display: block; }
     align-items: center;
     gap: clamp(10px, 2vw, 18px);
     margin: 0 0 7px;
-    color: #f4f1fa;
+    color: #f3f4ea;
     font-family: var(--font-serif);
     font-size: clamp(1.55rem, 3.2vw, 2.2rem);
     font-weight: 400;
@@ -5135,7 +5147,7 @@ html.no-globe .leap-boot-fallback { display: block; }
 }
 .leap-boot-line {
     margin: 0 0 clamp(14px, 2vh, 20px);
-    color: #8f88a3;
+    color: #9aa38e;
     font-size: .58rem;
     font-weight: 650;
     letter-spacing: .16em;
@@ -5160,7 +5172,7 @@ html.no-globe .leap-boot-fallback { display: block; }
 }
 .leap-boot-status {
     margin: 0;
-    color: #b9b2c9;
+    color: #b7beab;
     font-size: .64rem;
     font-weight: 600;
     letter-spacing: .2em;
@@ -5216,14 +5228,26 @@ html[data-reduce-motion="on"] .home-stage-seal { animation: none; }
 .leap-boot.is-leaving .leap-boot-stage { transform: scale(1.06); transition: transform .5s ease; }
 
 @media (max-width: 720px) {
-    .leap-boot-stage { width: min(72vw, 300px); }
-    .leap-boot-chip { font-size: .52rem; padding: 6px 10px; }
+    /* The sphere is sized by width first on a phone, with a height cap so the
+       stage, chips and meta still fit above the fold on a 360 x 740 screen. */
+    .leap-boot { padding: calc(18px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom)); }
+    .leap-boot-shell { gap: clamp(8px, 1.4vh, 14px); }
+    .leap-boot-stage { width: min(74vw, 42vh, 312px); margin-bottom: 2px; }
+    .leap-boot-chip { font-size: .5rem; padding: 5px 9px 5px 8px; gap: 5px; letter-spacing: .12em; }
+    .leap-boot-chip::before { width: 5px; height: 5px; flex-basis: 5px; }
     /* Four corner chips keep the composition readable on a phone. They sit
        on the stage square's corners, which always clears the sphere. */
     .leap-boot-chip:nth-child(3),
     .leap-boot-chip:nth-child(4),
     .leap-boot-chip:nth-child(5),
     .leap-boot-chip:nth-child(6) { display: none; }
+    .leap-boot-drag { font-size: .52rem; padding: 5px 12px; letter-spacing: .18em; margin-top: 2px; }
+    .leap-boot-name { font-size: clamp(1.5rem, 6.6vw, 1.85rem); gap: 12px; }
+    .leap-boot-rule { width: 26px; }
+    .leap-boot-sub { font-size: .58rem; letter-spacing: .28em; margin-bottom: 8px; }
+    .leap-boot-line { font-size: .55rem; letter-spacing: .12em; margin-bottom: 12px; }
+    .leap-boot-meter { width: min(52vw, 190px); height: 3px; }
+    .leap-boot-status { font-size: .6rem; letter-spacing: .16em; }
 }
 @media (max-height: 560px) {
     .leap-boot-name { font-size: 1.35rem; }
@@ -5743,4 +5767,115 @@ body[data-page="guidebook/page"] .main { padding-bottom: calc(96px + var(--safe-
         flex: 1 1 100%;
         justify-content: center;
     }
+}
+
+/* ------------------------------------------------------------ phone pass */
+/* One unlayered block for phone legibility: it beats both the component
+   defaults and the theme layer without !important, and because every rule
+   sits inside a width query the laptop layout and print output are untouched.
+
+   What prompted it: on a 390 px screen the muted grey sat at 5.6:1, labels
+   were set at 10-11 px, the install card floated over the card underneath it,
+   and five header controls squeezed the wordmark. */
+
+@media screen and (max-width: 768px) {
+    :root {
+        --muted: #aab3a2;   /* 7.6:1 on --bg */
+        --ink-soft: #ccd2c5;
+    }
+
+    body { font-size: 16px; }
+    .main {
+        padding: 18px 16px calc(56px + var(--safe-bottom));
+        background:
+            radial-gradient(520px 300px at 100% 0%, rgba(143, 174, 75, .1), transparent 70%),
+            radial-gradient(420px 280px at 0% 100%, rgba(216, 183, 92, .05), transparent 72%),
+            var(--bg);
+    }
+
+    .page-head { margin-bottom: 18px; }
+    .page-head h1 { font-size: clamp(1.55rem, 7.2vw, 2rem); line-height: 1.16; }
+    .page-head p, .card-head p { font-size: .98rem; line-height: 1.6; }
+
+    .eyebrow, .kpi-label { font-size: .76rem; letter-spacing: .14em; }
+    .badge { font-size: .78rem; }
+    .small { font-size: .86rem; }
+    /* Field hints, account captions and the drawer's campus line were the last
+       text under 12 px; they are read, not decoration, so they get the floor. */
+    .field .hint, .settings-group .hint, .account-photo-copy .hint,
+    .account-status-line, .account-avatar-veil,
+    .receipt-meta, .receipt-state, .receipt-icon { font-size: .8rem; }
+    .sidebar-role-label { font-size: .76rem; letter-spacing: .14em; }
+    .sidebar-role-sub { font-size: .78rem; }
+    .sidebar-foot small { font-size: .78rem; }
+    .sidebar-avatar { font-size: .8rem; }
+    .sidebar-campus { color: #9aa08f; font-size: .76rem; }
+    .diva-fab span { font-size: .78rem; }
+
+    .card { border-color: rgba(238, 240, 231, .16); }
+
+    /* 16 px form text stops iOS from zooming the layout on focus. */
+    input[type="text"], input[type="email"], input[type="password"], input[type="date"],
+    input[type="number"], input[type="tel"], input[type="search"], select, textarea { font-size: 16px; }
+
+    .btn { font-size: .92rem; }
+
+    /* The install card used to float over whichever card was under it and
+       crowd the DIVA button. As a phone sheet it clears both and the home bar. */
+    .install-prompt {
+        left: 10px;
+        right: 10px;
+        bottom: calc(88px + var(--safe-bottom));
+        width: auto;
+        padding: 14px;
+        border-radius: 16px;
+    }
+    .install-mark { flex-basis: 44px; width: 44px; height: 44px; font-size: 1.1rem; }
+    .install-copy strong { font-size: .98rem; }
+    .install-copy span { font-size: .86rem; }
+    .site-foot { font-size: .8rem; }
+
+    /* Whatever the sheet covers stays reachable by scrolling. */
+    body:has(.install-prompt:not([hidden])) .main {
+        padding-bottom: calc(220px + var(--safe-bottom));
+    }
+}
+
+@media screen and (max-width: 560px) {
+    /* The status pill repeats what the sync strip already says, and it was
+       the control that squeezed the wordmark on a 390 px header. */
+    .topbar .net-pill { display: none; }
+    .brand-logo { height: 32px; }
+    .icon-btn, .nav-toggle { width: 42px; height: 42px; }
+
+    .home-nav { padding: 12px 0; }
+    .home-nav .btn { min-height: 40px; font-size: .72rem; }
+
+    /* A full sheet is too much furniture on a phone; one row, one promise. */
+    .install-prompt {
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        flex-wrap: nowrap;
+        background: rgba(16, 20, 17, .96);
+        backdrop-filter: blur(10px);
+    }
+    .install-mark { flex-basis: 36px; width: 36px; height: 36px; font-size: .92rem; border-radius: 9px; }
+    .install-copy { flex: 1 1 auto; }
+    .install-copy strong { font-size: .9rem; line-height: 1.25; }
+    .install-copy span { display: none; }
+    .install-actions { width: auto; flex: 0 0 auto; margin-left: 0; flex-wrap: nowrap; gap: 6px; }
+    .install-actions .btn { flex: 0 0 auto; min-height: 36px; padding: 0 12px; font-size: .8rem; }
+    .install-actions .btn-quiet { padding: 0 8px; }
+    body:has(.install-prompt:not([hidden])) .main {
+        padding-bottom: calc(100px + var(--safe-bottom));
+    }
+
+    /* DIVA's welcome block was built for a desktop column; on a phone it
+       pushed the composer to the very bottom of the screen. */
+    .diva-welcome { padding: 4px 2px 8px; }
+    .diva-welcome .diva-mark { width: 48px; height: 48px; }
+    .diva-welcome h2 { font-size: 1.5rem; line-height: 1.22; }
+    .diva-welcome > p:not(.eyebrow) { font-size: .92rem; margin: 10px auto 14px; }
+    .diva-prompt { font-size: .84rem; padding: 12px; }
 }

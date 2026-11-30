@@ -70,8 +70,9 @@ $navIcons = [
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title><?= e($title) ?> · Digital LEAP</title>
-<meta name="theme-color" content="#111315">
+<meta name="theme-color" content="#0b0d0c">
 <meta name="application-name" content="Digital LEAP">
+<meta name="apple-mobile-web-app-title" content="Digital LEAP">
 <meta name="leap-base" content="<?= e(app_root()) ?>">
 <?php if ($user !== null): ?>
 <meta name="csrf-token" content="<?= e(\Leap\Core\Csrf::token()) ?>">

@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const VERSION = 'v21';
+const VERSION = 'v23';
 const SHELL_CACHE = 'leap-shell-' + VERSION;
 const RUNTIME_CACHE = 'leap-runtime-' + VERSION;
 const CACHE_PREFIX = 'leap-';
@@ -30,6 +30,7 @@ const SHELL = [
   'public/assets/data/diva-index.json',
   'public/assets/img/icon-192.png',
   'public/assets/img/icon-512.png',
+  'public/assets/img/icon-maskable-512.png',
   'public/assets/img/globe-flag-sphere.webp',
   'public/assets/img/globe-flag-sphere.png',
   'public/assets/img/leap-wordmark-ink.png',
