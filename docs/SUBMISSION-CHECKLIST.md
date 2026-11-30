@@ -15,8 +15,8 @@ will actually be submitted.
 | Schema and seed | `database/digital_leap.sql`, `database/migrations/` | Imports into a clean database; 33 tables |
 | Install notes | `INSTALL.txt`, `README.md` | Demo accounts, Codespaces link and troubleshooting present |
 | Marker's walkthrough | `docs/VERIFY.md` | Section 3 lists the six demo accounts |
-| Test evidence | `docs/test-log.md` | Runs from TC-01 to TC-295 |
-| Screenshots | `docs/screenshots/` | 180 PNGs in `pwa/` (128), `phase9/` (6), `phase10/` (8), `phase11/` (9), `phase12/` (9), `phase13/` (15), `phase14/` (4) and `diva-welcome.png` |
+| Test evidence | `docs/test-log.md` | Runs from TC-01 to TC-332 |
+| Screenshots | `docs/screenshots/` | 224 PNGs: `pwa/` (128), `phase9/` (6), `phase10/` (8), `phase11/` (9), `phase12/` (9), `phase13/` (15), `phase14/` (4), `phase15/` (6), `phase16/` (9), `phase17/` (4), `phase18/` (10), `phase19/` (15) and `diva-welcome.png` |
 | Demo script | `docs/DEMO.md` | Eight minutes, six roles |
 | UAT template | `docs/UAT-SIGNOFF.md` | Blank; signed by real testers only |
 | Licence | `LICENSE` | MIT for code, CC BY 4.0 for report and documentation |
