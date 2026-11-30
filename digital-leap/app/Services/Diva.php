@@ -486,8 +486,9 @@ final class Diva
             return 'The recorded basis for that answer is unavailable. I cannot reconstruct how it was produced from the saved conversation.';
         }
         $lines = [];
-        foreach (array_values($steps) as $n => $step) {
-            $lines[] = ($n + 1) . '. ' . $step;
+        foreach (array_values($steps) as $step) {
+            // Bullets, not "1." prefixes: the figure check would read list numbers as data.
+            $lines[] = '· ' . $step;
         }
         return 'Here is the recorded basis for my answer to “' . $previous['question'] . "”:\n\n" . implode("\n", $lines);
     }

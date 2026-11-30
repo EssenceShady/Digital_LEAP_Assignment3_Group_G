@@ -740,7 +740,7 @@
                 var lastTurn = history.length ? history[history.length - 1] : null;
                 if (lastTurn && lastTurn.reasoning && lastTurn.reasoning.length) {
                     var steps = [];
-                    for (var i = 0; i < lastTurn.reasoning.length; i++) { steps.push((i + 1) + '. ' + lastTurn.reasoning[i]); }
+                    for (var i = 0; i < lastTurn.reasoning.length; i++) { steps.push('· ' + lastTurn.reasoning[i]); }
                     answerText = 'Here is the recorded basis for my answer to “' + lastTurn.question + '”:\n\n' + steps.join('\n');
                     evidence = [{ type: 'rule', value: 'recorded basis of the previous offline answer' }];
                 } else {

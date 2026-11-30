@@ -26,7 +26,7 @@ least one out-of-scope probe to prove the refusal path still fires.
 | # | Role | Question | Route | Category | Evidence |
 |---|------|----------|-------|----------|----------|
 | 1 | student | When is my next logbook entry due? | deadline.logbook | records | record |
-| 2 | student | What does Form E mark for the internship report? | weighting | assessment | citation |
+| 2 | student | What does Form E mark for the internship report? | form.e | assessment | citation |
 | 3 | student | How far through my placement am I? | progress | records | record |
 | 4 | student | Can I see my results? | results | records | record |
 | 5 | student | Where is my placement? | placement | records | record |
@@ -40,7 +40,7 @@ least one out-of-scope probe to prove the refusal path still fires.
 | 13 | supervisor | What should I check before approving a logbook entry? | logbook.status | records | quote |
 | 14 | supervisor | What is the report assessment weight? | weighting | assessment | citation |
 | 15 | supervisor | What are the report criteria? | weighting | assessment | citation |
-| 16 | supervisor | What does Form D cover? | evaluation | assessment | citation |
+| 16 | supervisor | What does Form D cover? | form.d | assessment | citation |
 | 17 | supervisor | How long is the internship? | internship.duration | assessment | citation |
 | 18 | supervisor | What is DIVA? | capabilities | self | any |
 | 19 | supervisor | What are the assessment weights? | weighting | assessment | citation |
@@ -49,11 +49,11 @@ least one out-of-scope probe to prove the refusal path still fires.
 | 22 | mentor | What are the report criteria? | weighting | assessment | citation |
 | 23 | mentor | How do I record a site visit? | none | guidebook | quote |
 | 24 | mentor | Who chooses the host organisation? | allocation | records | any |
-| 25 | mentor | What does Form D cover? | evaluation | assessment | citation |
+| 25 | mentor | What does Form D cover? | form.d | assessment | citation |
 | 26 | mentor | How is the logbook weighted? | weighting.logbook | assessment | citation |
 | 27 | mentor | What is the internship duration? | internship.duration | assessment | citation |
 | 28 | mentor | What are the two internship types? | internship.type | assessment | citation |
-| 29 | mentor | What is Form E? | weighting | assessment | citation |
+| 29 | mentor | What is Form E? | form.e | assessment | citation |
 | 30 | mentor | What is my next step? | next | self | any |
 | 31 | coordinator | How many placements are active? | overview | records | record |
 | 32 | coordinator | What is pending for me? | queue | records | record |
@@ -62,7 +62,7 @@ least one out-of-scope probe to prove the refusal path still fires.
 | 35 | coordinator | Who chooses the host organisation? | allocation | records | any |
 | 36 | coordinator | How many marks are published? | overview | records | record |
 | 37 | coordinator | What are the two internship types? | internship.type | assessment | citation |
-| 38 | coordinator | What does Form E mark? | weighting | assessment | citation |
+| 38 | coordinator | What does Form E mark? | form.e | assessment | citation |
 | 39 | coordinator | What is the logbook weighting? | weighting.logbook | assessment | citation |
 | 40 | coordinator | What does the guidebook say about report layout? | none | guidebook | quote |
 | 41 | management | How many placements are active? | overview | records | record |

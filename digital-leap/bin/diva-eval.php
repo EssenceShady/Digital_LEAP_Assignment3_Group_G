@@ -53,11 +53,11 @@ ob_start();
 
 $questions = [
     ['student', 'When is my next logbook entry due?', 'deadline.logbook', 'rules'],
-    ['student', 'What does Form E mark for the internship report?', 'weighting', 'rules'],
+    ['student', 'What does Form E mark for the internship report?', 'form.e', 'rules'],
     ['student', 'How far through my placement am I?', 'progress', 'rules'],
     ['student', 'Can I see my results?', 'results', 'rules'],
     ['student', 'Where is my placement?', 'placement', 'rules'],
-    ['student', 'What is Form D?', 'evaluation', 'rules'],
+    ['student', 'What is Form D?', 'form.d', 'rules'],
     ['student', 'How many weeks does the internship run?', 'internship.duration', 'rules'],
     ['student', 'What are the objectives of LEAP?', 'none', 'retrieval', null,
         ['contains' => ['Quoted from the internship guidebook, page 4']]],
