@@ -50,6 +50,12 @@ What the card shows before anything is pressed:
 - **Today** — "No check-in recorded yet", or the time and distance of the
   last event, or "Attendance opens when the placement is active."
 - **Site pin** — "Set" or "Not set by the coordinator".
+- **Steps and map** — the day is drawn as **Check in**, **On site** and
+  **Check out** with their times, above a site map built on the device from
+  the pin and the saved points: the 500 m ring, the pin, a compass, a scale
+  bar and one dot per check-in or check-out. **Show my location** adds the
+  live position and an accuracy circle. The map uses no tiles or geocoding
+  service, so it still draws when the device is offline.
 - Two buttons. **Check in** is enabled when there is no open check-in;
   **Check out** is enabled only after a check-in. The server enforces the
   same order, so a double press or a stale page cannot create two

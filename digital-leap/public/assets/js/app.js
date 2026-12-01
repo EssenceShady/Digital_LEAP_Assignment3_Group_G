@@ -1970,7 +1970,10 @@
                     else { root.removeAttribute('data-reduce-motion'); }
                 });
             }
-            var themeChrome = { obsidian: '#0b0d0c', sapphire: '#061020', ember: '#08130b', plum: '#120a1a' };
+            var themeChrome = {
+                obsidian: '#0b0d0c', sapphire: '#061020', ember: '#08130b',
+                graphite: '#0b0b0b', bone: '#f4f0e8', daylight: '#eff3f9'
+            };
             var themeLive = form.querySelector('[data-theme-live]');
             var themeChip = document.querySelector('[data-theme-chip]');
             var metaTheme = document.querySelector('meta[name="theme-color"]');

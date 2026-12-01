@@ -108,6 +108,66 @@ final class Attendance
     }
 
     /**
+     * Today's sessions, paired in order, so the page can show a plain
+     * "time on site" figure without re-reading the audit payload.
+     *
+     * @return array{open: bool, in_at: ?string, open_at: ?string, out_at: ?string, last_in_at: ?string, worked_s: int, sessions: int, last_at: ?string}
+     */
+    public static function day(int $placementId, int $userId): array
+    {
+        $rows = Database::all(
+            "SELECT action, after_json, created_at FROM audit_log
+             WHERE user_id = ? AND entity_type = ? AND entity_id = ? AND action LIKE 'attendance.%' AND created_at >= ?
+             ORDER BY audit_id ASC",
+            [$userId, 'placement', $placementId, date('Y-m-d 00:00:00')]
+        );
+
+        $worked = 0;
+        $openAt = null;
+        $sessions = 0;
+        $inAt = null;
+        $lastInAt = null;
+        $outAt = null;
+        $lastAt = null;
+
+        foreach ($rows as $row) {
+            $data = json_decode((string) ($row['after_json'] ?? ''), true);
+            $type = is_array($data) ? (string) ($data['type'] ?? '') : '';
+            $ts = strtotime((string) $row['created_at']);
+            if ($ts === false) {
+                continue;
+            }
+            $lastAt = (string) $row['created_at'];
+            if ($type === 'check_in') {
+                $openAt = $ts;
+                $inAt = $inAt ?? $ts;
+                $lastInAt = $ts;
+                $sessions++;
+            } elseif ($type === 'check_out' && $openAt !== null) {
+                $worked += max(0, $ts - $openAt);
+                $openAt = null;
+                $outAt = $ts;
+            }
+        }
+
+        $openStart = $openAt;
+        if ($openAt !== null) {
+            $worked += max(0, time() - $openAt);
+        }
+
+        return [
+            'open' => $openStart !== null,
+            'in_at' => $inAt === null ? null : date('H:i', $inAt),
+            'open_at' => $openStart === null ? null : date('H:i', $openStart),
+            'out_at' => $outAt === null ? null : date('H:i', $outAt),
+            'last_in_at' => $lastInAt === null ? null : date('H:i', $lastInAt),
+            'worked_s' => $worked,
+            'sessions' => $sessions,
+            'last_at' => $lastAt,
+        ];
+    }
+
+    /**
      * @return array<int, array<string, mixed>>
      */
     public static function recent(int $placementId, int $limit = 10, ?int $userId = null): array

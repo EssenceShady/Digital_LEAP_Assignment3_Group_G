@@ -48,8 +48,10 @@ it), card and row shortcuts, an off-canvas navigation drawer, a five-step
 guided tour, a top loading bar with button spinners, an internship progress
 tracker, a floating DIVA launcher and a feedback form reachable from the account
 menu and the sidebar. Every signed-in role has a **My settings**
-page for its own account: four colour palettes (Onyx & Gold, Sapphire Night,
-Forest Ember, Plum Dusk) previewed on the page and applied when saved, which
+page for its own account: six colour palettes (Onyx & Gold, Sapphire Night,
+Forest Ember, Graphite, Bone, Daylight) previewed on the page and applied when
+saved — the first three dark, Graphite monochrome and Bone and Daylight bright
+light grounds — which
 notification families are copied to email, normal or large text, reduced motion,
 and what this browser is holding offline — installed app, saved DIVA answers,
 queued log book changes, cached pages — with buttons to clear the device-side
@@ -474,18 +476,24 @@ sortable tables (TC-297–TC-303), the five-second flag-globe splash with its
 cheaper and reduced-motion path (TC-304–TC-319), the chip clearance, full-height
 chats, phone guidebook pages and landing copy (TC-320–TC-324), DIVA's own form
 intents and system-wide form and role layer (TC-325–TC-331), the report
-truth-sync (TC-332), the settings studio with four switchable colour themes
+truth-sync (TC-332), the settings studio with six switchable colour themes
 (TC-333–TC-338), and the 1 December report, PDF and screenshot truth-sync that
 follows the numbered suite without a new number. The same day's splash fast path,
 founder band and sign-in chrome pass also follows the numbered suite without a
 new number: the static globe paints under the canvas from the first frame, the
 landing adds a Tan Sri Limkokwing band drawn from the limkokwing.com profile,
 and the sign-in, register, reset and token pages gain a landing-style header,
-a footer and a "Back to home" link. The 30 November legibility pass follows the numbered suite
+a footer and a "Back to home" link. A further 1 December pass, also unnumbered,
+renames the landing evidence caption to Board of directors, drops the card-level
+"Back to the landing page" link, animates the landing seal with the splash globe
+renderer tilted and turning, rebuilds student tracking around a legible
+check-in/on-site/check-out readout with an offline SVG site map, and replaces
+the retired dark Plum palette with the monochrome Graphite plus the bright Bone
+and Daylight grounds. The 30 November legibility pass follows the numbered suite
 without a new number: every text node on the sign-in, landing, dashboard,
 weekly logbook, logbook entry and message screens measured at 390 × 844 and
 360 × 740, with no node below 12 px, no horizontal overflow and no console
-errors. The stylesheet stands at 236,632 bytes and the service worker at v29.
+errors. The stylesheet stands at 251,458 bytes and the service worker at v30.
 
 `php bin/diva-eval.php` passes 74/74 legacy cases; `--golden` passes the 60
 questions in `docs/diva-golden-set.md` with 60/60 routes, 32/32 citations and

@@ -62,13 +62,16 @@ signed against this record. **Placement letter** opens a
 printable confirmation letter. The dashboard's **Internship progress** card tracks
 placement, logbook, both evaluations, the site visit, the report and publication.
 
-**Attendance (student).** The **Attendance** card on **My placement** has **Check in at
-site** and **Check out** — press one when you arrive or leave, once a day each. Your
-location is read only at that moment and is stored with the record; if you decline it,
-the check-in is saved as attested and you can carry on. Each record shows the time and,
-once the coordinator has set the site pin, how far you were from it. Students are tracked
-only at their own placement; staff record their own site visits separately, under
-**Visits**.
+**Attendance (student).** The **Attendance** card on **My placement** shows the day as
+three steps — **Check in**, **On site**, **Check out**, each with its time — above a map
+drawn on the device from the site pin and your saved check-ins: the 500 m ring, every
+point, a compass and a scale bar. **Check in** and **Check out** record one arrival and
+one departure a day; your location is read only at that moment, and if you decline it
+the record is saved as attested. **Show my location** adds your live position with an
+accuracy circle, and nothing comes from a map service, so the map works offline. Each
+record shows the time and, once the coordinator has set the site pin, how far you were
+from it. Students are tracked only at their own placement; staff record their own site
+visits separately, under **Visits**.
 
 **Writing a logbook entry (student, Form E — 50%).** Open **Logbook (Form E)** and choose
 the week. The entry
@@ -160,9 +163,12 @@ someone who could already see that person in the product — yourself, staff wit
 access, or a participant in the same placement, conversation or logbook thread.
 
 **My settings.** Every role has the same page, and it only ever changes your own account.
-**Appearance** offers four palettes — Onyx & Gold, Sapphire Night, Forest Ember and
-Plum Dusk. Each card previews its own colours, and a choice applies at once; **Save
-settings** keeps it on the account, so every device you sign in from follows. Four
+**Appearance** offers six palettes — Onyx & Gold, Sapphire Night, Forest Ember,
+Graphite, Bone and Daylight. The first three are dark grounds; Graphite is black,
+white and silver only; Bone is a warm ivory with brass and olive, and Daylight a
+bright white with blue and teal. Each card previews its own colours, and a choice
+applies at once; **Save settings** keeps it on the account, so every device you
+sign in from follows. Four
 switches choose which notifications are also copied to email — logbook, placement,
 messages, marks. Clearing one removes the email copy, never the item in the bell or your
 history. **Text size** and **Reduce motion** take effect the moment you pick them and follow

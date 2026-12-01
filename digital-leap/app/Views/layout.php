@@ -30,7 +30,9 @@ $themeChrome = [
     'obsidian' => '#0b0d0c',
     'sapphire' => '#061020',
     'ember' => '#08130b',
-    'plum' => '#120a1a',
+    'graphite' => '#0b0b0b',
+    'bone' => '#f4f0e8',
+    'daylight' => '#eff3f9',
 ][$theme] ?? '#0b0d0c';
 $nav = $user === null ? [] : nav_items();
 $avatarUrl = $user === null ? null : avatar_url($user);
@@ -90,7 +92,9 @@ $navIcons = [
 <link rel="apple-touch-icon" href="<?= e(asset('img/icon-192.png')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 <script src="<?= e(asset('js/boot.js')) ?>"></script>
+<script src="<?= e(asset('js/globe-sphere.js')) ?>" defer fetchpriority="high"></script>
 <script src="<?= e(asset('js/splash-globe.js')) ?>" defer fetchpriority="high"></script>
+<script src="<?= e(asset('js/hero-globe.js')) ?>" defer></script>
 </head>
 <body class="<?= $user !== null ? 'app-shell' : ($isAuthPage ? 'auth-shell' : 'landing-shell') ?>" data-role="<?= e($user !== null ? (string) Auth::role() : 'guest') ?>" data-page="<?= e($route) ?>">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -524,5 +528,6 @@ $divaPrompt = match ($route) {
 <script src="<?= e(asset('js/diva-offline.js')) ?>"></script>
 <script src="<?= e(asset('js/app.js')) ?>"></script>
 <script src="<?= e(asset('js/attendance.js')) ?>"></script>
+<script src="<?= e(asset('js/track-map.js')) ?>"></script>
 </body>
 </html>

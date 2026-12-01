@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const VERSION = 'v29';
+const VERSION = 'v30';
 const SHELL_CACHE = 'leap-shell-' + VERSION;
 const RUNTIME_CACHE = 'leap-runtime-' + VERSION;
 const CACHE_PREFIX = 'leap-';
@@ -25,7 +25,10 @@ const SHELL = [
   'public/assets/css/app.css',
   'public/assets/js/app.js',
   'public/assets/js/boot.js',
+  'public/assets/js/globe-sphere.js',
+  'public/assets/js/hero-globe.js',
   'public/assets/js/splash-globe.js',
+  'public/assets/js/track-map.js',
   'public/assets/js/diva-offline.js',
   'public/assets/data/diva-index.json',
   'public/assets/img/icon-192.png',

@@ -49,7 +49,7 @@ Status is never colour alone. Every badge carries a word, and the word survives 
 ### Colour themes
 
 The shipped interface is dark: the light values above remain the print and brand
-reference. Four palettes are offered to signed-in members and stored as `ui.theme`
+reference. Six palettes are offered to signed-in members and stored as `ui.theme`
 in `user_preference`, then painted as `<html data-theme="…">`:
 
 | Key | Name | Ground | Action | Highlight |
@@ -57,7 +57,18 @@ in `user_preference`, then painted as `<html data-theme="…">`:
 | `obsidian` | Onyx & Gold | `#0b0d0c` charcoal | `#8fae4b` sage | `#c2a05a` gold |
 | `sapphire` | Sapphire Night | `#061020` navy | `#4f9fe0` ice blue | `#a9c9e8` steel |
 | `ember` | Forest Ember | `#08130b` pine | `#d3804e` ember | `#b6d189` fern |
-| `plum` | Plum Dusk | `#120a1a` aubergine | `#9d7ad4` orchid | `#ddaeb8` rose |
+| `graphite` | Graphite | `#0b0b0b` black | `#ececec` white | `#b5b5b5` silver |
+| `bone` | Bone | `#f4f0e8` ivory | `#54671d` olive | `#8a6a26` brass |
+| `daylight` | Daylight | `#eff3f9` white | `#0f6b5e` teal | `#1e5aa8` blue |
+
+The three original palettes are dark grounds. Graphite is deliberately
+monochrome — black, white and silver only, with status the one place words carry
+the meaning — and Bone and Daylight are bright grounds carrying the full token
+set with dark type (warm ivory/brass/olive and cool white/blue/teal). Every
+palette keeps a dark `--brand` so the sidebar rail stays readable without a
+per-theme override. Contrast is held at ≥4.5:1 for body pairs and ≥4:1 for large
+text in all six, checked by compositing each computed foreground over its
+resolved backdrop.
 
 A theme is a block of palette tokens and nothing else. Every tint in the sheet is
 built from the `--ink-rgb`, `--gold-rgb`, `--lime-rgb`, `--lime2-rgb`, `--bg-rgb`

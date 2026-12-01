@@ -18,7 +18,9 @@ $themeNotes = [
     'obsidian' => 'Charcoal ground, gold and sage',
     'sapphire' => 'Deep navy with ice blue',
     'ember' => 'Forest ground with ember and fern',
-    'plum' => 'Aubergine with orchid and rose',
+    'graphite' => 'Black, white and silver only',
+    'bone' => 'Warm ivory with brass and olive',
+    'daylight' => 'Bright white with blue and teal',
 ];
 ?>
 <div class="page-head settings-head">
@@ -40,7 +42,7 @@ $themeNotes = [
         <div class="card-head">
             <div>
                 <h2>Appearance</h2>
-                <p>Four palettes drawn from the Limkokwing ground. Pick one and it applies at once; save to keep it on this account.</p>
+                <p>Six palettes drawn from the Limkokwing ground, including a black-and-white option and two bright light themes. Pick one and it applies at once; save to keep it on this account.</p>
             </div>
             <span class="settings-live" data-theme-live aria-live="polite">Previewing · <?= e(Preference::THEMES[$theme] ?? 'Onyx & Gold') ?></span>
         </div>

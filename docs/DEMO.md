@@ -63,7 +63,9 @@ The sign-in page offers all six as one-click demo buttons, so no typing on stage
   “The assistant quotes before it explains, and refuses when it has nothing.”
 - **Guidebook:** open **Guidebook**, press **Open the PDF** — the real 25-page
   guidebook opens in the browser's PDF viewer, not a text copy.
-- **My placement:** press **Check in**. The card shows **Checked in at HH:MM**;
+- **My placement:** point at the **Check in → On site → Check out** trail and
+  the site map, which shows the 500 m ring and every saved point without a map
+  service, then press **Check in**. The card shows **Checked in at HH:MM**;
   with a site pin set it adds the distance from that pin, and the **Site pin**
   row says whether the coordinator has set one. “Location is read on a button
   press only — nothing tracks in the background.” The full mechanism is in

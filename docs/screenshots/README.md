@@ -301,11 +301,13 @@ The full run is TC-320 to TC-324 in `docs/test-log.md`.
 
 ## Phase 20 captures (1 December 2026)
 
-Seven files in `phase20/` record the rebuilt **My settings** page and its four
-colour themes. Each frame is the same seeded student (`mohamedalie247@gmail.com`)
-signed in; the desktop onyx frame is the saved default, and the three other
-theme frames are live previews taken without saving. Captured in headless Chrome
-against the running application with the install banner dismissed.
+Seven files in `phase20/` record the rebuilt **My settings** page and the four
+colour themes it offered at the time. Each frame is the same seeded student
+(`mohamedalie247@gmail.com`) signed in; the desktop onyx frame is the saved
+default, and the three other theme frames are live previews taken without
+saving. Captured in headless Chrome against the running application with the
+install banner dismissed. Plum Dusk was retired on 1 December in favour of
+Graphite, Bone and Daylight — the phase 22 captures below supersede this set.
 
 | File | Shows |
 | --- | --- |
@@ -315,7 +317,7 @@ against the running application with the install banner dismissed.
 | `settings-onyx-360.png` | The 360 × 740 floor: the same two-column gallery at 144 px per card, scroll width equal to viewport |
 | `settings-sapphire-1440.png` | Sapphire Night mid-preview: navy ground, ice-blue switches and the **Previewing · Sapphire Night** chip |
 | `settings-ember-1440.png` | Forest Ember mid-preview: pine ground with the ember action colour |
-| `settings-plum-1440.png` | Plum Dusk mid-preview: aubergine ground with the orchid action colour |
+| `settings-plum-1440.png` | Plum Dusk mid-preview (palette since retired): aubergine ground with the orchid action colour |
 
 The theme choice is stored as `ui.theme` in `user_preference` and painted as
 `<html data-theme>`, so it follows the account rather than the browser.
@@ -335,3 +337,42 @@ running application after the boot splash had left.
 | `register-390.png` | The phone register page at 390 × 844 |
 | `founder-1440.png` | The **Tan Sri Limkokwing** band at 1440: centred serif name, the founder's line with its closing quote mark, the attribution and three numbered facts |
 | `founder-390.png` | The same band at 390 × 844, facts stacked in one column |
+
+## Phase 22 captures (1 December 2026)
+
+Twenty files in `phase22/` record the rebuilt student tracking screen with its
+offline live map, and the six-palette appearance gallery — the three original
+dark grounds plus the new monochrome Graphite and the two bright grounds, Bone
+and Daylight. Each theme frame was taken after saving that palette through the
+real settings form, so it is the stored state, not a preview. The seeded student
+(`mohamedalie247@gmail.com`) was signed in throughout and the account was
+restored to Onyx & Gold afterwards.
+
+| File | Shows |
+| --- | --- |
+| `tracking-idle-1440.png` | The tracking screen before a check-in: the status card, the legible state readout and the map card at rest |
+| `tracking-live-1440.png` | A live check-in: the pulsing **On site** state, elapsed time and the map centred on the captured position |
+| `tracking-onsite-1440.png` | On site with the distance, accuracy and timestamp readouts filled in |
+| `tracking-onsite-768.png` | The same on-site state at 768 × 1024: the map card above the readouts, no sideways scroll |
+| `tracking-onsite-390.png` | The 390 × 844 phone: one column, the map sized to the card, no horizontal overflow |
+| `tracking-closed-1440.png` | The day closed: the completed state in the gold **out** colour and the next action named |
+| `tracking-map-live.png` | The map tile alone at full size, showing the marked position and its radius ring |
+| `settings-graphite-1440.png` | Graphite saved: a genuinely black, white and silver page — no colour anywhere, status carried by words |
+| `dash-graphite-1440.png` | The student dashboard on Graphite |
+| `placement-graphite-1440.png` | The placement and tracking screen on Graphite |
+| `settings-bone-1440.png` | Bone saved: warm ivory ground, brass and olive actions, dark type |
+| `dash-bone-1440.png` | The student dashboard on Bone |
+| `placement-bone-1440.png` | The placement and tracking screen on Bone, map card readable on the light ground |
+| `diva-bone-1440.png` | DIVA on Bone, proving the chat surface follows a light palette |
+| `settings-bone-768.png` | The gallery on Bone at 768: six cards in a two-column grid |
+| `settings-bone-390.png` | The 390 × 844 phone on Bone: two compact card columns, dark readable copy, scroll width equal to the viewport |
+| `settings-daylight-1440.png` | Daylight saved: bright white ground with blue and teal actions |
+| `dash-daylight-1440.png` | The student dashboard on Daylight |
+| `placement-daylight-1440.png` | The placement and tracking screen on Daylight |
+| `settings-six-1440.png` | The gallery with all six palettes visible at 1440 in a 3 × 2 grid, from Onyx & Gold to Daylight |
+
+Every palette holds body pairs at ≥4.5:1 and large text at ≥4:1, measured by
+compositing each computed foreground over its resolved backdrop; the six cards
+lay out 3-up at 1440, 2-up at 768 and 390, and no width introduced horizontal
+scroll.
+

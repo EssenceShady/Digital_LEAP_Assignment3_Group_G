@@ -67,6 +67,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
                 <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
                 <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
             </picture>
+            <canvas class="home-hero-seal-live" data-hero-globe width="300" height="300"></canvas>
         </span>
         <span class="home-hero-stamp">Est. 2001 · Freetown</span>
     </div>
@@ -300,7 +301,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
                  alt="Limkokwing board members standing in front of a wall of national flags and United Nations panels."
                  loading="lazy" decoding="async">
         </picture>
-        <figcaption><span>Governance</span>Programmes reviewed against national and international benchmarks.</figcaption>
+        <figcaption><span>Board of directors</span>Programmes reviewed against national and international benchmarks.</figcaption>
     </figure>
     <div class="home-evidence-body">
         <p class="home-kicker">Built for the way internships actually run</p>

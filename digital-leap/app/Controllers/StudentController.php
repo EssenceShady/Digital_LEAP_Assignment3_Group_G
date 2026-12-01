@@ -268,6 +268,7 @@ final class StudentController
             );
             $attendance = [
                 'today' => Attendance::today((int) $placement['placement_id'], (int) Auth::id()),
+                'day' => Attendance::day((int) $placement['placement_id'], (int) Auth::id()),
                 'recent' => Attendance::recent((int) $placement['placement_id'], 8, (int) Auth::id()),
                 'org' => Attendance::orgPoint((int) $placement['org_id']),
                 'active' => $placement['status'] === 'active',

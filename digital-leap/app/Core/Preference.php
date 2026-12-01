@@ -17,7 +17,9 @@ final class Preference
         'obsidian' => 'Onyx & Gold',
         'sapphire' => 'Sapphire Night',
         'ember' => 'Forest Ember',
-        'plum' => 'Plum Dusk',
+        'graphite' => 'Graphite',
+        'bone' => 'Bone',
+        'daylight' => 'Daylight',
     ];
 
     /** Notification families a member may mute for email; the in-app bell always records. */

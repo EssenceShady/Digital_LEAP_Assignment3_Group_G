@@ -48,6 +48,5 @@
         </div>
 
         <p class="auth-switch">New student? <a href="<?= e(url('register')) ?>">Create an account</a></p>
-        <p class="auth-back-home"><a href="<?= e(url('')) ?>"><span aria-hidden="true">&#8592;</span> Back to the landing page</a></p>
     </div>
 </div>

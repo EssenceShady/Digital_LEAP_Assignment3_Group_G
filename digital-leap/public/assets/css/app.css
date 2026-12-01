@@ -194,37 +194,141 @@ html[data-theme="ember"],
     --kpi-b: #101f13;
 }
 
-html[data-theme="plum"],
-[data-theme-preview="plum"] {
-    --ink-rgb: 244, 238, 246;
-    --bg-rgb: 18, 10, 26;
-    --card-rgb: 27, 17, 38;
-    --gold-rgb: 221, 174, 184;
-    --lime-rgb: 157, 122, 212;
-    --lime2-rgb: 183, 154, 230;
-    --ink: #f4eef6;
-    --ink-soft: #cbc2d2;
-    --muted: #a294ad;
-    --bg: #120a1a;
-    --card: #1b1126;
-    --inset: #251733;
-    --brand: #150c1f;
-    --brand-2: #2a1b3d;
-    --gold: #c98f9d;
-    --gold-2: #ddaeb8;
-    --gold-ink: #f0cdd3;
-    --lime: #9d7ad4;
-    --lime-2: #b79ae6;
-    --lime-ink: #0e0716;
-    --night: #0c0712;
-    --night-2: #160d1f;
-    --night-3: #241734;
+/* Graphite is the monochrome palette: every surface, line and accent is a
+   neutral grey, the primary action is white on black, and the status colours
+   are told apart by lightness alone. */
+html[data-theme="graphite"],
+[data-theme-preview="graphite"] {
+    --ink-rgb: 245, 245, 245;
+    --bg-rgb: 11, 11, 11;
+    --card-rgb: 21, 21, 21;
+    --gold-rgb: 205, 205, 205;
+    --lime-rgb: 238, 238, 238;
+    --lime2-rgb: 255, 255, 255;
+    --ink: #f5f5f5;
+    --ink-soft: #c9c9c9;
+    --muted: #9a9a9a;
+    --bg: #0b0b0b;
+    --card: #151515;
+    --inset: #1d1d1d;
+    --brand: #0f0f0f;
+    --brand-2: #262626;
+    --gold: #b5b5b5;
+    --gold-2: #d6d6d6;
+    --gold-ink: #f2f2f2;
+    --lime: #ececec;
+    --lime-2: #ffffff;
+    --lime-ink: #0a0a0a;
+    --night: #070707;
+    --night-2: #141414;
+    --night-3: #232323;
+    --green: #f2f2f2;
+    --green-bg: rgba(255, 255, 255, .1);
+    --red: #bdbdbd;
+    --red-bg: rgba(255, 255, 255, .07);
+    --blue: #d9d9d9;
+    --blue-bg: rgba(255, 255, 255, .09);
+    --amber: #e6e6e6;
+    --amber-bg: rgba(255, 255, 255, .08);
     --chrome-topbar: rgba(var(--bg-rgb), .88);
-    --chrome-foot: #0c0712;
-    --auth-ground: #0a0511;
-    --auth-ground-rgb: 10, 5, 17;
-    --kpi-a: #22152f;
-    --kpi-b: #1a1025;
+    --chrome-foot: #080808;
+    --auth-ground: #050505;
+    --auth-ground-rgb: 5, 5, 5;
+    --kpi-a: #1c1c1c;
+    --kpi-b: #151515;
+}
+
+/* Bone is the warm light palette: ivory ground, brass secondary, olive
+   primary. The rail and the brand marks stay dark, as the sidebar is built
+   for light type. */
+html[data-theme="bone"],
+[data-theme-preview="bone"] {
+    --ink-rgb: 32, 29, 24;
+    --bg-rgb: 244, 240, 232;
+    --card-rgb: 255, 254, 250;
+    --gold-rgb: 146, 111, 39;
+    --lime-rgb: 84, 103, 29;
+    --lime2-rgb: 102, 122, 36;
+    --ink: #201d18;
+    --ink-soft: #4a453b;
+    --muted: #706a5c;
+    --bg: #f4f0e8;
+    --card: #fffefa;
+    --inset: #ece5d7;
+    --brand: #2b2720;
+    --brand-2: #3a352b;
+    --gold: #8a6a26;
+    --gold-2: #a8862f;
+    --gold-ink: #6d5218;
+    --lime: #54671d;
+    --lime-2: #667a24;
+    --lime-ink: #fbfff2;
+    --night: #1b1813;
+    --night-2: #2b271f;
+    --night-3: #3b362b;
+    --green: #1f6b47;
+    --green-bg: rgba(31, 107, 71, .12);
+    --red: #9b2c2c;
+    --red-bg: rgba(155, 44, 44, .1);
+    --blue: #22537f;
+    --blue-bg: rgba(34, 83, 127, .1);
+    --amber: #8a5a00;
+    --amber-bg: rgba(138, 90, 0, .12);
+    --muted-bg: rgba(var(--ink-rgb), .07);
+    --chrome-topbar: rgba(var(--bg-rgb), .9);
+    --chrome-foot: #e7dfcf;
+    --auth-ground: #0a0906;
+    --auth-ground-rgb: 10, 9, 6;
+    --kpi-a: #fffdf7;
+    --kpi-b: #f2eddf;
+    --shadow: 0 1px 2px rgba(40, 34, 22, .06), 0 14px 32px rgba(40, 34, 22, .1);
+    --shadow-lg: 0 26px 64px rgba(40, 34, 22, .2);
+}
+
+/* Daylight is the cool light palette: white ground, deep blue secondary and
+   teal primary, with the same dark rail as Bone. */
+html[data-theme="daylight"],
+[data-theme-preview="daylight"] {
+    --ink-rgb: 23, 29, 38;
+    --bg-rgb: 239, 243, 249;
+    --card-rgb: 255, 255, 255;
+    --gold-rgb: 30, 90, 168;
+    --lime-rgb: 15, 107, 94;
+    --lime2-rgb: 20, 119, 106;
+    --ink: #171d26;
+    --ink-soft: #3d4757;
+    --muted: #5b6776;
+    --bg: #eff3f9;
+    --card: #ffffff;
+    --inset: #e7edf5;
+    --brand: #18222f;
+    --brand-2: #243448;
+    --gold: #1e5aa8;
+    --gold-2: #2a6fca;
+    --gold-ink: #174a8c;
+    --lime: #0f6b5e;
+    --lime-2: #14776a;
+    --lime-ink: #f2fffc;
+    --night: #0e141c;
+    --night-2: #1b2634;
+    --night-3: #2a3a4e;
+    --green: #157347;
+    --green-bg: rgba(21, 115, 71, .1);
+    --red: #a52a2a;
+    --red-bg: rgba(165, 42, 42, .09);
+    --blue: #1a5aa0;
+    --blue-bg: rgba(26, 90, 160, .09);
+    --amber: #8a5a00;
+    --amber-bg: rgba(138, 90, 0, .1);
+    --muted-bg: rgba(var(--ink-rgb), .07);
+    --chrome-topbar: rgba(var(--bg-rgb), .9);
+    --chrome-foot: #e2e9f2;
+    --auth-ground: #060a10;
+    --auth-ground-rgb: 6, 10, 16;
+    --kpi-a: #ffffff;
+    --kpi-b: #edf2f8;
+    --shadow: 0 1px 2px rgba(20, 30, 45, .06), 0 14px 32px rgba(20, 30, 45, .1);
+    --shadow-lg: 0 26px 64px rgba(20, 30, 45, .2);
 }
 
 
@@ -1690,7 +1794,7 @@ body[data-page="guidebook/page"] .install-prompt { display: none; }
 
 .theme-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
     margin-top: 4px;
 }
@@ -2460,10 +2564,10 @@ body.landing-shell .net-pill--float { background: rgba(18, 20, 23, .86); border-
 }
 .home-hero-seal {
     position: absolute;
-    top: -26px;
-    right: -16px;
+    top: -30px;
+    right: -18px;
     z-index: 3;
-    width: clamp(74px, 8vw, 106px);
+    width: clamp(92px, 10vw, 140px);
     aspect-ratio: 1;
     border-radius: 50%;
     overflow: hidden;
@@ -2471,6 +2575,16 @@ body.landing-shell .net-pill--float { background: rgba(18, 20, 23, .86); border-
     animation: leapSeal 7s ease-in-out infinite alternate;
 }
 .home-hero-seal img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-hero-seal-live {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity .6s var(--ease);
+}
+.home-hero-seal.is-live .home-hero-seal-live { opacity: 1; }
 .home-hero-stamp {
     position: absolute;
     right: 2px;
@@ -5780,6 +5894,226 @@ html[data-reduce-motion="on"] .home-stage-seal { animation: none; }
 }
 
 
+/* ------------------------------------------------------------ site attendance
+   A tracker shaped like the live-tracking panels people already know: one
+   state chip, one figure (time on site today), a three-step line, then a map
+   that is drawn locally from saved coordinates. Nothing here calls a tile
+   server, so the whole card works offline. */
+
+.track { display: grid; gap: 18px; }
+.track-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 18px;
+    flex-wrap: wrap;
+}
+.track-head p { margin: 3px 0 0; color: var(--muted); font-size: .86rem; max-width: 64ch; line-height: 1.55; }
+
+.track-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: rgba(var(--ink-rgb), .05);
+    color: var(--ink-soft);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.track-state i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: 0 0 8px; }
+.track-state.is-on { color: var(--lime-2); border-color: rgba(var(--lime-rgb), .45); background: rgba(var(--lime-rgb), .12); }
+.track-state.is-on i { animation: trackPulse 2s ease-in-out infinite; }
+.track-state.is-out { color: var(--gold-ink); border-color: rgba(var(--gold-rgb), .4); background: rgba(var(--gold-rgb), .09); }
+.track-state.is-closed { color: var(--muted); }
+
+.track-grid {
+    display: grid;
+    grid-template-columns: minmax(270px, 5fr) minmax(0, 7fr);
+    gap: var(--sp-5);
+    align-items: start;
+}
+.track-panel { display: grid; gap: 15px; align-content: start; min-width: 0; }
+
+.track-clock {
+    display: grid;
+    gap: 1px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(var(--lime-rgb), .24);
+    background: rgba(var(--lime-rgb), .08);
+}
+.track-clock-value {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.track-clock-label {
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 650;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.track-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.track-steps li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 15px;
+}
+.track-steps li:last-child { padding-bottom: 0; }
+.track-steps li::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 21px;
+    bottom: 0;
+    width: 2px;
+    background: var(--line);
+}
+.track-steps li:last-child::before { display: none; }
+.track-steps i {
+    position: relative;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    background: var(--card);
+}
+.track-steps li > span { color: var(--ink-soft); font-size: .9rem; font-weight: 650; }
+.track-steps em { color: var(--muted); font-size: .76rem; font-style: normal; font-variant-numeric: tabular-nums; }
+.track-steps li.is-done i { border-color: var(--lime); background: var(--lime); box-shadow: inset 0 0 0 3px var(--card); }
+.track-steps li.is-done > span { color: var(--ink); }
+.track-steps li.is-next i { border-color: var(--gold); }
+.track-steps li.is-current i {
+    border-color: var(--lime-2);
+    background: var(--lime-2);
+    box-shadow: 0 0 0 4px rgba(var(--lime-rgb), .18), inset 0 0 0 3px var(--card);
+    animation: trackPulse 2.4s ease-in-out infinite;
+}
+.track-steps li.is-current > span { color: var(--lime-2); }
+
+.track-readout {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px dashed var(--line-strong);
+    background: rgba(var(--ink-rgb), .035);
+    color: var(--ink-soft);
+    font-size: .84rem;
+    line-height: 1.5;
+}
+.track-readout.is-outside { border-color: rgba(var(--gold-rgb), .55); border-left: 3px solid var(--gold); }
+.track-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.track-actions form { margin: 0; }
+
+.track-map { display: grid; gap: 10px; margin: 0; min-width: 0; }
+.track-map-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    background:
+        radial-gradient(circle at 28% 18%, rgba(var(--lime-rgb), .10), transparent 58%),
+        radial-gradient(circle at 78% 84%, rgba(var(--gold-rgb), .09), transparent 58%),
+        var(--inset);
+}
+.track-map-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(var(--ink-rgb), .13) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: .5;
+    pointer-events: none;
+}
+.track-svg { position: relative; display: block; width: 100%; height: auto; }
+.track-svg text { font-family: var(--font); }
+
+.track-ring { fill: rgba(var(--lime-rgb), .07); stroke: rgba(var(--lime2-rgb), .55); stroke-width: 2; stroke-dasharray: 7 7; }
+.track-ring-inner { fill: none; stroke: rgba(var(--ink-rgb), .10); stroke-width: 1; stroke-dasharray: 3 6; }
+.track-ring-label { fill: var(--muted); font-size: 14px; font-weight: 650; letter-spacing: .08em; }
+.track-pin-halo { fill: rgba(var(--gold-rgb), .18); }
+.track-pin-body { fill: var(--gold); stroke: var(--card); stroke-width: 2; }
+.track-pin-core { fill: var(--card); }
+.track-pin text { fill: var(--ink-soft); font-size: 14px; font-weight: 650; letter-spacing: .05em; }
+.track-dot.is-in { fill: var(--lime-2); stroke: var(--card); stroke-width: 2; }
+.track-dot.is-out { fill: var(--red); stroke: var(--card); stroke-width: 2; }
+.track-link { stroke: var(--blue); stroke-opacity: .55; stroke-width: 1.5; stroke-dasharray: 4 6; }
+.track-accuracy { fill: var(--blue); fill-opacity: .12; stroke: var(--blue); stroke-opacity: .4; stroke-width: 1; }
+.track-you-body { fill: var(--blue); stroke: var(--card); stroke-width: 3; }
+.track-you-pulse {
+    fill: var(--blue);
+    fill-opacity: .18;
+    stroke: var(--blue);
+    stroke-opacity: .35;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: trackPing 2.4s ease-out infinite;
+}
+.track-you-label { fill: var(--blue); font-size: 14px; font-weight: 700; }
+.track-compass { fill: var(--ink-soft); }
+.track-compass-label { fill: var(--muted); font-size: 13px; font-weight: 700; }
+.track-scale-bar { stroke: var(--ink-soft); stroke-width: 2; }
+.track-scale-label { fill: var(--muted); font-size: 13px; }
+
+.track-map-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.track-legend { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--muted); font-size: .74rem; }
+.track-key { display: inline-block; width: 10px; height: 10px; margin-left: 7px; border-radius: 50%; }
+.track-legend .track-key:first-child { margin-left: 0; }
+.track-key.is-site { background: var(--gold); }
+.track-key.is-in { background: var(--lime-2); }
+.track-key.is-out { background: var(--red); }
+.track-key.is-you { background: var(--blue); }
+.track-map figcaption { color: var(--muted); font-size: .72rem; line-height: 1.45; }
+
+.track-map-empty {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    padding: 22px;
+    text-align: center;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--inset);
+}
+.track-map-empty strong { display: block; margin-bottom: 6px; }
+.track-map-empty p { margin: 0; color: var(--muted); font-size: .85rem; max-width: 46ch; }
+
+@keyframes trackPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .45; }
+}
+@keyframes trackPing {
+    0% { transform: scale(.5); opacity: .9; }
+    70% { transform: scale(1.4); opacity: 0; }
+    100% { transform: scale(1.4); opacity: 0; }
+}
+
+@media (max-width: 992px) {
+    .track-grid { grid-template-columns: minmax(0, 1fr); }
+    .track-clock { order: -1; }
+}
+/* On a phone the SVG shrinks with the card, so its labels grow in user units. */
+@media (max-width: 700px) {
+    .track-ring-label, .track-pin text, .track-you-label { font-size: 19px; }
+    .track-compass-label, .track-scale-label { font-size: 18px; }
+}
+
+
 /* ============================================================ theme layer */
 /* The tokens flip the type and line colours, but hundreds of surfaces were
    written with literal ivory values before the dark ground existed. This
@@ -5823,7 +6157,7 @@ html[data-reduce-motion="on"] .home-stage-seal { animation: none; }
         radial-gradient(900px 420px at 92% -8%, rgba(var(--lime-rgb), .075), transparent 62%),
         var(--bg);
 }
-.site-foot { background: var(--chrome-foot); }
+.site-foot { background: var(--chrome-foot); color: var(--muted); }
 .skip-link { background: var(--card); color: var(--ink); }
 .center-card { background: var(--card); }
 
@@ -6135,10 +6469,6 @@ body.auth-shell .demo-role-note { color: #9aa08f; }
 body.auth-shell .demo-role-mail { color: var(--lime-2); }
 body.auth-shell .auth-switch { color: #a9af9d; }
 body.auth-shell .auth-switch a { color: var(--lime-2); }
-.auth-back-home { margin: 10px 0 0; text-align: center; }
-.auth-back-home a { color: #929887; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
-.auth-back-home a:hover { color: #ece9df; }
-.auth-back-home span { margin-right: 3px; }
 
 @media (max-width: 980px) {
     .auth-nav-note { display: none; }
@@ -6292,6 +6622,76 @@ a.chat-avatar-link:focus-visible { outline: 2px solid var(--lime-2); outline-off
     --accent-ink: #d3d8e1;
 }
 
+/* ---- light and monochrome corrections ---------------------------------- */
+
+/* The pastel status type was written for dark grounds. On Bone and Daylight
+   it becomes the darkened status token; on Graphite it stays neutral. */
+html[data-theme="bone"] .alert-success,
+html[data-theme="daylight"] .alert-success,
+html[data-theme="graphite"] .alert-success { color: var(--green); }
+html[data-theme="bone"] .alert-error,
+html[data-theme="daylight"] .alert-error,
+html[data-theme="graphite"] .alert-error { color: var(--red); }
+html[data-theme="bone"] .alert-info,
+html[data-theme="daylight"] .alert-info,
+html[data-theme="graphite"] .alert-info { color: var(--blue); }
+html[data-theme="bone"] .alert-warning,
+html[data-theme="daylight"] .alert-warning,
+html[data-theme="graphite"] .alert-warning { color: var(--amber); }
+
+html[data-theme="bone"] input::placeholder,
+html[data-theme="bone"] textarea::placeholder,
+html[data-theme="daylight"] input::placeholder,
+html[data-theme="daylight"] textarea::placeholder,
+html[data-theme="graphite"] input::placeholder,
+html[data-theme="graphite"] textarea::placeholder { color: var(--muted); }
+
+html[data-theme="bone"] .draft-bar,
+html[data-theme="daylight"] .draft-bar,
+html[data-theme="graphite"] .draft-bar { color: var(--blue); border-color: rgba(var(--ink-rgb), .24); }
+html[data-theme="bone"] .draft-bar .btn,
+html[data-theme="daylight"] .draft-bar .btn { color: #f7fbff; }
+html[data-theme="bone"] .draft-bar .btn-quiet,
+html[data-theme="daylight"] .draft-bar .btn-quiet,
+html[data-theme="graphite"] .draft-bar .btn-quiet { color: var(--blue); border-color: rgba(var(--ink-rgb), .24); }
+
+/* The ghost button is white type for the dark landing and hero shots; on a
+   light page it borrows the page ink instead. */
+html[data-theme="bone"] .btn-ghost,
+html[data-theme="daylight"] .btn-ghost {
+    border-color: var(--line-strong);
+    color: var(--ink);
+}
+html[data-theme="bone"] .btn-ghost:hover,
+html[data-theme="daylight"] .btn-ghost:hover {
+    background: rgba(var(--ink-rgb), .07);
+    border-color: var(--line-strong);
+    color: var(--ink);
+}
+
+html[data-theme="bone"] .topbar,
+html[data-theme="daylight"] .topbar { box-shadow: 0 1px 0 rgba(var(--ink-rgb), .08); }
+
+/* The rail stays dark on the light palettes, so its small accents keep the
+   light-on-dark values they were written for. */
+html[data-theme="bone"] .sidebar-role-label,
+html[data-theme="daylight"] .sidebar-role-label { color: #d8c48c; }
+html[data-theme="daylight"] .sidebar-role-label { color: #9dc0e8; }
+html[data-theme="bone"] .avatar,
+html[data-theme="daylight"] .avatar,
+html[data-theme="bone"] .brand-mark,
+html[data-theme="daylight"] .brand-mark { color: #f2f0e9; }
+
+/* Graphite is monochrome, so the role accents on the dashboard follow. */
+html[data-theme="graphite"] .dash-hero[data-accent],
+html[data-theme="graphite"] .dash-kpis[data-accent] {
+    --accent: #e9e9e9;
+    --accent-soft: rgba(255, 255, 255, .16);
+    --accent-ink: #f6f6f6;
+}
+html[data-theme="graphite"] .btn-danger { background: #3a3a3a; border-color: #3a3a3a; color: #f4f4f4; }
+html[data-theme="graphite"] .btn-danger:hover { background: #4c4c4c; border-color: #4c4c4c; color: #fff; }
+
 /* ---- light islands that must stay light ------------------------------- */
 
 /* The landing's browser mock is a picture of a light app, not the app. */
@@ -6417,7 +6817,9 @@ body[data-page="guidebook/page"] .main { padding-bottom: calc(96px + var(--safe-
    and five header controls squeezed the wordmark. */
 
 @media screen and (max-width: 768px) {
-    :root {
+    /* The light palettes already carry dark type on a light ground, so this
+       legibility lift for the dark grounds leaves them alone. */
+    html:not([data-theme="bone"]):not([data-theme="daylight"]) {
         --muted: #aab3a2;   /* 7.6:1 on --bg */
         --ink-soft: #ccd2c5;
     }

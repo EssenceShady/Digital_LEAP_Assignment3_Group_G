@@ -61,66 +61,204 @@
         </section>
     </div>
 
-    <section class="card" id="attendance">
-        <div class="card-head">
-            <div>
-                <h2>Attendance</h2>
-                <p>Check in and out at the site. Location is read only when you press a button, and only students are tracked at their own placement.</p>
-            </div>
-        </div>
+    <section class="card track" id="attendance"
+        <?php if (($attendance['org'] ?? null) !== null): ?>
+        data-track-map
+        data-site-lat="<?= e((string) $attendance['org']['lat']) ?>"
+        data-site-lng="<?= e((string) $attendance['org']['lng']) ?>"
+        data-ring-m="500"
+        data-events="<?php
+            $mapEvents = [];
+            foreach (($attendance['recent'] ?? []) as $event) {
+                if ($event['lat'] !== null && $event['lng'] !== null) {
+                    $mapEvents[] = [
+                        'lat' => (float) $event['lat'],
+                        'lng' => (float) $event['lng'],
+                        'type' => $event['type'],
+                        'time' => $event['time'],
+                    ];
+                }
+            }
+            echo e(json_encode($mapEvents, JSON_UNESCAPED_UNICODE));
+        ?>"
+        <?php endif; ?>>
         <?php
         $today = $attendance['today'] ?? null;
+        $day = $attendance['day'] ?? ['open' => false, 'in_at' => null, 'open_at' => null, 'out_at' => null, 'last_in_at' => null, 'worked_s' => 0, 'sessions' => 0, 'last_at' => null];
+        $org = $attendance['org'] ?? null;
         $canCheck = (bool) ($attendance['active'] ?? false);
         $openIn = $today !== null && $today['type'] === 'check_in';
+        $sessions = (int) $day['sessions'];
+
+        $workedS = (int) $day['worked_s'];
+        $workedH = intdiv($workedS, 3600);
+        $workedM = intdiv($workedS % 3600, 60);
+        $workedLabel = $sessions === 0
+            ? '—'
+            : ($workedH > 0 ? $workedH . ' h ' . str_pad((string) $workedM, 2, '0', STR_PAD_LEFT) . ' m' : $workedM . ' min');
+
+        // The current session's own times, not the day's first one: an open
+        // check-in made this afternoon must not report the morning's arrival.
+        $sessionIn = $openIn ? ($day['open_at'] ?? $day['in_at']) : ($day['last_in_at'] ?? $day['in_at']);
+        $sessionOut = $openIn ? null : $day['out_at'];
+
+        $stateClass = !$canCheck ? 'is-closed' : ($openIn ? 'is-on' : ($sessions > 0 ? 'is-out' : 'is-idle'));
+        $stateLabel = !$canCheck
+            ? 'Placement not active'
+            : ($openIn
+                ? 'On site since ' . $sessionIn
+                : ($sessions > 0 ? 'Checked out at ' . $sessionOut : 'Not checked in yet'));
+
+        $lastDistance = $today['distance_m'] ?? null;
+        foreach (($attendance['recent'] ?? []) as $event) {
+            if ($lastDistance === null && $event['distance_m'] !== null) {
+                $lastDistance = (int) $event['distance_m'];
+            }
+        }
+        $distanceText = $lastDistance === null
+            ? 'No location recorded yet. Press check in at the site to place your first point.'
+            : 'Last check was ' . fmt_distance($lastDistance) . ' from the site pin — '
+                . ($lastDistance <= 500 ? 'inside the 500 m ring.' : 'outside the 500 m ring.');
         ?>
-        <div class="stat-list">
-            <div class="row">
-                <span>Today</span>
-                <strong>
-                    <?php if (!$canCheck): ?>
-                        Attendance opens when the placement is active.
-                    <?php elseif ($today === null): ?>
-                        No check-in recorded yet.
-                    <?php else: ?>
-                        <?= $openIn ? 'Checked in' : 'Checked out' ?> at <?= e($today['time']) ?>
-                        <?php if ($today['distance_m'] !== null): ?>· <?= e(fmt_distance($today['distance_m'])) ?> from site pin<?php endif; ?>
-                        <?php if ($today['source'] === 'attested'): ?>· location not shared<?php endif; ?>
-                    <?php endif; ?>
-                </strong>
+        <div class="track-head">
+            <div>
+                <h2>Site attendance</h2>
+                <p>Check in when you arrive and out when you leave. Your location is read once, at that moment, and saved with the time.</p>
             </div>
-            <div class="row">
-                <span>Site pin</span>
-                <strong><?= ($attendance['org'] ?? null) !== null ? 'Set' : 'Not set by the coordinator' ?></strong>
-            </div>
+            <span class="track-state <?= $stateClass ?>"><i aria-hidden="true"></i><?= e($stateLabel) ?></span>
         </div>
-        <?php if ($canCheck): ?>
-            <p class="small muted" data-attendance-status role="status" aria-live="polite">Your browser will ask for location permission the first time.</p>
-            <div class="form-actions">
-                <form method="post" action="<?= e(url('student/attendance/check')) ?>" data-attendance-form data-type="check_in">
-                    <?= csrf_field() ?>
-                    <input type="hidden" name="type" value="check_in">
-                    <input type="hidden" name="lat" value="">
-                    <input type="hidden" name="lng" value="">
-                    <input type="hidden" name="accuracy" value="">
-                    <button class="btn" type="submit"<?= $openIn ? ' disabled' : '' ?>>Check in</button>
-                </form>
-                <form method="post" action="<?= e(url('student/attendance/check')) ?>" data-attendance-form data-type="check_out">
-                    <?= csrf_field() ?>
-                    <input type="hidden" name="type" value="check_out">
-                    <input type="hidden" name="lat" value="">
-                    <input type="hidden" name="lng" value="">
-                    <input type="hidden" name="accuracy" value="">
-                    <button class="btn btn-outline" type="submit"<?= $openIn ? '' : ' disabled' ?>>Check out</button>
-                </form>
+
+        <div class="track-grid">
+            <div class="track-panel">
+                <div class="track-clock">
+                    <span class="track-clock-value" data-track-clock data-seconds="<?= $workedS ?>" data-open="<?= $openIn ? '1' : '0' ?>"><?= e($workedLabel) ?></span>
+                    <span class="track-clock-label">on site today<?= $sessions > 0 ? ' · ' . $sessions . ' check-in' . ($sessions === 1 ? '' : 's') : '' ?></span>
+                </div>
+
+                <ol class="track-steps">
+                    <li class="<?= $sessions > 0 ? 'is-done' : ($canCheck ? 'is-next' : '') ?>">
+                        <i aria-hidden="true"></i>
+                        <span>Check in</span>
+                        <em><?= $sessionIn !== null ? e($sessionIn) : 'waiting' ?></em>
+                    </li>
+                    <li class="<?= $openIn ? 'is-current' : ($sessions > 0 ? 'is-done' : '') ?>">
+                        <i aria-hidden="true"></i>
+                        <span>On site</span>
+                        <em><?= $openIn ? 'now' : ($sessions > 0 ? 'done' : '—') ?></em>
+                    </li>
+                    <li class="<?= $sessionOut !== null ? 'is-done' : '' ?>">
+                        <i aria-hidden="true"></i>
+                        <span>Check out</span>
+                        <em><?= $sessionOut !== null ? e($sessionOut) : '—' ?></em>
+                    </li>
+                </ol>
+
+                <p class="track-readout" data-track-readout role="status" aria-live="polite"><?= e($distanceText) ?></p>
+                <p class="small muted" data-attendance-status role="status" aria-live="polite">Your browser asks for location permission the first time you check in.</p>
+
+                <?php if ($canCheck): ?>
+                    <div class="track-actions">
+                        <form method="post" action="<?= e(url('student/attendance/check')) ?>" data-attendance-form data-type="check_in">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="type" value="check_in">
+                            <input type="hidden" name="lat" value="">
+                            <input type="hidden" name="lng" value="">
+                            <input type="hidden" name="accuracy" value="">
+                            <button class="btn<?= $openIn ? ' btn-quiet' : '' ?>" type="submit"<?= $openIn ? ' disabled' : '' ?>>Check in</button>
+                        </form>
+                        <form method="post" action="<?= e(url('student/attendance/check')) ?>" data-attendance-form data-type="check_out">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="type" value="check_out">
+                            <input type="hidden" name="lat" value="">
+                            <input type="hidden" name="lng" value="">
+                            <input type="hidden" name="accuracy" value="">
+                            <button class="btn<?= $openIn ? '' : ' btn-quiet' ?>" type="submit"<?= $openIn ? '' : ' disabled' ?>>Check out</button>
+                        </form>
+                    </div>
+                <?php endif; ?>
             </div>
-        <?php endif; ?>
+
+            <?php if ($org !== null): ?>
+                <?php
+                // Static fallback: the same local projection the script uses, so
+                // the ring and saved points render before (or without) JavaScript.
+                $mapPpm = 0.28;
+                $mapCx = 360.0;
+                $mapCy = 230.0;
+                $mPerLng = 111320 * cos(deg2rad($org['lat']));
+                $project = static function (float $lat, float $lng) use ($org, $mPerLng, $mapPpm, $mapCx, $mapCy): array {
+                    return [
+                        $mapCx + ($lng - $org['lng']) * $mPerLng * $mapPpm,
+                        $mapCy - ($lat - $org['lat']) * 111320 * $mapPpm,
+                    ];
+                };
+                ?>
+                <figure class="track-map">
+                    <div class="track-map-frame">
+                        <svg class="track-svg" data-track-svg viewBox="0 0 720 460" role="img" aria-label="Site map drawn from saved coordinates: the site pin, a 500 metre ring and your recorded check-in points.">
+                            <g data-track-paint>
+                                <circle class="track-ring" cx="<?= e((string) $mapCx) ?>" cy="<?= e((string) $mapCy) ?>" r="<?= e((string) (500 * $mapPpm)) ?>"></circle>
+                                <text class="track-ring-label" x="<?= e((string) $mapCx) ?>" y="<?= e((string) ($mapCy - 500 * $mapPpm - 10)) ?>" text-anchor="middle">500 m site ring</text>
+                                <?php foreach ($mapEvents as $point): ?>
+                                    <?php
+                                    [$px, $py] = $project($point['lat'], $point['lng']);
+                                    if ($px < 24 || $px > 696 || $py < 24 || $py > 436) {
+                                        continue;
+                                    }
+                                    ?>
+                                    <circle class="track-dot <?= $point['type'] === 'check_in' ? 'is-in' : 'is-out' ?>" cx="<?= e((string) round($px, 1)) ?>" cy="<?= e((string) round($py, 1)) ?>" r="6"><title><?= $point['type'] === 'check_in' ? 'Check in' : 'Check out' ?> at <?= e($point['time']) ?></title></circle>
+                                <?php endforeach; ?>
+                                <g class="track-pin" transform="translate(<?= e((string) $mapCx) ?> <?= e((string) $mapCy) ?>)">
+                                    <circle class="track-pin-halo" r="18"></circle>
+                                    <circle class="track-pin-body" r="8"></circle>
+                                    <circle class="track-pin-core" r="3"></circle>
+                                    <text y="-24" text-anchor="middle">Site pin</text>
+                                </g>
+                                <g class="track-compass" transform="translate(686 40)">
+                                    <path d="M0 -14 L6 8 L0 3 L-6 8 Z"></path>
+                                    <text y="24" text-anchor="middle">N</text>
+                                </g>
+                                <g class="track-scale" transform="translate(28 <?= 460 - 30 ?>)">
+                                    <line x1="0" y1="0" x2="<?= e((string) (250 * $mapPpm)) ?>" y2="0"></line>
+                                    <text x="0" y="18">250 m</text>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="track-map-bar">
+                        <span class="track-legend">
+                            <i class="track-key is-site" aria-hidden="true"></i>Site
+                            <i class="track-key is-in" aria-hidden="true"></i>In
+                            <i class="track-key is-out" aria-hidden="true"></i>Out
+                            <i class="track-key is-you" aria-hidden="true"></i>You
+                        </span>
+                        <button class="btn btn-sm btn-quiet" type="button" data-track-locate>Show my location</button>
+                    </div>
+                    <figcaption>Drawn on this device from saved coordinates. No map service, no tiles, works offline.</figcaption>
+                </figure>
+            <?php else: ?>
+                <div class="track-map track-map-empty">
+                    <div>
+                        <strong>No site pin yet</strong>
+                        <p>The coordinator sets the organisation's pin under Organisations. Until then, check-ins are saved with their distance left blank.</p>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </div>
+
         <?php if (($attendance['recent'] ?? []) !== []): ?>
-            <ul class="timeline">
+            <ul class="timeline track-log">
                 <?php foreach ($attendance['recent'] as $event): ?>
+                    <?php
+                    $eventTs = strtotime($event['at']);
+                    $dayLabel = $eventTs !== false && date('Y-m-d', $eventTs) === date('Y-m-d')
+                        ? 'Today'
+                        : fmt_date($event['at']);
+                    ?>
                     <li>
                         <div>
                             <strong><?= $event['type'] === 'check_in' ? 'Check in' : 'Check out' ?></strong>
-                            <span class="small muted"><?= e(fmt_dt($event['at'])) ?></span>
+                            <span class="small muted"><?= e($dayLabel) ?> at <?= e($event['time']) ?></span>
                         </div>
                         <div class="when">
                             <?php if ($event['distance_m'] !== null): ?><?= e(fmt_distance($event['distance_m'])) ?> from pin<?php else: ?>No distance<?php endif; ?>
