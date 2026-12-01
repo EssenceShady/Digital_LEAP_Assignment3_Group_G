@@ -19,6 +19,7 @@
                     <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
                     <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="108" height="108" alt="" loading="lazy" decoding="async">
                 </picture>
+                <canvas class="dash-hero-seal-live" data-dash-globe width="216" height="216" aria-hidden="true"></canvas>
             </span>
         </span>
         <span class="dash-hero-badge"><strong><?= (int) $summary['placements'] ?></strong><small>placements</small></span>

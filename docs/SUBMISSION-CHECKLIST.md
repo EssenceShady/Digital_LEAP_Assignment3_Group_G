@@ -16,7 +16,7 @@ will actually be submitted.
 | Install notes | `INSTALL.txt`, `README.md` | Demo accounts, Codespaces link and troubleshooting present |
 | Marker's walkthrough | `docs/VERIFY.md` | Section 3 lists the six demo accounts |
 | Test evidence | `docs/test-log.md` | Runs from TC-01 to TC-338, then the unnumbered 30 November legibility, 1 December report-truth-sync, 1 December splash/founder/sign-in and 1 December tracking/globe/six-theme passes |
-| Screenshots | `docs/screenshots/` | 283 PNGs: `pwa/` (154), `phase9/` (6), `phase10/` (8), `phase11/` (9), `phase12/` (9), `phase13/` (15), `phase14/` (4), `phase15/` (6), `phase16/` (9), `phase17/` (4), `phase18/` (10), `phase19/` (15), `phase20/` (7), `phase21/` (6), `phase22/` (20) and `diva-welcome.png` |
+| Screenshots | `docs/screenshots/` | 289 PNGs: `pwa/` (154), `phase9/` (6), `phase10/` (8), `phase11/` (9), `phase12/` (9), `phase13/` (15), `phase14/` (4), `phase15/` (6), `phase16/` (9), `phase17/` (4), `phase18/` (10), `phase19/` (15), `phase20/` (7), `phase21/` (6), `phase22/` (26) and `diva-welcome.png` |
 | Demo script | `docs/DEMO.md` | Eight minutes, six roles |
 | UAT template | `docs/UAT-SIGNOFF.md` | Blank; signed by real testers only |
 | Licence | `LICENSE` | MIT for code, CC BY 4.0 for report and documentation |

@@ -486,14 +486,15 @@ and the sign-in, register, reset and token pages gain a landing-style header,
 a footer and a "Back to home" link. A further 1 December pass, also unnumbered,
 renames the landing evidence caption to Board of directors, drops the card-level
 "Back to the landing page" link, animates the landing seal with the splash globe
-renderer tilted and turning, rebuilds student tracking around a legible
+renderer tilted and turning, puts the same turning sphere in every dashboard
+header, rebuilds student tracking around a legible
 check-in/on-site/check-out readout with an offline SVG site map, and replaces
 the retired dark Plum palette with the monochrome Graphite plus the bright Bone
 and Daylight grounds. The 30 November legibility pass follows the numbered suite
 without a new number: every text node on the sign-in, landing, dashboard,
 weekly logbook, logbook entry and message screens measured at 390 × 844 and
 360 × 740, with no node below 12 px, no horizontal overflow and no console
-errors. The stylesheet stands at 251,458 bytes and the service worker at v30.
+errors. The stylesheet stands at 251,718 bytes and the service worker at v31.
 
 `php bin/diva-eval.php` passes 74/74 legacy cases; `--golden` passes the 60
 questions in `docs/diva-golden-set.md` with 60/60 routes, 32/32 citations and

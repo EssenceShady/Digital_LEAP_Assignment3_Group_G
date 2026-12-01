@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const VERSION = 'v30';
+const VERSION = 'v31';
 const SHELL_CACHE = 'leap-shell-' + VERSION;
 const RUNTIME_CACHE = 'leap-runtime-' + VERSION;
 const CACHE_PREFIX = 'leap-';

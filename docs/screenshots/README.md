@@ -340,8 +340,9 @@ running application after the boot splash had left.
 
 ## Phase 22 captures (1 December 2026)
 
-Twenty files in `phase22/` record the rebuilt student tracking screen with its
-offline live map, and the six-palette appearance gallery — the three original
+Twenty-six files in `phase22/` record the rebuilt student tracking screen with
+its offline live map, the six-palette appearance gallery and the turning seals
+— the three original
 dark grounds plus the new monochrome Graphite and the two bright grounds, Bone
 and Daylight. Each theme frame was taken after saving that palette through the
 real settings form, so it is the stored state, not a preview. The seeded student
@@ -369,7 +370,13 @@ restored to Onyx & Gold afterwards.
 | `settings-daylight-1440.png` | Daylight saved: bright white ground with blue and teal actions |
 | `dash-daylight-1440.png` | The student dashboard on Daylight |
 | `placement-daylight-1440.png` | The placement and tracking screen on Daylight |
-| `settings-six-1440.png` | The gallery with all six palettes visible at 1440 in a 3 × 2 grid, from Onyx & Gold to Daylight |
+| `settings-six-1440.png` | The gallery with all six palettes visible at 1440 in a 3 × 2 grid, from Onyx & Gold to Daylight; this is the frame used for Figure 17 in the report |
+| `landing-globe-1440.png` | The landing hero with the supplied sphere turning: the 300 px canvas over the still picture |
+| `dashboard-globe-1440.png` | The student dashboard hero seal carrying the same turning sphere beside the headline |
+| `dashboard-globe-390.png` | The same dashboard at 390 × 844: the hero side is hidden and the page keeps the viewport width |
+| `review-settings-1440.png` | Settings during the review sweep at 1440: six cards across 1403 px inside a 1418 px viewport |
+| `review-placement-1440.png` | The placement and tracking screen during the review sweep |
+| `review-diva-1440.png` | DIVA during the review sweep, chat surface intact |
 
 Every palette holds body pairs at ≥4.5:1 and large text at ≥4:1, measured by
 compositing each computed foreground over its resolved backdrop; the six cards
