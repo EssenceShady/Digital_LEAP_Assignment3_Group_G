@@ -31,17 +31,5 @@ return [
     'upload' => [
         'max_bytes' => 5242880, // 5 MB
     ],
-    // Optional third tier for DIVA. Off by default: the assistant works from
-    // rules and the guidebook alone. If you run a local model (for example
-    // Ollama) on this same machine, set enabled to true. Only loopback
-    // addresses are accepted; the request is abandoned after timeout_ms.
-    'diva' => [
-        'local_model' => [
-            'enabled' => false,
-            'endpoint' => 'http://127.0.0.1:11434',
-            'model' => 'llama3.2',
-            'timeout_ms' => 400,
-        ],
-    ],
     'timezone' => 'Africa/Freetown',
 ];

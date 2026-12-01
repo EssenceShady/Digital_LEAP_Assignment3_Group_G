@@ -9,10 +9,9 @@ use Leap\Core\Database;
 /**
  * DIVA — Digital Internship Virtual Assistant.
  *
- * Three tiers, in order: rules (intent + live records), retrieval over the
- * guidebook corpus, and an optional loopback-only local model. Every tier is
- * read-only. Nothing is sent anywhere unless DIVA is explicitly enabled in
- * config/config.php and points at 127.0.0.1 or localhost.
+ * Two tiers, in order: rules (intent + live records) and retrieval over the
+ * guidebook corpus. Both tiers are read-only and run entirely inside this
+ * application; no request leaves the server.
  */
 final class Diva
 {
@@ -156,7 +155,6 @@ final class Diva
 
     private static ?array $corpus = null;
     private static ?array $routeTable = null;
-    private static ?string $localOutcome = null;
     private static ?array $capture = null;
     private static ?int $captureFor = null;
 
@@ -365,18 +363,6 @@ final class Diva
             $confidence = 'low';
         }
 
-        $local = self::localCompletion($question, $answer, $sources);
-        if ($local !== null) {
-            $localCheck = self::verify($local, $evidence, $sources, $working, $slots);
-            if ($localCheck['ok']) {
-                $answer = $local;
-                $tier = 'local';
-                $steps[] = 'The local model rephrased the draft. Match confidence is retained; the rephrased answer has not been independently verified.';
-            } else {
-                $steps[] = 'The local model changed a figure or quotation, so the verified draft was kept.';
-            }
-        }
-
         $next = $links[0] ?? null;
 
         return [
@@ -578,11 +564,6 @@ final class Diva
         ];
     }
 
-    public static function localStatus(): string
-    {
-        return self::$localOutcome ?? 'disabled';
-    }
-
     private static function intent(string $question): ?string
     {
         if (preg_match('/^page\s+(\d{1,2})\b/i', $question)) {
@@ -638,7 +619,7 @@ final class Diva
         }
 
         return "I am DIVA — Digital Internship Virtual Assistant — the assistant built into Digital LEAP.\n\n"
-            . "I answer in this order: first your role-scoped live records and the system's own rules (your placement, logbook, deadlines, results, every internship form and which role owns each task); then direct quotations from the 25-page internship guidebook with the page number; and nothing else. There is no web access and no cloud model; an optional local model may only rephrase what I retrieved.\n\n"
+            . "I answer in this order: first your role-scoped live records and the system's own rules (your placement, logbook, deadlines, results, every internship form and which role owns each task); then direct quotations from the 25-page internship guidebook with the page number. There is no web access and no model of any kind: every sentence I return is assembled from those records and quotations.\n\n"
             . 'As ' . ($label === 'administrator' ? 'an administrator' : 'a ' . $label) . ' you can open ' . $count . " pages, and I can explain their purpose and prerequisites:\n\n"
             . implode("\n", $lines)
             . "\n\nI know the seven forms the internship uses: A2, A3, B, C, D1/D2 and E. Ask me what a form is for, who completes it, or which forms still need you; if a task belongs to another role I name that role instead of guessing."
@@ -1053,70 +1034,5 @@ final class Diva
             return Auth::check();
         }
         return Auth::can($permission);
-    }
-
-    private static function localCompletion(string $question, string $base, array $sources): ?string
-    {
-        $config = $GLOBALS['config']['diva']['local_model'] ?? null;
-        if (!is_array($config) || empty($config['enabled'])) {
-            self::$localOutcome = 'disabled';
-            return null;
-        }
-        if (!function_exists('curl_init')) {
-            self::$localOutcome = 'unavailable';
-            return null;
-        }
-
-        $endpoint = rtrim((string) ($config['endpoint'] ?? ''), '/');
-        $host = parse_url($endpoint, PHP_URL_HOST);
-        if ($endpoint === '' || !in_array($host, ['127.0.0.1', 'localhost', '::1'], true)) {
-            self::$localOutcome = 'refused';
-            return null;
-        }
-
-        $excerpt = '';
-        foreach ($sources as $source) {
-            $excerpt .= "[page {$source['page']}] " . $source['snippet'] . "\n";
-        }
-
-        $prompt = "You are DIVA, an offline assistant for a university internship system. Answer briefly in plain text using only the context below. Do not invent records and do not give a mark.\n\nContext:\n"
-            . ($excerpt !== '' ? $excerpt : '(no guidebook excerpt)') . "\nDraft answer:\n" . $base . "\n\nQuestion: " . $question . "\nAnswer:";
-
-        $timeout = max(100, (int) ($config['timeout_ms'] ?? 400));
-        $ch = curl_init($endpoint . '/api/generate');
-        if ($ch === false) {
-            self::$localOutcome = 'unavailable';
-            return null;
-        }
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => json_encode([
-                'model' => (string) ($config['model'] ?? 'llama3.2'),
-                'prompt' => $prompt,
-                'stream' => false,
-                'options' => ['temperature' => 0.2, 'num_predict' => 220],
-            ]),
-            CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_CONNECTTIMEOUT_MS => $timeout,
-            CURLOPT_TIMEOUT_MS => $timeout,
-            CURLOPT_NOSIGNAL => true,
-        ]);
-        $response = curl_exec($ch);
-        $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        curl_close($ch);
-
-        if (!is_string($response) || $status !== 200) {
-            self::$localOutcome = 'unreachable';
-            return null;
-        }
-        $decoded = json_decode($response, true);
-        $text = is_array($decoded) ? trim((string) ($decoded['response'] ?? '')) : '';
-        if ($text === '') {
-            self::$localOutcome = 'empty';
-            return null;
-        }
-        self::$localOutcome = 'local';
-        return $text;
     }
 }

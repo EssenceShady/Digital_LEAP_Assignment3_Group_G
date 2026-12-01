@@ -9,12 +9,6 @@ Assignment 2: ranked preferences, placement allocation, weekly logbooks,
 supervisor and mentor evaluation, internship reports, weighted marking,
 moderation, publication and management reporting.
 
-> **DIVA ownership.** DIVA, the Digital Internship Virtual Assistant, is an
-> independent system designed and owned by Shadrach Saidu Saccoh Sesay. It is
-> integrated into Digital LEAP as an external feature and is not part of this
-> group submission. See `docs/DIVA-OWNERSHIP.md`, which also sets out the
-> optional, off-by-default design for a paid online model tier.
-
 **Running demo:** [open a GitHub Codespace](https://codespaces.new/EssenceShady/Digital_LEAP_Assignment3_Group_G)
 — the container builds PHP 8 + Apache and MariaDB, imports the demo seed and
 publishes the app on a forwarded HTTPS link. See `deploy/README.md` §4 for the
@@ -54,12 +48,13 @@ it), card and row shortcuts, an off-canvas navigation drawer, a five-step
 guided tour, a top loading bar with button spinners, an internship progress
 tracker, a floating DIVA launcher and a feedback form reachable from the account
 menu and the sidebar. Every signed-in role has a **My settings**
-page for its own account: which notification families are copied to email,
-normal or large text, reduced motion, and what this browser is holding offline —
-installed app, saved DIVA answers, queued log book changes, cached pages — with
-buttons to clear the device-side copies. Text size and motion preview the moment
-they are picked, and every choice is stored per member and follows the account
-to any other device. Registration and account creation use
+page for its own account: four colour palettes (Onyx & Gold, Sapphire Night,
+Forest Ember, Plum Dusk) previewed on the page and applied when saved, which
+notification families are copied to email, normal or large text, reduced motion,
+and what this browser is holding offline — installed app, saved DIVA answers,
+queued log book changes, cached pages — with buttons to clear the device-side
+copies. Appearance, text size and motion preview the moment they are picked, and
+every choice is stored per member and follows the account to any other device. Registration and account creation use
 the official Limkokwing faculty and programme list. Every role that handles
 logbooks can open or download the 16-page internship log book template.
 Students also have a Career Fair 2026 page that ships the official two-day
@@ -103,9 +98,11 @@ an operation UUID per write, and DIVA keeps answering guidebook questions from a
 32 KB index stored on the device.
 Answers that need live records are refused honestly offline and queued;
 per-user stores keep one account's saved answers away from the next.
-The route sweep covers 62 routes at 360, 768, 1024 and 1440 px with no
-horizontal page scroll (`docs/test-log.md`, TC-144), and the screens changed
-in the DIVA revision were re-measured in the same sweep.
+The original route sweep covers 62 routes at 360, 768, 1024 and 1440 px with no
+horizontal page scroll (`docs/test-log.md`, TC-144); the 29 November pass re-ran
+26 authenticated routes plus the guest pages at 1440, 1024, 768, 390 and 360 px
+with no overflow (TC-302), and the 30 November legibility pass re-measured six
+screens at 390 × 844 and 360 × 740.
 
 ---
 
@@ -136,7 +133,7 @@ digital-leap/
       SyncRejected.php      Typed conflict for an offline write that cannot apply
       Upload.php            Allow-list, MIME, size and storage checks
       Settings.php          Typed runtime settings
-      Preference.php        Per-member settings: emailed families, text size, motion
+      Preference.php        Per-member settings: colour theme, text size, motion, email families
       Validator.php         Server-side field validation
       View.php              Layout rendering and error pages
     Services/
@@ -259,9 +256,9 @@ the question itself; otherwise the draft is replaced with "I stopped short
 of answering:" and the reason. A guidebook answer opens with the passage
 itself — “Quoted from the internship guidebook, page N:” — before any
 explanation, and a question that matches nothing in the corpus is refused
-rather than answered from a weak page. An optional local model on
-`127.0.0.1:11434` is disabled by default, accepts loopback only and falls
-back silently after 400 ms; no external API is used. DIVA cannot approve
+rather than answered from a weak page. Every answer is assembled on the
+server from the member's own records and the guidebook quotations; no
+external API is used. DIVA cannot approve
 work, publish grades or send messages. Questions and answers are saved in
 account-scoped `diva_chat` and `diva_turn` tables; the chat layout offers a
 transparent compact logo, conversation search, New conversation, archive,
@@ -316,6 +313,12 @@ touches another person's record. The `guidebook` routes are the same decision
 seen from the other side: all six roles are meant to read the guidebook, so a
 key held by every role would add nothing a session check does not already
 enforce.
+
+**DIVA ownership.** DIVA, the Digital Internship Virtual Assistant, is an
+independent system designed and owned by Shadrach Saidu Saccoh Sesay. It is
+integrated into Digital LEAP as an external feature and is not part of this
+group submission. See `docs/DIVA-OWNERSHIP.md`, which also sets out the
+optional, off-by-default design for a paid online model tier.
 
 ---
 
@@ -440,17 +443,15 @@ Four supported shapes, all documented in `deploy/README.md`:
 The PWA requires HTTPS or `localhost`: browsers only register a service worker
 in a secure context. Behind a reverse proxy, forward the original scheme (or
 terminate TLS at Apache) so `bootstrap.php` emits HSTS and the Secure cookie
-flag. The application reaches no internet host of its own; the only optional
-network behaviour is the localhost model endpoint in `config.php`, off by
-default.
+flag. The application reaches no internet host of its own and makes no
+outbound network request.
 
 `config/config.php` is written locally and ignored by git. It is still
 tracked in this repository's older commits, as is the runtime file
 `storage/logs/php-error.log`; `.gitignore` cannot hide a file that is already
 tracked. The owner should remove both from the index once, with
 `git rm --cached digital-leap/config/config.php digital-leap/storage/logs/php-error.log`,
-then rotate any password the configuration held. No commit or push was made
-as part of this build.
+then rotate any password the configuration held.
 
 ## 10. Testing
 
@@ -466,6 +467,20 @@ byte-for-byte comparison with the published file, the page-by-page list and
 DIVA's page-guide entry for the new screen.
 A historical pass does not imply that every later
 screen was re-tested; each current claim cites the case that produced it.
+
+Later passes are recorded in the same log up to TC-338: the renamed demo student
+and sharper supplied photographs (TC-295–TC-296), the reachability probe and
+sortable tables (TC-297–TC-303), the five-second flag-globe splash with its
+cheaper and reduced-motion path (TC-304–TC-319), the chip clearance, full-height
+chats, phone guidebook pages and landing copy (TC-320–TC-324), DIVA's own form
+intents and system-wide form and role layer (TC-325–TC-331), the report
+truth-sync (TC-332), the settings studio with four switchable colour themes
+(TC-333–TC-338), and the 1 December report, PDF and screenshot truth-sync that
+follows the numbered suite without a new number. The 30 November legibility pass follows the numbered suite
+without a new number: every text node on the sign-in, landing, dashboard,
+weekly logbook, logbook entry and message screens measured at 390 × 844 and
+360 × 740, with no node below 12 px, no horizontal overflow and no console
+errors. The stylesheet stands at 225,399 bytes and the service worker at v27.
 
 `php bin/diva-eval.php` passes 74/74 legacy cases; `--golden` passes the 60
 questions in `docs/diva-golden-set.md` with 60/60 routes, 32/32 citations and

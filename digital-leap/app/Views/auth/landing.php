@@ -124,8 +124,8 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
                         <div><strong>2</strong><span>overdue</span></div>
                     </div>
                     <div class="preview-row">
-                        <span class="preview-avatar">AK</span>
-                        <span class="preview-row-copy"><strong>Week 6 logbook</strong><small>Alie Kross · Bright Future Mining</small></span>
+                        <span class="preview-avatar">MK</span>
+                        <span class="preview-row-copy"><strong>Week 6 logbook</strong><small>Mohamed Alie · Bright Future Mining</small></span>
                         <span class="preview-badge">Review</span>
                     </div>
                     <div class="preview-row">

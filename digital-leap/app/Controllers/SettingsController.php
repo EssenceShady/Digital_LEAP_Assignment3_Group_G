@@ -34,8 +34,14 @@ final class SettingsController
             $size = 'normal';
         }
 
+        $theme = (string) \post('theme', 'obsidian');
+        if (!isset(Preference::THEMES[$theme])) {
+            $theme = 'obsidian';
+        }
+
         $wanted = [
             'ui.text_size' => $size,
+            'ui.theme' => $theme,
             'ui.reduce_motion' => \post('reduce_motion') ? 'on' : 'off',
         ];
         $families = (array) \post('email', []);
@@ -60,6 +66,10 @@ final class SettingsController
         if (str_starts_with($key, 'notify.email.')) {
             return 'on';
         }
-        return $key === 'ui.reduce_motion' ? 'off' : 'normal';
+        return match ($key) {
+            'ui.reduce_motion' => 'off',
+            'ui.theme' => 'obsidian',
+            default => 'normal',
+        };
     }
 }

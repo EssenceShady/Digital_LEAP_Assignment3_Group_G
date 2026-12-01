@@ -12,7 +12,6 @@ declare(strict_types=1);
  *   php bin/diva-eval.php --answers
  *
  * All database access runs in a read-only transaction. No login or save calls.
- * The optional local model may rephrase answers if enabled by the bootstrap.
  * Intent, tier, identity and content failures produce a nonzero exit status.
  * The whole report is written to docs/diva-eval-results.txt.
  */
@@ -361,7 +360,6 @@ echo 'Tier matched: ' . $tierMatches . '/' . count($questions) . "\n";
 echo 'Identity matched: ' . $identityMatches . '/' . count($questions) . "\n";
 echo 'Content/carried matched: ' . $contentMatches . '/' . count($questions) . "\n";
 echo 'Cases passed: ' . (count($questions) - count($failures)) . '/' . count($questions) . "\n";
-echo 'Local model: ' . Diva::localStatus() . "\n";
 
 if ($fixedUser !== null) {
     echo 'Every question ran as user ' . $fixedUser . ' (' . $contexts['fixed']['label'] . ', ' . $contexts['fixed']['role'] . ").\n";

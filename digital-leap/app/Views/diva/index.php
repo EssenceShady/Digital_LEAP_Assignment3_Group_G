@@ -1,7 +1,7 @@
 <?php
 use Leap\Core\Auth;
 
-$tiers = ['rules' => 'Rules & records', 'retrieval' => 'Guidebook search', 'local' => 'Local model'];
+$tiers = ['rules' => 'Rules & records', 'retrieval' => 'Guidebook search'];
 $me = trim((string) Auth::name());
 $first = explode(' ', $me)[0];
 $chatId = (int) ($chat['chat_id'] ?? 0);
@@ -45,7 +45,7 @@ $prompts = $last !== null ? $last['followups'] : $suggestions;
         <details class="diva-about">
             <summary>Capabilities & limits</summary>
             <p>I use your permitted records, the page guide and the internship guidebook. I can explain deadlines, weights and next steps, and check a report draft.</p>
-            <p>I save chats, but cannot change internship records, approve work or send messages. I have no web access and am not a general-purpose language model.</p>
+            <p>I save chats, but cannot change internship records, approve work or send messages. I have no web access and answer only from this system's records and the guidebook.</p>
             <p>Short follow-ups use recent questions in this conversation. Saved answers are snapshots; ask again for current records.</p>
         </details>
         <div class="diva-credit">

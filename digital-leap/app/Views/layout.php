@@ -25,6 +25,13 @@ if ($user !== null) {
 $prefUid = $user === null ? 0 : (int) $user['user_id'];
 $textSize = Preference::textSize($prefUid);
 $calmMotion = Preference::reduceMotion($prefUid);
+$theme = Preference::theme($prefUid);
+$themeChrome = [
+    'obsidian' => '#0b0d0c',
+    'sapphire' => '#061020',
+    'ember' => '#08130b',
+    'plum' => '#120a1a',
+][$theme] ?? '#0b0d0c';
 $nav = $user === null ? [] : nav_items();
 $avatarUrl = $user === null ? null : avatar_url($user);
 $authRoutes = ['login', 'register', 'forgot', 'reset', 'token/supervisor'];
@@ -65,12 +72,12 @@ $navIcons = [
 ];
 ?>
 <!doctype html>
-<html lang="en" data-text-size="<?= e($textSize) ?>"<?= $calmMotion ? ' data-reduce-motion="on"' : '' ?>>
+<html lang="en" data-theme="<?= e($theme) ?>" data-text-size="<?= e($textSize) ?>"<?= $calmMotion ? ' data-reduce-motion="on"' : '' ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title><?= e($title) ?> · Digital LEAP</title>
-<meta name="theme-color" content="#0b0d0c">
+<meta name="theme-color" content="<?= e($themeChrome) ?>">
 <meta name="application-name" content="Digital LEAP">
 <meta name="apple-mobile-web-app-title" content="Digital LEAP">
 <meta name="leap-base" content="<?= e(app_root()) ?>">

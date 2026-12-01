@@ -1970,6 +1970,22 @@
                     else { root.removeAttribute('data-reduce-motion'); }
                 });
             }
+            var themeChrome = { obsidian: '#0b0d0c', sapphire: '#061020', ember: '#08130b', plum: '#120a1a' };
+            var themeLive = form.querySelector('[data-theme-live]');
+            var themeChip = document.querySelector('[data-theme-chip]');
+            var metaTheme = document.querySelector('meta[name="theme-color"]');
+            form.querySelectorAll('[data-theme-choice]').forEach(function (input) {
+                input.addEventListener('change', function () {
+                    if (!input.checked) { return; }
+                    root.setAttribute('data-theme', input.value);
+                    if (metaTheme && themeChrome[input.value]) { metaTheme.setAttribute('content', themeChrome[input.value]); }
+                    var label = input.closest('.theme-option');
+                    var name = label ? label.querySelector('.theme-name') : null;
+                    var text = name ? name.textContent : input.value;
+                    if (themeLive) { themeLive.textContent = 'Previewing · ' + text; }
+                    if (themeChip) { themeChip.textContent = 'Theme · ' + text; }
+                });
+            });
         }
 
         var panel = document.querySelector('[data-device-panel]');

@@ -14,22 +14,22 @@ use their own widths (`420` for the offline page, `460` for the sync strip).
 
 ## Current set
 
-128 files: 61 pages captured at both widths (122 files) plus six state shots.
+154 files: 74 pages captured at both widths (148 files) plus six state shots.
 
-- `student-*` (15) — dashboard, apply, career fair, preferences, placement,
+- `student-*` (17) — dashboard, apply, career fair, preferences, placement,
   logbook list, new logbook, self-evaluation, report, results, profile,
-  messages, notifications, DIVA, DIVA report check
-- `supervisor-*` (7) — dashboard, queue, evaluation, profile, messages,
-  notifications, DIVA
-- `mentor-*` (11) — dashboard, students, visits, visit form, evaluation,
-  logbook, reports, profile, messages, notifications, DIVA
-- `coordinator-*` (11) — dashboard, applications, placements, visits,
+  messages, notifications, DIVA, DIVA report check, guidebook, settings
+- `supervisor-*` (9) — dashboard, queue, evaluation, profile, messages,
+  notifications, DIVA, guidebook, settings
+- `mentor-*` (13) — dashboard, students, visits, visit form, evaluation,
+  logbook, reports, profile, messages, notifications, DIVA, guidebook, settings
+- `coordinator-*` (14) — dashboard, applications, placements, allocation, visits,
   organisations, grades, printable grades, profile, messages, notifications,
-  DIVA
-- `management-*` (6) — dashboard, KPIs, printable KPIs, profile, notifications,
-  DIVA
-- `admin-*` (11) — dashboard, users, user form, roles, audit, feedback, mail,
-  settings, profile, notifications, DIVA
+  DIVA, guidebook, settings
+- `management-*` (8) — dashboard, KPIs, printable KPIs, profile, notifications,
+  DIVA, guidebook, settings
+- `admin-*` (13) — dashboard, users, user form, roles, audit, feedback, mail,
+  application settings, profile, notifications, DIVA, guidebook, settings
 - `offline-fallback-420.png`, `offline-cached-page-420.png`,
   `offline-cached-real-420.png`, `offline-fallback-real-420.png` — the offline
   page served by the service worker while the network is down
@@ -41,7 +41,7 @@ use their own widths (`420` for the offline page, `460` for the sync strip).
 
 ## Used in the report
 
-Figures 5 to 16 of `REPORT/Digital_LEAP_Assignment3_Report.docx` use these files:
+Figures 5 to 17 of `REPORT/Digital_LEAP_Assignment3_Report.docx` use these files:
 
 | Figure | File |
 | --- | --- |
@@ -54,16 +54,17 @@ Figures 5 to 16 of `REPORT/Digital_LEAP_Assignment3_Report.docx` use these files
 | 11 | `pwa/coordinator-coordinator-grades-1440.png` |
 | 12 | `pwa/admin-admin-audit-1440.png` |
 | 13 | `pwa/student-diva-1440.png` |
-| 14 | `pwa/offline-fallback-420.png` |
+| 14 | `pwa/offline-fallback-real-420.png` |
 | 15 | `pwa/sync-strip-queued-460.png` |
 | 16 | `pwa/student-dashboard-360.png` |
+| 17 | `pwa/student-settings-1440.png` |
 
 ## Known gaps
 
-Two pages added late are not yet in the set: the student **My settings** page and
-the **Guidebook** view/download page. Capture them at 1440 and 360 with a
-signed-in student, save as `student-student-settings-<width>.png` and
-`student-guidebook-<width>.png`, and the set is complete.
+Nothing in the six-role set is now uncaptured: `settings` and `guidebook` were
+added for every role in the 1 December recapture. `phase20/` holds the four
+colour-theme variants of the settings page, and `phase19/` holds the guidebook
+list, reader and phone variants as `list-*` and `reader-*`.
 
 Capture from the running application only. Do not screenshot the code editor,
 the XAMPP control panel or a database client, and do not include any password
@@ -297,3 +298,24 @@ signed-in captures because each run used a fresh browser profile.
 | `landing-diva-390.png` | The same section at 390 × 844 |
 
 The full run is TC-320 to TC-324 in `docs/test-log.md`.
+
+## Phase 20 captures (1 December 2026)
+
+Seven files in `phase20/` record the rebuilt **My settings** page and its four
+colour themes. Each frame is the same seeded student (`mohamedalie247@gmail.com`)
+signed in; the desktop onyx frame is the saved default, and the three other
+theme frames are live previews taken without saving. Captured in headless Chrome
+against the running application with the install banner dismissed.
+
+| File | Shows |
+| --- | --- |
+| `settings-onyx-1440.png` | The full page at 1440: the account header, the **Appearance** gallery with Onyx & Gold selected, the notification switches and reading controls, and the save bar |
+| `settings-onyx-768.png` | The same page at 768 × 1024: the theme gallery in two columns, the two preference cards stacked |
+| `settings-onyx-390.png` | The 390 × 844 phone: one column, the theme gallery in two compact rows, no sideways scroll |
+| `settings-onyx-360.png` | The 360 × 740 floor: the same two-column gallery at 144 px per card, scroll width equal to viewport |
+| `settings-sapphire-1440.png` | Sapphire Night mid-preview: navy ground, ice-blue switches and the **Previewing · Sapphire Night** chip |
+| `settings-ember-1440.png` | Forest Ember mid-preview: pine ground with the ember action colour |
+| `settings-plum-1440.png` | Plum Dusk mid-preview: aubergine ground with the orchid action colour |
+
+The theme choice is stored as `ui.theme` in `user_preference` and painted as
+`<html data-theme>`, so it follows the account rather than the browser.

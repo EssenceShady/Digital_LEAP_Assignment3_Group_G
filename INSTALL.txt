@@ -27,11 +27,12 @@ deploy/
 docs/
   VERIFY.md              Marker's walkthrough and security checklist
   test-log.md            Historical 102-case baseline plus later addenda,
-                         evidence and defects (to TC-228)
+                         evidence and defects (to TC-338, then the unnumbered
+                         30 November and 1 December passes)
   DEMO.md                Eight-minute six-role demonstration script
   UAT-SIGNOFF.md         Blank user-acceptance template, signed by real testers
   SUBMISSION-CHECKLIST.md  What ships, what must not, and the flash-drive plan
-  screenshots/README.md  The 128-file capture set and where each figure comes from
+  screenshots/README.md  The 257-file capture set and where each figure comes from
   Digital_LEAP_User_Guide.md   Three-page guide for the six roles
   design-system.md       Tokens, components and interface rules
   diva-golden-set.md     The 60-question DIVA evaluation set
@@ -123,7 +124,7 @@ All accounts are seeded and active. Passwords are case-sensitive.
   Second mentor             Samuel Kposowa                mentor2@leap.edu.sl              Mentor@1234
   Host supervisor           Joseph Kargbo                 supervisor@brightfuture.sl       Super@1234
   Second supervisor         Hawa Sesay                    supervisor@sierratelecom.sl      Super@1234
-  Student                   Alie Kross                    alie.kross@leap.edu.sl           Student@1234
+  Student                   Mohamed Alie Kamara           mohamedalie247@gmail.com         Student@1234
   Other students            Aisha Koroma                  aisha.koroma@leap.edu.sl         Student@1234
                             Ibrahim Sesay                 ibrahim.sesay@leap.edu.sl        Student@1234
                             Maria Kamara                  maria.kamara@leap.edu.sl         Student@1234
@@ -136,7 +137,7 @@ workflow can be demonstrated without data entry. The final mark is out
 of 200: Practical Internship 100 (logbook 50, Form D 40, student self
 evaluation 10) + Internship Report 75 + Career Fair 25. The
 current-year placements have no mark until the coordinator computes
-one from the completed components; alie.kross@leap.edu.sl has a
+one from the completed components; mohamedalie247@gmail.com has a
 submitted self evaluation and forms part of that demo.
 
 ===============================================================
@@ -322,7 +323,8 @@ Account temporarily locked
   question, answer, source references and answer basis in the local DB.
   Other application accounts cannot open it, but DB administrators can;
   do not enter passwords or other secrets. Archive retains the rows.
-  Network calls occur only if the optional loopback local model is enabled.
+  Network calls occur only for the pages the user opens; no other host is
+  contacted.
   Audit metadata holds intent, tier, cited pages and a question hash,
   not raw question/report text.
 - Messages are scoped by the placement: a student can message only the

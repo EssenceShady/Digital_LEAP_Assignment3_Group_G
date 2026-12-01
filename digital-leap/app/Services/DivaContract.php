@@ -194,7 +194,7 @@ trait DivaContract
             ];
         }
 
-        if ($tier === 'rules' || $tier === 'local') {
+        if ($tier === 'rules') {
             $mapped = self::recordKeys($intent);
             foreach (self::recordCapture($intent) as $label => $value) {
                 if (self::sharesNumber($answer, $value) || in_array($label, $mapped, true)) {

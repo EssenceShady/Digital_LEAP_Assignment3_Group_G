@@ -50,7 +50,6 @@ final class DivaController
             'nextActions' => Diva::nextActions(),
             'capabilities' => Diva::capabilities(),
             'suggestions' => $this->suggestions($from),
-            'localStatus' => Diva::localStatus(),
         ]);
     }
 

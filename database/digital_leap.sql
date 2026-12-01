@@ -787,7 +787,7 @@ INSERT INTO organisation (org_id, name, sector, address, district, contact_perso
 --   mentor2@leap.edu.sl              Mentor@1234
 --   supervisor@brightfuture.sl       Super@1234
 --   supervisor@sierratelecom.sl      Super@1234
---   alie.kross@leap.edu.sl and the four other students  Student@1234
+--   mohamedalie247@gmail.com and the four other students  Student@1234
 
 INSERT INTO users (user_id, role_id, organisation_id, first_name, last_name, email, phone, password_hash, status, must_change_password) VALUES
   (1,1,NULL,'Shadrach','Sesay','sesayshadrachsaidu@gmail.com','+232 76 100 001','$2y$10$VY86Y0xVjVE4wfp19W7w/eLlv6rm9TCdlKdgBpaUOxJdjIvhTCm6m','active',0),
@@ -795,7 +795,7 @@ INSERT INTO users (user_id, role_id, organisation_id, first_name, last_name, ema
   (3,3,NULL,'Deborah','Moiforay','deborahjulietmoiforay@gmail.com','+232 76 100 003','$2y$10$N9tghSuDgH53KTbrPZ/lyuQMeqacNQzCXSKQVe4Rt7sHECl3k.Q3S','active',0),
   (4,6,NULL,'Fatmata','Conteh','fatmatabfc@gmail.com','+232 76 100 004','$2y$10$jo6JniY2SNg/LhQHX2b8juD1r/jZdCw1cmwvcvAf25uNIUF.9js9K','active',0),
   (5,4,1,'Joseph','Kargbo','supervisor@brightfuture.sl','+232 76 100 005','$2y$10$NWnGQhwhxbmkGfro2hkaN.00a.i.puQ7xo1HnWOr8asaQelN66FWG','active',0),
-  (6,5,NULL,'Alie','Kross','alie.kross@leap.edu.sl','+232 76 100 006','$2y$10$Wb9GBG1ZdsK5bUWEMwVbv.wxKBsViqQk7C3U16mMCr8bB0KDu2j3u','active',0),
+  (6,5,NULL,'Mohamed Alie','Kamara','mohamedalie247@gmail.com','+232 76 100 006','$2y$10$Wb9GBG1ZdsK5bUWEMwVbv.wxKBsViqQk7C3U16mMCr8bB0KDu2j3u','active',0),
   (7,5,NULL,'Aisha','Koroma','aisha.koroma@leap.edu.sl','+232 76 100 007','$2y$10$Wb9GBG1ZdsK5bUWEMwVbv.wxKBsViqQk7C3U16mMCr8bB0KDu2j3u','active',0),
   (8,5,NULL,'Ibrahim','Sesay','ibrahim.sesay@leap.edu.sl','+232 76 100 008','$2y$10$Wb9GBG1ZdsK5bUWEMwVbv.wxKBsViqQk7C3U16mMCr8bB0KDu2j3u','active',0),
   (9,5,NULL,'Maria','Kamara','maria.kamara@leap.edu.sl','+232 76 100 009','$2y$10$Wb9GBG1ZdsK5bUWEMwVbv.wxKBsViqQk7C3U16mMCr8bB0KDu2j3u','active',0),
@@ -1044,10 +1044,10 @@ INSERT INTO evaluation_score (evaluation_id, criterion_id, score, comment) VALUE
   (7,17,4,'Clearer about the career I want');
 
 INSERT INTO document (doc_id, doc_type, student_id, placement_id, original_name, stored_name, mime_type, file_size, uploaded_by, uploaded_at) VALUES
-  (1,'cv',1,NULL,'Alie_Kross_CV.pdf','demo_cv_kross.pdf','application/pdf',1468,6,'2026-08-16 14:00:00'),
+  (1,'cv',1,NULL,'Mohamed_Alie_Kamara_CV.pdf','demo_cv_mohamed.pdf','application/pdf',1402,6,'2026-08-16 14:00:00'),
   (2,'internship_report',NULL,2,'Ibrahim_Sesay_Internship_Report.pdf','demo_report_ibrahim.pdf','application/pdf',1662,7,'2026-11-10 09:15:00'),
-  (3,'internship_report',NULL,1,'Alie_Kross_Internship_Report.pdf','demo_report_kross.pdf','application/pdf',1674,6,'2026-11-12 08:40:00'),
-  (4,'career_fair_report',NULL,1,'Alie_Kross_Career_Fair_2026_Report.pdf','b0555b3d7ba39307c44d5158e0f1f5f2.pdf','application/pdf',2853,6,'2026-11-10 15:30:00');
+  (3,'internship_report',NULL,1,'Mohamed_Alie_Kamara_Internship_Report.pdf','demo_report_mohamed.pdf','application/pdf',1652,6,'2026-11-12 08:40:00'),
+  (4,'career_fair_report',NULL,1,'Mohamed_Alie_Kamara_Career_Fair_2026_Report.pdf','b0555b3d7ba39307c44d5158e0f1f5f2.pdf','application/pdf',2916,6,'2026-11-10 15:30:00');
 
 INSERT INTO internship_report (report_id, placement_id, document_id, submitted_at, status, assessed_by, assessed_at, score, comments) VALUES
   (1,2,2,'2026-11-10 09:15:00','assessed',11,'2026-11-11 10:00:00',78.00,'Well structured report. The analysis chapter is strong; add more primary evidence from the logbook.'),
@@ -1078,11 +1078,11 @@ INSERT INTO notification (notification_id, user_id, type, title, body, link_url,
   (1,6,'placement.approved','Your placement has been approved','Bright Future Mining Ltd, 31 August to 20 November 2026.','index.php?r=student/placement',1,'2026-08-24 11:05:00'),
   (2,6,'logbook.returned','Week 9 logbook returned','Please add the tasks that were dropped and resubmit.','index.php?r=student/logbook/view&id=9',1,'2026-11-02 09:20:00'),
   (3,6,'visit.scheduled','Site visit scheduled','A virtual site visit is scheduled for 18 November 2026.','index.php?r=student/placement',0,'2026-11-09 09:00:00'),
-  (4,5,'logbook.submitted','Week 11 logbook awaiting review','Alie Kross submitted week 11.','index.php?r=supervisor/entry&id=11',0,'2026-11-13 12:20:00'),
-  (5,3,'visit.due','Site visit this week','Virtual visit for Alie Kross on 18 November.','index.php?r=mentor/visits',0,'2026-11-13 08:00:00');
+  (4,5,'logbook.submitted','Week 11 logbook awaiting review','Mohamed Alie Kamara submitted week 11.','index.php?r=supervisor/entry&id=11',0,'2026-11-13 12:20:00'),
+  (5,3,'visit.due','Site visit this week','Virtual visit for Mohamed Alie Kamara on 18 November.','index.php?r=mentor/visits',0,'2026-11-13 08:00:00');
 
 INSERT INTO email_queue (queue_id, user_id, notification_id, to_email, subject, body, status, attempts, scheduled_at) VALUES
-  (1,5,'4','supervisor@brightfuture.sl','Week 11 logbook awaiting your review','Alie Kross submitted week 11 of the logbook.','queued',0,'2026-11-13 12:20:00');
+  (1,5,'4','supervisor@brightfuture.sl','Week 11 logbook awaiting your review','Mohamed Alie Kamara submitted week 11 of the logbook.','queued',0,'2026-11-13 12:20:00');
 
 INSERT INTO audit_log (audit_id, user_id, action, entity_type, entity_id, before_json, after_json, ip_address, user_agent, created_at) VALUES
   (1,2,'placement.approve','placement',1,NULL,'{"status":"approved"}','127.0.0.1','Seed','2026-08-24 11:00:00'),

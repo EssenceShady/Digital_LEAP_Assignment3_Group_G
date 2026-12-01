@@ -46,6 +46,26 @@ Three surface levels only: page ivory (`--surface-page`), card white (`--surface
 
 Status is never colour alone. Every badge carries a word, and the word survives greyscale printing.
 
+### Colour themes
+
+The shipped interface is dark: the light values above remain the print and brand
+reference. Four palettes are offered to signed-in members and stored as `ui.theme`
+in `user_preference`, then painted as `<html data-theme="…">`:
+
+| Key | Name | Ground | Action | Highlight |
+| --- | --- | --- | --- | --- |
+| `obsidian` | Onyx & Gold | `#0b0d0c` charcoal | `#8fae4b` sage | `#c2a05a` gold |
+| `sapphire` | Sapphire Night | `#061020` navy | `#4f9fe0` ice blue | `#a9c9e8` steel |
+| `ember` | Forest Ember | `#08130b` pine | `#d3804e` ember | `#b6d189` fern |
+| `plum` | Plum Dusk | `#120a1a` aubergine | `#9d7ad4` orchid | `#ddaeb8` rose |
+
+A theme is a block of palette tokens and nothing else. Every tint in the sheet is
+built from the `--ink-rgb`, `--gold-rgb`, `--lime-rgb`, `--lime2-rgb`, `--bg-rgb`
+and `--card-rgb` triplets, so one block repaints chrome, tables, charts and the
+auth ground together. `[data-theme-preview="…"]` reuses the same block for the
+settings swatches, so a preview can never drift from the theme it names. The
+pre-seeded default is Onyx & Gold; a missing or unknown value falls back to it.
+
 ### Spacing — one 8-pt scale
 
 `--sp-1` 4 px (half step), `--sp-2` 8, `--sp-3` 12, `--sp-4` 16, `--sp-5` 24, `--sp-6` 32, `--sp-7` 48, `--sp-8` 64. Component padding may use `clamp()` between two adjacent steps; it may not invent a new value.
@@ -68,7 +88,7 @@ Rules:
 - One `h1` per screen. Card titles are `--step-1`, visibly below the page title.
 - `.lead` or the page-head paragraph introduces the screen in one or two sentences.
 - `.num`, table cells, marks, percentages, hours and dates use `font-variant-numeric: tabular-nums`.
-- Interface text never goes below 12 px; body text never below 15 px.
+- Interface text never goes below 12 px; body text never below 15 px. The floor is measured, not assumed: on 30 November 2026 every text node on the sign-in, landing, dashboard, weekly logbook, logbook entry and message screens was walked at 390 × 844 and 360 × 740, and none measured below 12 px. The two miniature app pictures on the landing page (`.preview`, `.home-chat`) are `aria-hidden` depictions and keep their own scale.
 
 ### Wrapping
 
@@ -176,10 +196,12 @@ No page may scroll horizontally between 320 and 1600 px. Wide tables scroll insi
 
 ## 6. DIVA answer states
 
-DIVA's answer is one contract, so its chrome follows one set of rules. The meta line names the engine in words — **Rules & records**, **Guidebook search** or **Local model** — then either "saved to your account" (online) or "on this device" (offline). An offline answer replayed from a saved copy adds "· saved answer". A low-confidence answer carries "Match confidence: low" as text, never colour alone. Quotes sit behind a `<details>` labelled "N guidebook sources"; each source links to its page and shows the snippet the verifier checked. The next action renders as one outline button. The offline note and the "I stopped short of answering:" refusal use body type and a text label, so a refusal reads as a changed answer rather than an error state.
+DIVA's answer is one contract, so its chrome follows one set of rules. The meta line names the source in words — **Rules & records** or **Guidebook search** — then either "saved to your account" (online) or "on this device" (offline). An offline answer replayed from a saved copy adds "· saved answer". A low-confidence answer carries "Match confidence: low" as text, never colour alone. Quotes sit behind a `<details>` labelled "N guidebook sources"; each source links to its page and shows the snippet the verifier checked. The next action renders as one outline button. The offline note and the "I stopped short of answering:" refusal use body type and a text label, so a refusal reads as a changed answer rather than an error state.
 
 ## 7. Verification
 
 `docs/test-log.md` records the design pass: the route sweep at 360, 768, 1024 and 1440 px, the absence of horizontal page scroll, the contrast of muted text, and the touch-target sizes. The layer refactor itself was checked by loading every page and confirming the computed styles resolve (the stylesheet is still a single HTTP 200 with `?v=` cache-busting).
+
+The 30 November legibility pass corrected an earlier under-count: the first audit skipped elements that paint their own gradient background, so 8–11 px labels on the sign-in and landing screens were never measured. The stricter walk measured every text node regardless of background, the unlayered phone pass raised those labels to at least 12 px, `sw.js` moved from v23 to v24 so an installed copy re-fetches the precached stylesheet, and `app.css` grew from 211,826 to 213,806 bytes with 1,880 / 1,880 braces. A repeat walk at 390 × 844 and 360 × 740 reported no node below 12 px, no horizontal overflow and no console errors on the six screens, with the two `aria-hidden` landing miniatures excluded from the text floor.
 
 Wrapping is measured, not eyeballed. A `TreeWalker` collects every text node under `#main` and each word of five characters or more is measured with `Range.getClientRects()` on the word's own range: more than one rectangle means the word was split mid-word. The same probe reports clipped cells by comparing `scrollWidth` with `clientWidth`. Because the automation browser surface could not be resized for the 20 November pass, the desktop shape was measured by forcing the Documents card to 760 px inside the narrow viewport (TC-194 to TC-196). The comfort hooks are checked from computed style: the root font-size moves 16 px → 18 px with **Large**, and `.card`'s `transition-duration` falls to `1e-06s` with **Reduce motion** (TC-205).

@@ -7,16 +7,16 @@ will actually be submitted.
 
 | Item | Where | Check |
 | --- | --- | --- |
-| Report, editable | `REPORT/Digital_LEAP_Assignment3_Report.docx` | Opens in Word; 41 pages; contents page lists Appendix A before Conclusion and References |
-| Report, printable | `REPORT/Digital_LEAP_Assignment3_Report.pdf` | Same 41-page count as the DOCX; Figure 2 shows all 33 logical-model tables |
+| Report, editable | `REPORT/Digital_LEAP_Assignment3_Report.docx` | Opens in Word; 42 pages; contents page lists Appendix A before Conclusion and References |
+| Report, printable | `REPORT/Digital_LEAP_Assignment3_Report.pdf` | Same 42-page count as the DOCX; Figure 2 shows all 33 logical-model tables; Figure 17 shows the settings page with its four palettes |
 | Figures | `REPORT/figures/` | Four PNGs, with matching `.svg` and `.drawio` |
 | Application | `digital-leap/` | Runs with PHP 8.0+ and MariaDB 10.4+ |
 | Codespaces demo | `.devcontainer/` | Builds PHP 8 + MariaDB and imports the seed; see `deploy/README.md` §4 |
 | Schema and seed | `database/digital_leap.sql`, `database/migrations/` | Imports into a clean database; 33 tables |
 | Install notes | `INSTALL.txt`, `README.md` | Demo accounts, Codespaces link and troubleshooting present |
 | Marker's walkthrough | `docs/VERIFY.md` | Section 3 lists the six demo accounts |
-| Test evidence | `docs/test-log.md` | Runs from TC-01 to TC-332 |
-| Screenshots | `docs/screenshots/` | 224 PNGs: `pwa/` (128), `phase9/` (6), `phase10/` (8), `phase11/` (9), `phase12/` (9), `phase13/` (15), `phase14/` (4), `phase15/` (6), `phase16/` (9), `phase17/` (4), `phase18/` (10), `phase19/` (15) and `diva-welcome.png` |
+| Test evidence | `docs/test-log.md` | Runs from TC-01 to TC-338, then the unnumbered 30 November legibility and 1 December report-truth-sync passes |
+| Screenshots | `docs/screenshots/` | 257 PNGs: `pwa/` (154), `phase9/` (6), `phase10/` (8), `phase11/` (9), `phase12/` (9), `phase13/` (15), `phase14/` (4), `phase15/` (6), `phase16/` (9), `phase17/` (4), `phase18/` (10), `phase19/` (15), `phase20/` (7) and `diva-welcome.png` |
 | Demo script | `docs/DEMO.md` | Eight minutes, six roles |
 | UAT template | `docs/UAT-SIGNOFF.md` | Blank; signed by real testers only |
 | Licence | `LICENSE` | MIT for code, CC BY 4.0 for report and documentation |
@@ -62,8 +62,8 @@ On a machine that has never run this project:
 5. Run `C:\xampp\php\php.exe bin\diva-eval.php --golden` inside `digital-leap`
    and confirm the exit status is 0.
 6. Open `REPORT/Digital_LEAP_Assignment3_Report.pdf` and check that printed
-   page 30 starts the landscape Appendix A, that Conclusion and References
-   follow it on printed page 39, and that the figure captions match the images.
+   page 31 starts the landscape Appendix A, that Conclusion and References
+   follow it on printed page 40, and that the figure captions match the images.
 
 ## 5. Flash drive
 

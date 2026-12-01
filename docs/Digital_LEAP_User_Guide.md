@@ -160,7 +160,10 @@ someone who could already see that person in the product — yourself, staff wit
 access, or a participant in the same placement, conversation or logbook thread.
 
 **My settings.** Every role has the same page, and it only ever changes your own account.
-Four boxes choose which notifications are also copied to email — logbook, placement,
+**Appearance** offers four palettes — Onyx & Gold, Sapphire Night, Forest Ember and
+Plum Dusk. Each card previews its own colours, and a choice applies at once; **Save
+settings** keeps it on the account, so every device you sign in from follows. Four
+switches choose which notifications are also copied to email — logbook, placement,
 messages, marks. Clearing one removes the email copy, never the item in the bell or your
 history. **Text size** and **Reduce motion** take effect the moment you pick them and follow
 your account to any device you sign in from. The **This device** card shows what this browser

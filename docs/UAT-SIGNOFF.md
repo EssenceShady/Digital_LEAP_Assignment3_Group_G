@@ -22,7 +22,7 @@ note the page you were on.
 
 ## 2. Scenarios
 
-### Student (`alie.kross@leap.edu.sl`)
+### Student (`mohamedalie247@gmail.com`)
 
 | ID | Scenario | Expected | Result | Evidence / notes |
 | --- | --- | --- | --- | --- |

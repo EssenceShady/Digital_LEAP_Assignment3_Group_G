@@ -12,6 +12,14 @@ final class Preference
 {
     public const TEXT_SIZES = ['normal', 'large'];
 
+    /** Colour palettes the settings page offers; keys match html[data-theme]. */
+    public const THEMES = [
+        'obsidian' => 'Onyx & Gold',
+        'sapphire' => 'Sapphire Night',
+        'ember' => 'Forest Ember',
+        'plum' => 'Plum Dusk',
+    ];
+
     /** Notification families a member may mute for email; the in-app bell always records. */
     public const FAMILIES = [
         'logbook' => 'Log book weeks and comments',
@@ -74,5 +82,11 @@ final class Preference
     public static function reduceMotion(int $userId): bool
     {
         return self::get($userId, 'ui.reduce_motion', 'off') === 'on';
+    }
+
+    public static function theme(int $userId): string
+    {
+        $theme = self::get($userId, 'ui.theme', 'obsidian');
+        return isset(self::THEMES[$theme]) ? $theme : 'obsidian';
     }
 }
