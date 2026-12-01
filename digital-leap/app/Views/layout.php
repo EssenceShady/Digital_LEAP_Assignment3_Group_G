@@ -95,6 +95,7 @@ $navIcons = [
 <script src="<?= e(asset('js/globe-sphere.js')) ?>" defer fetchpriority="high"></script>
 <script src="<?= e(asset('js/splash-globe.js')) ?>" defer fetchpriority="high"></script>
 <script src="<?= e(asset('js/hero-globe.js')) ?>" defer></script>
+<script src="<?= e(asset('js/founder-slides.js')) ?>" defer></script>
 </head>
 <body class="<?= $user !== null ? 'app-shell' : ($isAuthPage ? 'auth-shell' : 'landing-shell') ?>" data-role="<?= e($user !== null ? (string) Auth::role() : 'guest') ?>" data-page="<?= e($route) ?>">
 <a class="skip-link" href="#main">Skip to main content</a>

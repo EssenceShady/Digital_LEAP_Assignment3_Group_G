@@ -340,8 +340,9 @@ running application after the boot splash had left.
 
 ## Phase 22 captures (1 December 2026)
 
-Twenty-six files in `phase22/` record the rebuilt student tracking screen with
-its offline live map, the six-palette appearance gallery and the turning seals
+Thirty files in `phase22/` record the rebuilt student tracking screen with
+its offline live map, the six-palette appearance gallery, the turning seals
+and the founder-band slideshow
 — the three original
 dark grounds plus the new monochrome Graphite and the two bright grounds, Bone
 and Daylight. Each theme frame was taken after saving that palette through the
@@ -377,6 +378,10 @@ restored to Onyx & Gold afterwards.
 | `review-settings-1440.png` | Settings during the review sweep at 1440: six cards across 1403 px inside a 1418 px viewport |
 | `review-placement-1440.png` | The placement and tracking screen during the review sweep |
 | `review-diva-1440.png` | DIVA during the review sweep, chat surface intact |
+| `landing-founder-1440.png` | The founder band at 1440 with the first supplied portrait behind the quote, the scrim and the three numbered facts |
+| `landing-founder-390.png` | The same band at 390 × 844: one-column facts, the portrait still behind the copy, no sideways scroll |
+| `dashboard-ember-1440.png` | The student dashboard on Forest Ember at 1440, the palette the owner chose |
+| `dashboard-ember-390.png` | The same Ember dashboard at 390, showing the phone now carries the desktop colours exactly |
 
 Every palette holds body pairs at ≥4.5:1 and large text at ≥4:1, measured by
 compositing each computed foreground over its resolved backdrop; the six cards

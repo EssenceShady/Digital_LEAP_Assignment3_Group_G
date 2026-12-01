@@ -192,6 +192,12 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
 </section>
 
 <section class="home-founder" id="founder" data-reveal>
+    <div class="home-founder-media" data-founder-slides data-founder-interval="7000" aria-hidden="true">
+        <img class="founder-slide founder-slide-1 is-active" src="<?= e(asset('img/founder-1.jpg')) ?>" width="500" height="250" alt="" decoding="async" fetchpriority="low">
+        <img class="founder-slide founder-slide-2" src="<?= e(asset('img/founder-3.jpg')) ?>" width="701" height="438" alt="" decoding="async" loading="lazy">
+        <img class="founder-slide founder-slide-3" src="<?= e(asset('img/founder-4.jpg')) ?>" width="547" height="365" alt="" decoding="async" loading="lazy">
+        <img class="founder-slide founder-slide-4" src="<?= e(asset('img/founder-2.jpg')) ?>" width="900" height="631" alt="" decoding="async" loading="lazy">
+    </div>
     <div class="home-founder-head">
         <p class="home-kicker">The founder behind the university</p>
         <h2>Tan Sri Limkokwing</h2>

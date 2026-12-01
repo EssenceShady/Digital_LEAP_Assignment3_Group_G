@@ -2721,7 +2721,9 @@ body.landing-shell .net-pill--float { background: rgba(18, 20, 23, .86); border-
 .home-steps p { margin: 7px 0 0; color: #989e8c; font-size: .78rem; line-height: 1.6; }
 
 /* Founder band, after the university profile: centred serif name, the
-   founder's own line set large, then three short facts. */
+   founder's own line set large, then three short facts. The four supplied
+   portraits crossfade behind the copy under a dark scrim, so the band reads
+   as a moving photograph without the type losing its contrast. */
 .home-founder {
     position: relative;
     margin: clamp(46px, 6vw, 86px) 0 0;
@@ -2734,11 +2736,46 @@ body.landing-shell .net-pill--float { background: rgba(18, 20, 23, .86); border-
         radial-gradient(120% 90% at 50% -10%, rgba(190, 206, 0, .1), transparent 58%),
         linear-gradient(180deg, #101315 0%, #0a0c0d 100%);
 }
+.home-founder-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+.home-founder-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    /* The supplied frames are 500–900 px wide; a slight blur keeps the
+       upscale out of sight on a wide band and softens the fade. */
+    filter: blur(2.5px) saturate(.85) contrast(1.05);
+    transform: scale(1.06);
+    transition: opacity 1.8s ease;
+}
+.home-founder-media img.is-active { opacity: 1; }
+.founder-slide-1 { object-position: 50% 32%; }
+.founder-slide-2 { object-position: 50% 26%; }
+.founder-slide-3 { object-position: 50% 38%; }
+.founder-slide-4 { object-position: 42% 30%; }
+.home-founder::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(130% 110% at 50% 0%, rgba(10, 12, 13, .5) 0%, rgba(9, 11, 12, .74) 55%, rgba(7, 9, 9, .92) 100%),
+        linear-gradient(180deg, rgba(190, 206, 0, .06), transparent 42%);
+}
 .home-founder::before {
     content: "\201C";
     position: absolute;
     top: -.36em;
     left: 50%;
+    z-index: 2;
     transform: translateX(-50%);
     color: rgba(255, 255, 255, .05);
     font-family: var(--font-serif);
@@ -2746,6 +2783,7 @@ body.landing-shell .net-pill--float { background: rgba(18, 20, 23, .86); border-
     line-height: 1;
     pointer-events: none;
 }
+.home-founder > :not(.home-founder-media) { position: relative; z-index: 3; }
 .home-founder-head { position: relative; }
 .home-founder h2 {
     margin: 14px 0 12px;
@@ -3057,6 +3095,9 @@ body.app-shell .site-foot { margin-left: 0; }
     .home-founder-role { font-size: .66rem; letter-spacing: .1em; }
     .home-founder-quote p { font-size: 1.06rem; }
     .home-founder::before { font-size: 11rem; }
+    /* On a phone the band is narrower than the smallest source frame, so the
+       blur that hides the desktop upscale is no longer needed. */
+    .home-founder-media img { filter: blur(1.2px) saturate(.9); transform: scale(1.02); }
     .home-steps { grid-template-columns: 1fr; }
     .home-cta { flex-direction: column; align-items: stretch; }
     .home-cta .btn { width: 100%; }
@@ -6828,13 +6869,10 @@ body[data-page="guidebook/page"] .main { padding-bottom: calc(96px + var(--safe-
    and five header controls squeezed the wordmark. */
 
 @media screen and (max-width: 768px) {
-    /* The light palettes already carry dark type on a light ground, so this
-       legibility lift for the dark grounds leaves them alone. */
-    html:not([data-theme="bone"]):not([data-theme="daylight"]) {
-        --muted: #aab3a2;   /* 7.6:1 on --bg */
-        --ink-soft: #ccd2c5;
-    }
-
+    /* Each palette keeps the exact muted/ink-soft pair it uses on a laptop;
+       every one of the six already clears 4.5:1, so the phone does not need
+       a second, greener set of colours that made it read as a different
+       theme. Only the smaller type is lifted below. */
     body { font-size: 16px; }
     .main {
         padding: 18px 16px calc(56px + var(--safe-bottom));
@@ -6860,7 +6898,9 @@ body[data-page="guidebook/page"] .main { padding-bottom: calc(96px + var(--safe-
     .sidebar-role-sub { font-size: .78rem; }
     .sidebar-foot small { font-size: .78rem; }
     .sidebar-avatar { font-size: .8rem; }
-    .sidebar-campus { color: #9aa08f; font-size: .76rem; }
+    /* The rail is dark in every palette, so the campus line keeps its neutral
+       grey here, only lighter; a greener tint read as a different theme. */
+    .sidebar-campus { color: #9a9da0; font-size: .76rem; }
     .diva-fab span { font-size: .78rem; }
     /* Sign-in microcopy and the photo captions were still 8–10 px: a caption
        nobody can read does not tell a phone user what the picture shows. */

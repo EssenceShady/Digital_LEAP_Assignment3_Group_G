@@ -12,7 +12,9 @@ not generated scenes. The landing hero is the **flag-waving crowd** outside the
 university building (`hero-crowd`); the inset beside it is the **campus wall**
 (`campus-wall`); the workflow band is the **table of students reviewing
 documents** (`internship-table`); the evidence section carries the **board
-members in front of the flags** (`board-members`); the closing band shows the
+members in front of the flags** (`board-members`); the founder band turns
+four **portraits of Tan Sri Limkokwing** (`founder-1` to `founder-4`); the
+closing band shows the
 **Demo Week poster** (`demo-poster`); and the strip above the sign-in form is
 the crowd photograph again. The only work done on any of them is local cropping,
 resampling and WebP encoding. No content was added, removed, extended or
@@ -67,6 +69,10 @@ one coin, then zooms the Sierra Leone flag.
 | `board-members-sm.webp` | 540 × 282 | 43,356 | WebP 540w candidate | Resampled 29 Nov 2026 from the master |
 | `board-members-2x.jpg` / `.webp` | 1600 × 837 | 251,107 / 175,062 | Evidence photo 1600w candidate | Bicubic upscale with a mild unsharp mask; no content changed |
 | `demo-poster.jpg` | 495 × 620 | 83,285 | Landing closing band (`.home-cta-poster`) | **Team-supplied artwork**, the Demo Week poster. No content changed |
+| `founder-1.jpg` | 500 × 250 | 17,652 | Founder band slideshow, frame 1 (`.home-founder-media`) | **Team-supplied photograph** of Tan Sri Limkokwing. Colour ×1.06, contrast ×1.05, sharpness ×1.2; no content changed |
+| `founder-2.jpg` | 900 × 631 | 69,246 | Founder band slideshow, frame 4 | **Team-supplied photograph** at the desk with the awards. Same mild enhancement; no content changed |
+| `founder-3.jpg` | 701 × 438 | 55,317 | Founder band slideshow, frame 2 | **Team-supplied photograph** with the trophies. Same mild enhancement; no content changed |
+| `founder-4.jpg` | 547 × 365 | 35,363 | Founder band slideshow, frame 3 | **Team-supplied photograph** at the graduation podium. Same mild enhancement; no content changed |
 | `demo-poster.webp` | 495 × 620 | 83,860 | Same figure, WebP 1× candidate | Re-encoded 29 Nov 2026 at higher quality |
 | `demo-poster-sm.jpg` | 248 × 310 | 27,137 | `srcset` 248w candidate, JPEG fallback | Downscaled from `demo-poster.jpg` |
 | `demo-poster-sm.webp` | 248 × 310 | 28,596 | WebP 248w candidate | Resampled 29 Nov 2026 from the master |
