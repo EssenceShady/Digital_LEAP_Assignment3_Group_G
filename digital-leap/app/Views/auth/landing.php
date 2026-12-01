@@ -15,6 +15,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
     <nav class="home-links" aria-label="On this page">
         <a href="#workspace">Workspace</a>
         <a href="#workflow">Workflow</a>
+        <a href="#founder">Founder</a>
         <a href="#diva">DIVA</a>
         <a href="#roles">Roles</a>
         <a href="#evidence">Evidence</a>
@@ -187,6 +188,37 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
             <p>The grade is computed, moderated, released, and the career fair and visit record stay attached to the placement.</p>
         </li>
     </ol>
+</section>
+
+<section class="home-founder" id="founder" data-reveal>
+    <div class="home-founder-head">
+        <p class="home-kicker">The founder behind the university</p>
+        <h2>Tan Sri Limkokwing</h2>
+        <p class="home-founder-role">Founder and President · Limkokwing University of Creative Technology<span>“The World’s Most Global University”</span></p>
+    </div>
+    <blockquote class="home-founder-quote">
+        <p>“The future will always be defined by people who have the tenacity to succeed no matter what the odds may be and reach beyond the ordinary. They achieve extraordinary success, and in doing so they transform countries.”</p>
+        <span class="home-founder-quote-mark" aria-hidden="true">&#8221;</span>
+        <footer>Tan Sri Dato’ Sri Paduka Dr Limkokwing</footer>
+    </blockquote>
+    <div class="home-founder-facts">
+        <article>
+            <span class="home-founder-fact-no">01</span>
+            <h3>Father of Innovation in Creative Education</h3>
+            <p>An artist, designer, author, entrepreneur, educationist and philanthropist, officially recognised by the Malaysian government for changing how a country teaches.</p>
+        </article>
+        <article>
+            <span class="home-founder-fact-no">02</span>
+            <h3>50 years of nation building</h3>
+            <p>He shared the vision of former Prime Minister Tun Mahathir bin Mohamed, who in the 1990s set out to re-invent and brand a country as a nation of quality people producing quality products.</p>
+        </article>
+        <article>
+            <span class="home-founder-fact-no">03</span>
+            <h3>One university, many countries</h3>
+            <p>Its map marks Limkokwing campuses beside the countries its students come from. Sierra Leone is one of them, and this workspace keeps its internship record.</p>
+        </article>
+    </div>
+    <p class="home-founder-link"><a class="home-text-link" href="<?= e(url('login')) ?>">Open the demo <span aria-hidden="true">›</span></a></p>
 </section>
 
 <section class="home-diva" id="diva" data-reveal>

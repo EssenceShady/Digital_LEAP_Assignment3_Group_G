@@ -27,7 +27,7 @@
         </form>
 
         <div class="auth-divider"><span>Explore a demo role</span></div>
-        <p class="demo-hint">Pick a role to fill the form with its demo credentials, then press <strong>Sign in</strong>. This is seeded sample data, not a live account.</p>
+        <p class="demo-hint">Tap a role to fill the form with its demo credentials. Seeded sample data, not a live account.</p>
         <div class="demo-grid">
             <?php
             $demos = [
@@ -48,5 +48,6 @@
         </div>
 
         <p class="auth-switch">New student? <a href="<?= e(url('register')) ?>">Create an account</a></p>
+        <p class="auth-back-home"><a href="<?= e(url('')) ?>"><span aria-hidden="true">&#8592;</span> Back to the landing page</a></p>
     </div>
 </div>

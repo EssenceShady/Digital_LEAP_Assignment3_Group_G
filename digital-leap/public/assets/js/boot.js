@@ -18,11 +18,12 @@
 
     var calm = root.getAttribute('data-reduce-motion') === 'on'
         || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    // splash-globe.js announces 'leap:globe' once the first globe frame is on
-    // screen. The five seconds run from that moment, so a slow phone still
-    // gets the full hold instead of watching an empty stage; the ceiling stops
-    // a very slow build from trapping the workspace, and the no-globe timer
-    // below closes the splash if the globe never arrives at all.
+    // The static globe is painted under the canvas from the first frame, so
+    // the hold can start as soon as the splash has been seen once. It starts
+    // earlier if the live sphere paints first (splash-globe.js announces
+    // 'leap:globe'), and the ceiling below closes the splash if neither
+    // signal arrives. Five seconds then run from the anchor, not from load,
+    // so a slow phone still gets the full hold without a blank stage.
     var MIN = calm ? 600 : 5000;
     var MAX = calm ? 1600 : 6500;
     var started = Date.now();
@@ -44,12 +45,20 @@
         }, calm ? 0 : 500);
     }
 
-    document.addEventListener('leap:globe', function () {
+    function anchorNow() {
         if (anchor) { return; }
         anchor = Date.now();
         var wait = Math.min(MIN, Math.max(1200, 9000 - (anchor - started)));
         window.setTimeout(leave, wait);
-    }, { once: true });
+    }
+
+    document.addEventListener('leap:globe', anchorNow, { once: true });
+
+    // Two frames put the first painted splash on screen before the clock
+    // starts; one frame would run before that paint commits.
+    window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(anchorNow);
+    });
 
     window.setTimeout(function () {
         if (anchor) { return; }

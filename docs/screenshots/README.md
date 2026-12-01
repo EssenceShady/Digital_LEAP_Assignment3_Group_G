@@ -319,3 +319,19 @@ against the running application with the install banner dismissed.
 
 The theme choice is stored as `ui.theme` in `user_preference` and painted as
 `<html data-theme>`, so it follows the account rather than the browser.
+
+## Phase 21 captures (1 December 2026)
+
+Six files in `phase21/` record the landing founder band and the rebuilt sign-in
+and register pages with their new header, footer and **Back to home** link.
+Guest pages, no account required; captured in headless Chrome against the
+running application after the boot splash had left.
+
+| File | Shows |
+| --- | --- |
+| `signin-1440.png` | Sign-in at 1440: the landing-style header with the LEAP wordmark, **Back to home** and **Create account**, the quiet brand column, and the dark card with a serif **Welcome back**, lime accent rule and demo roles |
+| `signin-390.png` | The 390 × 844 phone: one-row header, crowd strip, card below, no sideways scroll |
+| `register-1440.png` | Register at 1440: the same chrome with a ghost **Sign in**, serif **Create your account** and the dark form fields and selects |
+| `register-390.png` | The phone register page at 390 × 844 |
+| `founder-1440.png` | The **Tan Sri Limkokwing** band at 1440: centred serif name, the founder's line with its closing quote mark, the attribution and three numbered facts |
+| `founder-390.png` | The same band at 390 × 844, facts stacked in one column |

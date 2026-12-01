@@ -30,14 +30,12 @@
     var ATLAS_W = 1024;
     var ATLAS_H = 512;
 
+    /* The static globe is already painted under the canvas from the first
+       frame, so a failure only has to keep it visible and let the splash
+       leave instead of leaving an empty stage. */
     function showFallback() {
-        var pic = document.querySelector('.leap-boot-fallback');
-        if (!pic) { return; }
-        var source = pic.querySelector('source');
-        var img = pic.querySelector('img');
-        if (source && source.getAttribute('data-srcset')) { source.srcset = source.getAttribute('data-srcset'); }
-        if (img && img.getAttribute('data-src')) { img.src = img.getAttribute('data-src'); }
         root.classList.add('no-globe');
+        announce();
     }
 
     if (!canvas.getContext) { showFallback(); return; }
@@ -435,7 +433,7 @@
     atlas.width = ATLAS_W;
     atlas.height = ATLAS_H;
     var a = atlas.getContext('2d', { willReadFrequently: false });
-    if (!a) { return; }
+    if (!a) { showFallback(); return; }
 
     (function paintAtlas() {
         var seam = 2;
@@ -525,6 +523,9 @@
     try {
         atlasData = a.getImageData(0, 0, ATLAS_W, ATLAS_H).data;
     } catch (error) {
+        /* A tainted or oversized canvas: keep the static globe instead of
+           leaving the stage blank. */
+        showFallback();
         return;
     }
 
@@ -564,11 +565,17 @@
         document.dispatchEvent(new CustomEvent('leap:globe'));
     }
 
-    /* A half-size draft drawn the moment the texture exists, so the globe is
-       on screen while the full sphere is still being computed. The browser
-       smooths it up, and the sharp frame replaces it a tick later. */
+    /* Painted globe takes over from the static image underneath. */
+    function markLive() {
+        if (root.classList.contains('globe-live')) { return; }
+        root.classList.add('globe-live');
+    }
+
+    /* A third-size draft drawn the moment the texture exists, so the live
+       sphere is on screen while the sharp one is still being computed. The
+       browser smooths it up, and the sharp frame replaces it a paint later. */
     function drawCoarse() {
-        var qSize = SIZE / 2;
+        var qSize = Math.round(SIZE / 3);
         var draft = document.createElement('canvas');
         draft.width = qSize;
         draft.height = qSize;
@@ -617,6 +624,7 @@
         qc.putImageData(qImage, 0, 0);
         ctx.clearRect(0, 0, SIZE, SIZE);
         ctx.drawImage(draft, 0, 0, SIZE, SIZE);
+        markLive();
         announce();
         return true;
     }
@@ -702,6 +710,7 @@
         }
 
         ctx.putImageData(image, 0, 0);
+        markLive();
         announce();
     }
 
@@ -764,12 +773,15 @@
         angle = 0.03;
         tilt = -0.09;
     }
-    /* Show the draft immediately, then build the sharp sphere while it is on
-       screen. The delay gives the browser one paint to commit the draft. */
+    /* Show the draft immediately, then build the sharp sphere as soon as the
+       browser has painted it. A double frame lets that paint commit without
+       spending a fixed timeout on fast machines. */
     if (!drawCoarse()) {
         buildFull();
     } else {
-        window.setTimeout(buildFull, 60);
+        window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(buildFull);
+        });
     }
 
     /* Stop the loop as soon as the overlay fades, and redraw if the tab

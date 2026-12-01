@@ -476,11 +476,16 @@ chats, phone guidebook pages and landing copy (TC-320–TC-324), DIVA's own form
 intents and system-wide form and role layer (TC-325–TC-331), the report
 truth-sync (TC-332), the settings studio with four switchable colour themes
 (TC-333–TC-338), and the 1 December report, PDF and screenshot truth-sync that
-follows the numbered suite without a new number. The 30 November legibility pass follows the numbered suite
+follows the numbered suite without a new number. The same day's splash fast path,
+founder band and sign-in chrome pass also follows the numbered suite without a
+new number: the static globe paints under the canvas from the first frame, the
+landing adds a Tan Sri Limkokwing band drawn from the limkokwing.com profile,
+and the sign-in, register, reset and token pages gain a landing-style header,
+a footer and a "Back to home" link. The 30 November legibility pass follows the numbered suite
 without a new number: every text node on the sign-in, landing, dashboard,
 weekly logbook, logbook entry and message screens measured at 390 × 844 and
 360 × 740, with no node below 12 px, no horizontal overflow and no console
-errors. The stylesheet stands at 225,399 bytes and the service worker at v27.
+errors. The stylesheet stands at 236,632 bytes and the service worker at v29.
 
 `php bin/diva-eval.php` passes 74/74 legacy cases; `--golden` passes the 60
 questions in `docs/diva-golden-set.md` with 60/60 routes, 32/32 citations and

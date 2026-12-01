@@ -105,10 +105,11 @@ $navIcons = [
             <span class="leap-boot-ring leap-boot-ring-c" aria-hidden="true"></span>
             <canvas class="leap-boot-canvas" data-leap-globe width="520" height="520" aria-hidden="true"></canvas>
             <picture class="leap-boot-fallback" aria-hidden="true">
-                <!-- Held back until splash-globe.js finds no 2d context, so the
-                     canvas path never downloads this image. -->
-                <source type="image/webp" data-srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
-                <img data-src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async">
+                <!-- Painted under the canvas from the first frame, then faded
+                     out once splash-globe.js has drawn the live sphere, so the
+                     stage is never empty. It also stays if the canvas fails. -->
+                <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
+                <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async" fetchpriority="high">
             </picture>
             <ul class="leap-boot-chips" aria-hidden="true">
                 <li class="leap-boot-chip">Design</li>
@@ -291,11 +292,27 @@ $navIcons = [
     </main>
 </div>
 <?php else: ?>
-<main id="main" class="public-main<?= $isAuthPage ? ' auth-layout' : '' ?>">
+<main id="main" class="public-main<?= $isAuthPage ? ' auth-page' : '' ?>">
     <p class="net-pill net-pill--float" data-net-status data-state="online" role="status" aria-live="polite">
         <span class="net-dot" aria-hidden="true"></span><span class="net-text">Online</span>
     </p>
     <?php if ($isAuthPage): ?>
+        <header class="auth-nav">
+            <a class="home-brand auth-nav-brand" href="<?= e(url('')) ?>">
+                <img src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
+                <span>Digital LEAP<small>Internship management</small></span>
+            </a>
+            <p class="auth-nav-note">Internship records · Sierra Leone</p>
+            <div class="home-actions auth-nav-actions">
+                <a class="auth-nav-back" href="<?= e(url('')) ?>"><span aria-hidden="true">&#8592;</span> Back to home</a>
+                <?php if ($route === 'login'): ?>
+                    <a class="btn btn-lime" href="<?= e(url('register')) ?>">Create account</a>
+                <?php else: ?>
+                    <a class="btn btn-ghost-light" href="<?= e(url('login')) ?>">Sign in</a>
+                <?php endif; ?>
+            </div>
+        </header>
+        <div class="auth-layout">
         <section class="auth-brand" aria-label="About Digital LEAP Internship Management">
             <div class="auth-brand-top">
                 <span class="logo-tile"><img src="<?= e(asset('img/leap-wordmark-ink.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone"></span>
@@ -330,6 +347,7 @@ $navIcons = [
             <?php endforeach; ?>
             <?= $content ?>
         </section>
+        </div>
     <?php else: ?>
         <?php foreach (flashes() as $f): ?>
             <div class="alert alert-<?= e($f['type']) ?>" role="status" data-dismiss>
@@ -393,6 +411,24 @@ $navIcons = [
     <div class="foot-base">
         <span>© <?= date('Y') ?> Limkokwing University, Sierra Leone</span>
         <span>Digital LEAP · Final-year project deliverable · Offline-first</span>
+    </div>
+</footer>
+<?php elseif ($isAuthPage): ?>
+<footer class="auth-foot">
+    <div class="auth-foot-inner">
+        <a class="auth-foot-brand" href="<?= e(url('')) ?>">
+            <img src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="">
+            <span>Digital LEAP<small>Internship management</small></span>
+        </a>
+        <nav class="auth-foot-links" aria-label="Footer">
+            <a href="<?= e(url('')) ?>">Home</a>
+            <a href="<?= e(url('')) ?>#workflow">How it works</a>
+            <a href="<?= e(url('')) ?>#founder">Founder</a>
+            <a href="<?= e(url('')) ?>#roles">Roles</a>
+            <a href="<?= e(url('login')) ?>">Sign in</a>
+            <a href="<?= e(url('register')) ?>">Create account</a>
+        </nav>
+        <p class="auth-foot-meta">© <?= date('Y') ?> Limkokwing University, Sierra Leone · Freetown</p>
     </div>
 </footer>
 <?php elseif ($user !== null): ?>
