@@ -303,9 +303,11 @@ final class StudentController
         $lat = null;
         $lng = null;
         $accuracy = null;
-        if (\post('lat') !== null && \post('lat') !== '') {
-            $lat = (float) \post('lat');
-            $lng = (float) \post('lng');
+        $latRaw = \post('lat');
+        $lngRaw = \post('lng');
+        if ($latRaw !== null && $latRaw !== '' && $lngRaw !== null && $lngRaw !== '') {
+            $lat = (float) $latRaw;
+            $lng = (float) $lngRaw;
             if (\post('accuracy') !== null && \post('accuracy') !== '') {
                 $accuracy = (float) \post('accuracy');
             }
