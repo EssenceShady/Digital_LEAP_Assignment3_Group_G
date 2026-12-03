@@ -199,7 +199,8 @@ deploy/
   setup.sh                  Waits for the seed, gives storage/ to www-data
 .github/workflows/lint.yml  php -l and node --check on every push, no secrets
 docs/                       test log, VERIFY, user guide, design system, DIVA sets,
-                            assets.md (image provenance), GPS-GUIDE.md
+                            assets.md (image provenance), GPS-GUIDE.md, and
+                            ANSWERS-TO-KEY-QUESTIONS.pdf (the viva question pack)
 ```
 
 The zip deliberately omits `config/config.php` and `storage/logs/*`; they

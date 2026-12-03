@@ -116,13 +116,6 @@ $navIcons = [
             <span class="leap-boot-ring leap-boot-ring-b" aria-hidden="true"></span>
             <span class="leap-boot-ring leap-boot-ring-c" aria-hidden="true"></span>
             <canvas class="leap-boot-canvas" data-leap-globe width="520" height="520" aria-hidden="true"></canvas>
-            <picture class="leap-boot-fallback" aria-hidden="true">
-                <!-- Painted under the canvas from the first frame, then faded
-                     out once splash-globe.js has drawn the live sphere, so the
-                     stage is never empty. It also stays if the canvas fails. -->
-                <source type="image/webp" srcset="<?= e(asset('img/globe-flag-sphere.webp')) ?>">
-                <img src="<?= e(asset('img/globe-flag-sphere.png')) ?>" width="340" height="340" alt="" decoding="async" fetchpriority="high">
-            </picture>
             <ul class="leap-boot-chips" aria-hidden="true">
                 <li class="leap-boot-chip">Design</li>
                 <li class="leap-boot-chip">Business</li>
@@ -152,7 +145,7 @@ $navIcons = [
             <span></span><span></span><span></span>
         </button>
         <a class="brand" href="<?= e(url('dashboard')) ?>" data-tour="brand">
-            <img class="brand-logo" src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
+            <img class="brand-logo" src="<?= e(asset('img/leap-logo-mark.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
             <span class="brand-text">Digital LEAP<small>Internship Management</small></span>
         </a>
     </div>
@@ -312,7 +305,7 @@ $navIcons = [
     <?php if ($isAuthPage): ?>
         <header class="auth-nav">
             <a class="home-brand auth-nav-brand" href="<?= e(url('')) ?>">
-                <img src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
+                <img src="<?= e(asset('img/leap-logo-mark.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
                 <span>Digital LEAP<small>Internship management</small></span>
             </a>
             <p class="auth-nav-note">Internship records · Sierra Leone</p>
@@ -328,7 +321,7 @@ $navIcons = [
         <div class="auth-layout">
         <section class="auth-brand" aria-label="About Digital LEAP Internship Management">
             <div class="auth-brand-top">
-                <span class="logo-tile"><img src="<?= e(asset('img/leap-wordmark-ink.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone"></span>
+                <span class="logo-tile"><img src="<?= e(asset('img/leap-logo.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone"></span>
                 <span class="auth-kicker">Digital Leap Internship Management</span>
             </div>
             <div class="auth-copy">
@@ -393,7 +386,7 @@ $navIcons = [
     <div class="foot-main">
         <div class="foot-id">
             <a class="foot-logo" href="<?= e(url('')) ?>">
-                <img src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="Digital LEAP">
+                <img src="<?= e(asset('img/leap-logo-mark.png')) ?>" alt="Digital LEAP">
                 <span>Digital LEAP<small>Internship Management</small></span>
             </a>
             <p>The internship record for every Limkokwing Sierra Leone student — application, placement, logbook, assessment and result.</p>
@@ -431,7 +424,7 @@ $navIcons = [
 <footer class="auth-foot">
     <div class="auth-foot-inner">
         <a class="auth-foot-brand" href="<?= e(url('')) ?>">
-            <img src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="">
+            <img src="<?= e(asset('img/leap-logo-mark.png')) ?>" alt="">
             <span>Digital LEAP<small>Internship management</small></span>
         </a>
         <nav class="auth-foot-links" aria-label="Footer">
@@ -523,7 +516,7 @@ $divaPrompt = match ($route) {
 <div class="sync-strip" data-sync-strip hidden role="status" aria-live="polite"></div>
 
 <div class="install-prompt" data-install-prompt hidden>
-    <div class="install-mark" aria-hidden="true">DL</div>
+    <img class="install-mark" src="<?= e(asset('img/leap-logo-mark.png')) ?>" alt="" aria-hidden="true">
     <div class="install-copy">
         <strong>Install Digital LEAP</strong>
         <span>One tap from the home screen. Logbooks keep working without a connection.</span>

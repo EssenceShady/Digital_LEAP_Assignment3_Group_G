@@ -34,6 +34,9 @@ docs/
   INSTALL-MOBILE.md      Installing the app on a phone: QR address, Android
                          and iPhone steps, the HTTPS rule, known gotchas
   GPS-GUIDE.md           How presence is recorded and what proves it
+  ANSWERS-TO-KEY-QUESTIONS.pdf  Viva pack: 29 questions about the system,
+                         answered from the shipped code (languages, licence,
+                         database, DIVA, hosting, marks, testing, limits)
   UAT-SIGNOFF.md         Blank user-acceptance template, signed by real testers
   SUBMISSION-CHECKLIST.md  What ships, what must not, and the flash-drive plan
   screenshots/README.md  The 300-file capture set and where each figure comes from

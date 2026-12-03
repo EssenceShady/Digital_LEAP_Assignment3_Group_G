@@ -1,8 +1,8 @@
 /* Digital LEAP splash globe wiring.
  *
- * The shared renderer in globe-sphere.js paints the sphere. This file mounts
- * it on the boot overlay, tells boot.js when the first frame is up and marks
- * the live sphere so the static image underneath can cross-fade out.
+ * The shared renderer in globe-sphere.js paints the sphere on the boot
+ * overlay. This file mounts it, tells boot.js when the first frame is up and
+ * stops the loop once the splash leaves.
  */
 (function () {
     'use strict';
@@ -27,11 +27,9 @@
         document.dispatchEvent(new CustomEvent('leap:globe'));
     }
 
-    /* The static globe is already painted under the canvas from the first
-       frame, so a failure only has to keep it visible and let the splash
-       leave instead of leaving an empty stage. */
+    /* Without the renderer there is nothing to draw, so the splash must still
+       leave on time instead of holding the workspace behind an empty stage. */
     function showFallback() {
-        root.classList.add('no-globe');
         announce();
     }
 
@@ -48,9 +46,6 @@
         reducedMotion: calm,
         isAlive: alive,
         onFail: showFallback,
-        onReady: function () {
-            root.classList.add('globe-live');
-            announce();
-        }
+        onReady: announce
     });
 }());

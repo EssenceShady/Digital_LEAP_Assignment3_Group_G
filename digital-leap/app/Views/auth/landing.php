@@ -9,7 +9,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
 ?>
 <header class="home-nav">
     <a class="home-brand" href="<?= e(url('')) ?>">
-        <img src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
+        <img src="<?= e(asset('img/leap-logo-mark.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
         <span>Digital LEAP<small>Internship management</small></span>
     </a>
     <nav class="home-links" aria-label="On this page">
@@ -18,7 +18,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
         <a href="#founder">Founder</a>
         <a href="#diva">DIVA</a>
         <a href="#roles">Roles</a>
-        <a href="#evidence">Evidence</a>
+        <a href="#evidence">Board</a>
     </nav>
     <div class="home-actions">
         <a class="btn btn-ghost-light" href="<?= e(url('login')) ?>">Sign in</a>
@@ -310,18 +310,16 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
         <figcaption><span>Board of directors</span>Programmes reviewed against national and international benchmarks.</figcaption>
     </figure>
     <div class="home-evidence-body">
-        <p class="home-kicker">Built for the way internships actually run</p>
-        <h2>A grade you can defend.</h2>
-        <p>Every submit, review, return, allocation and publication is written to an audit trail with the named user and the time. If a mark is questioned, the evidence behind it is one click away.</p>
+        <p class="home-kicker">Board of directors</p>
+        <h2>One record the board can read.</h2>
+        <p>The university's board reviews its programmes against national and international benchmarks. Digital LEAP gives that review the same source every role works from: placements, approved logbook weeks, mentor visits and published marks, with the named user and the time behind every change.</p>
         <dl class="home-facts">
-            <div><dt>Password storage</dt><dd>bcrypt</dd></div>
-            <div><dt>Database access</dt><dd>Prepared statements</dd></div>
-            <div><dt>Audit trail</dt><dd>Append-only</dd></div>
-            <div><dt>External access</dt><dd>Single-use links</dd></div>
-            <div><dt>Hosting</dt><dd>XAMPP, offline</dd></div>
-            <div><dt>Interface</dt><dd>Mobile first, installable</dd></div>
-            <div><dt>Standards</dt><dd>SQL, HTML5, CSS3</dd></div>
-            <div><dt>Licence</dt><dd>MIT</dd></div>
+            <div><dt>Board oversight</dt><dd>Programmes, standards and benchmarks</dd></div>
+            <div><dt>Reviewed against</dt><dd>National and international benchmarks</dd></div>
+            <div><dt>Standing items</dt><dd>Placement, completion and marks</dd></div>
+            <div><dt>Read by</dt><dd>Management and quality assurance</dd></div>
+            <div><dt>Evidence</dt><dd>Exports, never a database login</dd></div>
+            <div><dt>Accountability</dt><dd>Named user, recorded time</dd></div>
         </dl>
     </div>
 </section>

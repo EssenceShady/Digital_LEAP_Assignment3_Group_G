@@ -19,7 +19,7 @@ if (!isset($platforms[$platform])) {
 ?>
 <header class="home-nav">
     <a class="home-brand" href="<?= e(url('')) ?>">
-        <img src="<?= e(asset('img/leap-wordmark-gold.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
+        <img src="<?= e(asset('img/leap-logo-mark.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
         <span>Digital LEAP<small>Internship management</small></span>
     </a>
     <div class="home-actions">
