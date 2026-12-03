@@ -82,6 +82,12 @@ $navIcons = [
 <meta name="theme-color" content="<?= e($themeChrome) ?>">
 <meta name="application-name" content="Digital LEAP">
 <meta name="apple-mobile-web-app-title" content="Digital LEAP">
+<!-- Without these two an iPhone home-screen icon reopens a Safari tab, so the
+     installed app would still show an address bar and no offline shell. The
+     status bar stays opaque: the layout has no notch padding to spare. -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="leap-base" content="<?= e(app_root()) ?>">
 <?php if ($user !== null): ?>
 <meta name="csrf-token" content="<?= e(\Leap\Core\Csrf::token()) ?>">
@@ -89,7 +95,8 @@ $navIcons = [
 <meta name="leap-offline-url" content="<?= e(public_file('offline.html')) ?>">
 <link rel="manifest" href="<?= e(public_file('manifest.webmanifest')) ?>">
 <link rel="icon" type="image/png" sizes="192x192" href="<?= e(asset('img/icon-192.png')) ?>">
-<link rel="apple-touch-icon" href="<?= e(asset('img/icon-192.png')) ?>">
+<link rel="apple-touch-icon" sizes="192x192" href="<?= e(asset('img/icon-192.png')) ?>">
+<link rel="apple-touch-icon" sizes="512x512" href="<?= e(asset('img/icon-512.png')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 <script src="<?= e(asset('js/boot.js')) ?>"></script>
 <script src="<?= e(asset('js/globe-sphere.js')) ?>" defer fetchpriority="high"></script>
@@ -229,6 +236,7 @@ $navIcons = [
                 <a href="<?= e(url('settings')) ?>" data-tour="settings">My settings</a>
                 <button type="button" data-feedback-open>Send feedback</button>
                 <button type="button" data-tour-start>Take the guided tour</button>
+                <a href="<?= e(url('install')) ?>">Install on your phone</a>
                 <button type="button" data-install-trigger hidden>How to install this app</button>
                 <p class="install-help" data-install-help hidden></p>
                 <form method="post" action="<?= e(url('logout')) ?>" class="user-menu-signout">
@@ -405,6 +413,7 @@ $navIcons = [
                 <a href="<?= e(url('login')) ?>">Sign in</a>
                 <a href="<?= e(url('register')) ?>">Create an account</a>
                 <a href="<?= e(url('forgot')) ?>">Reset a password</a>
+                <a href="<?= e(url('install')) ?>">Install on your phone</a>
             </div>
             <div class="foot-col">
                 <h3>Contact</h3>
@@ -427,6 +436,7 @@ $navIcons = [
         </a>
         <nav class="auth-foot-links" aria-label="Footer">
             <a href="<?= e(url('')) ?>">Home</a>
+            <a href="<?= e(url('install')) ?>">Install on a phone</a>
             <a href="<?= e(url('')) ?>#workflow">How it works</a>
             <a href="<?= e(url('')) ?>#founder">Founder</a>
             <a href="<?= e(url('')) ?>#roles">Roles</a>

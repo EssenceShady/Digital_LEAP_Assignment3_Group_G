@@ -1838,8 +1838,11 @@
             if (ua.indexOf('firefox') > -1) {
                 return 'Firefox on the desktop has no install button of its own. Open Chrome or Edge to install Digital LEAP as an app. The offline pages still work in Firefox: keep this tab open and everything you have loaded stays readable when the server is down.';
             }
+            if (/iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh') > -1 && window.navigator.maxTouchPoints > 1)) {
+                return 'Safari is the only browser that installs on iPhone and iPad: Share → Add to Home Screen. The install guide, under your account menu, has the steps and a QR code for the address.';
+            }
             if (ua.indexOf('safari') > -1 && ua.indexOf('chrome') === -1) {
-                return 'In Safari use File → Add to Dock on macOS, or Share → Add to Home Screen on iPhone and iPad.';
+                return 'In Safari on the Mac use File → Add to Dock, or open the install guide under your account menu for the full steps.';
             }
             return 'In Chrome or Edge the install icon sits at the right end of the address bar; the same action is in the browser menu as "Install Digital LEAP". Reload this page if the icon has not appeared yet.';
         };
@@ -1878,6 +1881,8 @@
             boxPending = true;
             var bodyClass = document.body.classList;
             if (bodyClass.contains('auth-shell')) { return; }
+            // The guide page is the install offer already, with its own button.
+            if (document.body.getAttribute('data-page') === 'install') { return; }
             if (!bodyClass.contains('landing-shell') || window.scrollY >= window.innerHeight * 0.7) {
                 box.hidden = false;
                 return;
@@ -1950,8 +1955,179 @@
             });
         });
 
+        // iOS never fires beforeinstallprompt, so the bar would stay hidden on
+        // exactly the devices where a home-screen icon matters most. It opens
+        // the steps instead of a prompt that cannot arrive.
+        var iosLike = function () {
+            var ua = window.navigator.userAgent || '';
+            if (/iPhone|iPad|iPod/.test(ua)) { return true; }
+            return ua.indexOf('Macintosh') > -1 && window.navigator.maxTouchPoints > 1;
+        };
+        if (box && iosLike() && !standalone()) {
+            var iosLabel = box.querySelector('[data-install-accept]');
+            if (iosLabel) { iosLabel.textContent = 'Show me how'; }
+            revealBox();
+        }
+
         paintTrigger();
         window.addEventListener('appinstalled', markInstalled);
+    }
+
+    /**
+     * The install guide. Three things live here that the shared install bar
+     * cannot do: the device tabs, the copy-address control, and being straight
+     * with iOS, where beforeinstallprompt never fires and the share sheet is
+     * the only route.
+     */
+    function initInstallGuide() {
+        var device = document.querySelector('[data-install-block="device"]');
+        if (!device) { return; }
+
+        var tabs = Array.prototype.slice.call(device.querySelectorAll('[data-install-tab]'));
+        var select = function (key) {
+            tabs.forEach(function (tab) {
+                var on = tab.getAttribute('data-install-tab') === key;
+                tab.setAttribute('aria-selected', on ? 'true' : 'false');
+                if (on) { tab.removeAttribute('tabindex'); } else { tab.setAttribute('tabindex', '-1'); }
+            });
+            tabs.forEach(function (tab) {
+                var panel = document.getElementById('install-panel-' + tab.getAttribute('data-install-tab'));
+                if (!panel) { return; }
+                var on = panel.id === 'install-panel-' + key;
+                panel.hidden = !on;
+                panel.classList.toggle('is-on', on);
+            });
+        };
+
+        tabs.forEach(function (tab, position) {
+            tab.addEventListener('click', function () { select(tab.getAttribute('data-install-tab')); });
+            tab.addEventListener('keydown', function (event) {
+                var step = event.key === 'ArrowRight' ? 1 : (event.key === 'ArrowLeft' ? -1 : 0);
+                if (!step) { return; }
+                event.preventDefault();
+                var next = tabs[(position + step + tabs.length) % tabs.length];
+                next.focus();
+                select(next.getAttribute('data-install-tab'));
+            });
+        });
+
+        var ua = window.navigator.userAgent || '';
+        var touchMac = ua.indexOf('Macintosh') > -1 && window.navigator.maxTouchPoints > 1;
+        var iOS = /iPhone|iPad|iPod/.test(ua) || touchMac;
+        // iPadOS 13 and later ask for the desktop Safari user agent, so the
+        // header the server read points at a Mac. Touch is what tells them apart.
+        if (iOS) { select('ios'); }
+        else if (ua.indexOf('Firefox') > -1) { select('firefox'); }
+        else if (ua.indexOf('Android') > -1) { select('android'); }
+
+        var buttons = Array.prototype.slice.call(device.querySelectorAll('[data-install-now]'));
+        var notes = Array.prototype.slice.call(device.querySelectorAll('[data-install-note]'));
+        var stateText = document.querySelector('[data-install-state-text]');
+        var deferred = null;
+        var standalone = function () {
+            if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) { return true; }
+            return window.navigator.standalone === true;
+        };
+
+        var paint = function () {
+            if (standalone()) {
+                buttons.forEach(function (button) {
+                    button.hidden = false;
+                    button.disabled = true;
+                    button.textContent = 'Installed on this device';
+                });
+                notes.forEach(function (note) {
+                    note.textContent = 'You opened this page from the installed app, which is the whole point.';
+                });
+                if (stateText) { stateText.textContent = 'This device already runs Digital LEAP from its own icon.'; }
+                return;
+            }
+            if (deferred) {
+                buttons.forEach(function (button) {
+                    button.hidden = false;
+                    button.disabled = false;
+                    button.textContent = 'Install now';
+                });
+                notes.forEach(function (note) {
+                    note.textContent = 'One tap, and the browser places the icon for you. No menu needed.';
+                });
+                return;
+            }
+            buttons.forEach(function (button) { button.hidden = true; });
+            notes.forEach(function (note) {
+                note.textContent = iOS
+                    ? 'Safari never shows an install button. The steps above are the install.'
+                    : 'No install button from this browser yet — sign in first, then reload, or follow the steps above.';
+            });
+        };
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                if (!deferred) { return; }
+                deferred.prompt();
+                if (deferred.userChoice && deferred.userChoice.then) {
+                    deferred.userChoice.then(function () { deferred = null; paint(); });
+                } else {
+                    deferred = null;
+                    paint();
+                }
+            });
+        });
+        window.addEventListener('beforeinstallprompt', function (event) {
+            event.preventDefault();
+            deferred = event;
+            paint();
+        });
+        window.addEventListener('appinstalled', paint);
+        paint();
+
+        var urlNode = document.querySelector('[data-install-url]');
+        var copy = document.querySelector('[data-install-copy]');
+        var copyHelp = document.querySelector('[data-install-copy-help]');
+        if (urlNode && copy) {
+            var flashed = function (label) {
+                copy.textContent = label;
+                window.setTimeout(function () { copy.textContent = 'Copy address'; }, 2400);
+            };
+            // The last resort is still useful: the address ends up selected, so
+            // one long press copies it on a phone.
+            var selectByHand = function () {
+                var range = document.createRange();
+                range.selectNodeContents(urlNode);
+                var selection = window.getSelection();
+                if (selection) {
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                }
+                if (copyHelp) { copyHelp.hidden = false; }
+                flashed('Selected for you');
+            };
+            copy.addEventListener('click', function () {
+                var text = (urlNode.textContent || '').trim();
+                if (window.navigator.clipboard && window.isSecureContext) {
+                    window.navigator.clipboard.writeText(text).then(function () { flashed('Copied'); }, selectByHand);
+                    return;
+                }
+                // A plain http address on the campus network is not a secure
+                // context, so the clipboard API is unavailable there. The
+                // legacy path still copies.
+                try {
+                    var field = document.createElement('textarea');
+                    field.value = text;
+                    field.setAttribute('readonly', '');
+                    field.style.position = 'fixed';
+                    field.style.top = '0';
+                    field.style.opacity = '0';
+                    document.body.appendChild(field);
+                    field.select();
+                    var copied = document.execCommand('copy');
+                    document.body.removeChild(field);
+                    if (copied) { flashed('Copied'); } else { selectByHand(); }
+                } catch (error) {
+                    selectByHand();
+                }
+            });
+        }
     }
 
     function initSettings() {
@@ -2115,6 +2291,7 @@
         initServiceWorker();
         initNetStatus();
         initInstallPrompt();
+        initInstallGuide();
         initReveal();
     });
 })();

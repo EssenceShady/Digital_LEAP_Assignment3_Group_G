@@ -8,6 +8,7 @@ use Leap\Core\Auth;
 use Leap\Core\Database;
 use Leap\Core\Validator;
 use Leap\Core\View;
+use Leap\Services\QrCode;
 
 final class AuthController
 {
@@ -17,6 +18,82 @@ final class AuthController
             \redirect('dashboard');
         }
         View::render('auth/landing', ['title' => 'Internship management made visible']);
+    }
+
+    /**
+     * Install guide. Public because the phone reaches it by scanning the QR
+     * code, before anyone has signed in on that device.
+     */
+    public function install(): void
+    {
+        $address = $this->phoneAddress();
+        View::render('auth/install', [
+            'title' => 'Install Digital LEAP on your phone',
+            'address' => $address,
+            'secure' => $this->installReady(),
+            'platform' => $this->platform((string) ($_SERVER['HTTP_USER_AGENT'] ?? '')),
+            'qr' => QrCode::svg($address),
+        ]);
+    }
+
+    /** HTTPS, including behind the Codespaces proxy, which ends TLS at the edge. */
+    private function isSecure(): bool
+    {
+        $https = $_SERVER['HTTPS'] ?? '';
+        if (is_string($https) && $https !== '' && strtolower($https) !== 'off') {
+            return true;
+        }
+        if (strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https') {
+            return true;
+        }
+        return (int) ($_SERVER['SERVER_PORT'] ?? 0) === 443;
+    }
+
+    /**
+     * The absolute address a phone should open. The Host header is what the
+     * visitor typed, which is the only address that is reachable from where
+     * they are standing, so it is used after it passes a hostname shape check.
+     */
+    private function phoneAddress(): string
+    {
+        $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+        if (preg_match('~^[A-Za-z0-9._-]{1,253}(:\d{1,5})?$~', $host) !== 1) {
+            $host = (string) ($_SERVER['SERVER_NAME'] ?? 'localhost');
+        }
+        return ($this->isSecure() ? 'https://' : 'http://') . $host . \url('login');
+    }
+
+    /**
+     * Whether a browser counts this origin as secure, which is what decides if
+     * an install button appears at all. Loopback is the exception browsers
+     * grant, and it is where the XAMPP demonstration runs.
+     */
+    private function installReady(): bool
+    {
+        if ($this->isSecure()) {
+            return true;
+        }
+        $host = strtolower(explode(':', (string) ($_SERVER['HTTP_HOST'] ?? ''))[0]);
+        return $host === 'localhost' || strncmp($host, '127.', 4) === 0;
+    }
+
+    /**
+     * Which steps to open first. Mirrors detectPlatform() in app.js, which
+     * refines this: iPadOS 13 and later report a desktop Safari user agent, so
+     * only the browser itself can tell an iPad from a Mac.
+     */
+    private function platform(string $ua): string
+    {
+        if (preg_match('~iPhone|iPad|iPod~', $ua) === 1) {
+            return 'ios';
+        }
+        if (stripos($ua, 'Firefox') !== false) {
+            return 'firefox';
+        }
+        if (stripos($ua, 'Android') !== false) {
+            return 'android';
+        }
+        return 'desktop';
     }
 
     public function loginForm(): void

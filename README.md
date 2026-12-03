@@ -93,7 +93,15 @@ The application installs as a PWA from the browser's install control. Choosing
 in the account menu and on the **My settings** page, and the browser's own
 install icon in the address bar is unaffected. Desktop Firefox offers no install
 button of its own for this kind of app, so the copy there names Chrome or Edge
-instead of showing a control that does nothing. A service worker
+instead of showing a control that does nothing.
+
+Because a phone on a plain http lab address never sees that banner at all, the
+steps live inside the system too: `?r=install` detects the device it was opened
+on, draws this deployment's own address as a QR code generated in PHP with no
+library or web service, copies the address to the clipboard, and shows the
+one-tap install button only where the browser can supply one. The iPhone gets
+Safari's manual path, since iOS never fires the prompt. See
+[`docs/INSTALL-MOBILE.md`](docs/INSTALL-MOBILE.md). A service worker
 precaches the shell, pages already opened stay readable without a connection,
 log book edits are written to IndexedDB and drained through `?r=api/sync` with
 an operation UUID per write, and DIVA keeps answering guidebook questions from a

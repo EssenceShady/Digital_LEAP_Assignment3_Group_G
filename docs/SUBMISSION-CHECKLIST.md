@@ -8,15 +8,16 @@ will actually be submitted.
 | Item | Where | Check |
 | --- | --- | --- |
 | Report, editable | `REPORT/Digital_LEAP_Assignment3_Report.docx` | Opens in Word; 42 pages; contents page lists Appendix A before Conclusion and References |
-| Report, printable | `REPORT/Digital_LEAP_Assignment3_Report.pdf` | Same 42-page count as the DOCX; Figure 2 shows all 33 logical-model tables; Figure 17 shows the settings page with its four palettes |
+| Report, printable | `REPORT/Digital_LEAP_Assignment3_Report.pdf` | Same 42-page count as the DOCX; Figure 2 shows all 33 logical-model tables; Figure 17 shows the settings page with its six palettes |
 | Figures | `REPORT/figures/` | Four PNGs, with matching `.svg` and `.drawio` |
 | Application | `digital-leap/` | Runs with PHP 8.0+ and MariaDB 10.4+ |
 | Codespaces demo | `.devcontainer/` | Builds PHP 8 + MariaDB and imports the seed; see `deploy/README.md` §4 |
 | Schema and seed | `database/digital_leap.sql`, `database/migrations/` | Imports into a clean database; 33 tables |
 | Install notes | `INSTALL.txt`, `README.md` | Demo accounts, Codespaces link and troubleshooting present |
 | Marker's walkthrough | `docs/VERIFY.md` | Section 3 lists the six demo accounts |
-| Test evidence | `docs/test-log.md` | Runs from TC-01 to TC-338, then the unnumbered 30 November legibility, 1 December report-truth-sync, 1 December splash/founder/sign-in and 1 December tracking/globe/six-theme passes |
-| Screenshots | `docs/screenshots/` | 293 PNGs: `pwa/` (154), `phase9/` (6), `phase10/` (8), `phase11/` (9), `phase12/` (9), `phase13/` (15), `phase14/` (4), `phase15/` (6), `phase16/` (9), `phase17/` (4), `phase18/` (10), `phase19/` (15), `phase20/` (7), `phase21/` (6), `phase22/` (30) and `diva-welcome.png` |
+| Test evidence | `docs/test-log.md` | Runs from TC-01 to TC-338, then the unnumbered 30 November legibility, 1 December report-truth-sync, 1 December splash/founder/sign-in, 1 December tracking/globe/six-theme, 1 December founder-slideshow/phone-palette, 2 December coordinate-guard and 3 December phone-installation-guide passes |
+| Screenshots | `docs/screenshots/` | 299 PNGs: `pwa/` (154), `phase9/` (6), `phase10/` (8), `phase11/` (9), `phase12/` (9), `phase13/` (15), `phase14/` (4), `phase15/` (6), `phase16/` (9), `phase17/` (4), `phase18/` (10), `phase19/` (15), `phase20/` (7), `phase21/` (6), `phase22/` (30), `phase23/` (6) and `diva-welcome.png` |
+| Phone installation | `docs/INSTALL-MOBILE.md` | The `?r=install` guide, the HTTPS rule, the Android and iPhone steps and the known gotchas |
 | Demo script | `docs/DEMO.md` | Eight minutes, six roles |
 | UAT template | `docs/UAT-SIGNOFF.md` | Blank; signed by real testers only |
 | Licence | `LICENSE` | MIT for code, CC BY 4.0 for report and documentation |

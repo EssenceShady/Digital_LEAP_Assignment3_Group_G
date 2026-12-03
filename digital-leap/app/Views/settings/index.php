@@ -171,6 +171,7 @@ $themeNotes = [
             <button class="btn btn-outline btn-sm" type="button" data-install-trigger hidden>Install this app</button>
             <button class="btn btn-quiet btn-sm" type="button" data-device-clear-diva data-confirm="Clear the DIVA answers saved on this device? Your account history is not changed.">Clear saved DIVA answers</button>
             <button class="btn btn-quiet btn-sm" type="button" data-device-clear-shell data-confirm="Clear the pages this browser saved while you browsed? The installed app shell stays, and pages save again as you open them.">Clear browsed pages</button>
+            <a class="btn btn-outline btn-sm" href="<?= e(url('install')) ?>">Install guide for a new device</a>
             <button class="btn btn-quiet btn-sm" type="button" data-tour-start>Show the guided tour again</button>
         </div>
         <p class="hint" data-install-help hidden></p>

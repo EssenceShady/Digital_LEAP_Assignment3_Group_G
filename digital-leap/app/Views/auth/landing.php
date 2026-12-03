@@ -338,7 +338,7 @@ $hostCount = (int) Database::val('SELECT COUNT(*) FROM organisation WHERE status
             <a class="btn btn-dark" href="<?= e(url('login')) ?>">Open the demo sign-in</a>
             <a class="btn btn-outline-dark" href="<?= e(url('register')) ?>">Create a student account</a>
         </div>
-        <p class="home-fineprint">Seeded sample data, reset-ready. Credentials are listed on the sign-in screen and no external service is required.</p>
+        <p class="home-fineprint">Seeded sample data, reset-ready. Credentials are listed on the sign-in screen and no external service is required. <a href="<?= e(url('install')) ?>">Install it on your phone &rarr;</a></p>
     </div>
     <figure class="home-cta-poster">
         <picture>

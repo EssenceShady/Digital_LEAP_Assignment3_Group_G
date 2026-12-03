@@ -28,11 +28,15 @@ docs/
   VERIFY.md              Marker's walkthrough and security checklist
   test-log.md            Historical 102-case baseline plus later addenda,
                          evidence and defects (to TC-338, then the unnumbered
-                         30 November and 1 December passes)
+                         30 November, 1 December, 2 December and 3 December
+                         passes)
   DEMO.md                Eight-minute six-role demonstration script
+  INSTALL-MOBILE.md      Installing the app on a phone: QR address, Android
+                         and iPhone steps, the HTTPS rule, known gotchas
+  GPS-GUIDE.md           How presence is recorded and what proves it
   UAT-SIGNOFF.md         Blank user-acceptance template, signed by real testers
   SUBMISSION-CHECKLIST.md  What ships, what must not, and the flash-drive plan
-  screenshots/README.md  The 257-file capture set and where each figure comes from
+  screenshots/README.md  The 300-file capture set and where each figure comes from
   Digital_LEAP_User_Guide.md   Three-page guide for the six roles
   design-system.md       Tokens, components and interface rules
   diva-golden-set.md     The 60-question DIVA evaluation set
@@ -351,6 +355,19 @@ browser's own address-bar install icon is unaffected. Desktop Firefox
 does not offer a user-controlled install button for this kind of app,
 so on that browser the note explains it and points to Chrome or Edge
 instead of showing a control that does nothing.
+
+There is also a guide inside the system: open ?r=install, from the
+account menu, My settings, the landing footer or the sign-in footer.
+The page detects the device it was opened on and shows only that
+device's steps, draws this deployment's own address as a QR code (a
+phone camera takes it straight to the sign-in page), copies the address
+to the clipboard, and offers the browser's one-tap install button where
+the browser supports one. It states plainly whether the address you are
+on counts as secure, which is what decides if an install button can
+appear at all. On iPhone the guide is the only path, because iOS never
+fires the install prompt: Safari's Share -> Add to Home Screen.
+Full steps, the HTTPS rule and the known gotchas are in
+docs/INSTALL-MOBILE.md.
 
 - Terminate TLS at Apache, or at a reverse proxy in front of it, and
   open the site over https. The application adds HSTS and the Secure

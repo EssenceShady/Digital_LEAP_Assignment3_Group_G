@@ -2947,6 +2947,7 @@ body.landing-shell .net-pill--float { background: rgba(18, 20, 23, .86); border-
 .home-cta-band .home-cta { justify-content: flex-start; margin-top: 24px; }
 .home-cta-band .home-cta .btn { min-height: 46px; padding: 0 20px; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; }
 .home-fineprint { margin-top: 18px; color: rgba(10, 11, 12, .6); font-size: .72rem; line-height: 1.55; }
+.home-fineprint a { color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
 .home-cta-poster {
     position: relative;
     justify-self: end;
@@ -7002,4 +7003,318 @@ body[data-page="guidebook/page"] .main { padding-bottom: calc(96px + var(--safe-
     .diva-welcome h2 { font-size: 1.5rem; line-height: 1.22; }
     .diva-welcome > p:not(.eyebrow) { font-size: .92rem; margin: 10px auto 14px; }
     .diva-prompt { font-size: .84rem; padding: 12px; }
+}
+
+
+/* ------------------------------------------------------------ install guide */
+/* The phone hand-off page. It keeps the landing's near-black ground and serif
+   headings, but every block is an instruction rather than marketing copy, so
+   the cards stay quiet and lime is reserved for what to press. */
+
+@layer sections {
+
+.install-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: start;
+    padding: clamp(28px, 4.6vw, 60px) 0 clamp(18px, 2.6vw, 30px);
+}
+.install-intro-copy { max-width: 64ch; }
+.install-intro h1 {
+    max-width: 18ch;
+    margin: 16px 0 18px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+}
+.install-lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(.95rem, 1.05vw, 1.06rem);
+    line-height: 1.75;
+    text-wrap: pretty;
+}
+.install-need {
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    border-left: 3px solid var(--lime);
+    border-radius: 0 12px 12px 0;
+    background: var(--inset);
+    color: var(--ink-soft);
+    font-size: .86rem;
+    line-height: 1.6;
+}
+.install-need strong { color: var(--ink); }
+.install-flag {
+    margin: 0;
+    padding: 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    background: var(--card);
+    color: var(--ink-soft);
+    font-size: .86rem;
+    line-height: 1.6;
+}
+.install-flag::before {
+    content: "";
+    display: block;
+    width: 9px;
+    height: 9px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 0 4px var(--lime-soft);
+}
+.install-flag[data-install-state="insecure"] {
+    border-color: var(--amber);
+    background: var(--amber-bg);
+}
+.install-flag[data-install-state="insecure"]::before {
+    background: var(--amber);
+    box-shadow: 0 0 0 4px var(--amber-bg);
+}
+
+.install-step {
+    margin: clamp(20px, 2.8vw, 32px) 0;
+    padding: clamp(20px, 3.4vw, 38px);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--card);
+}
+.install-step-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: clamp(16px, 2.4vw, 26px);
+}
+.install-num {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--lime);
+    color: var(--lime-ink);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+.install-step h2 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+    font-weight: 400;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+}
+.install-step-head p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+.install-address {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 34px);
+    align-items: start;
+}
+.install-qr {
+    margin: 0;
+    padding: 14px 14px 12px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .4);
+}
+.install-qr svg { display: block; width: 100%; height: auto; }
+.install-qr figcaption {
+    margin-top: 9px;
+    color: #5f6558;
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-align: center;
+}
+.install-eyebrow {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+.install-url {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 14px;
+    background: var(--inset);
+    color: var(--ink);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: clamp(.8rem, 1vw, .92rem);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+.install-address-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.install-rules { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.install-rules li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: .84rem;
+    line-height: 1.55;
+}
+.install-rules li::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lime);
+}
+
+.install-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(16px, 2vw, 22px); }
+.install-tab {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink-soft);
+    font-size: .8rem;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.install-tab:hover { border-color: var(--lime); color: var(--ink); }
+.install-tab[aria-selected="true"] { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+.install-panel { min-width: 0; }
+
+.install-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: leap-step;
+    display: grid;
+    gap: 12px;
+}
+.install-list li {
+    position: relative;
+    counter-increment: leap-step;
+    padding: 12px 14px 12px 52px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--inset);
+    color: var(--ink-soft);
+    font-size: .92rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+.install-list li::before {
+    content: counter(leap-step);
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--lime-soft);
+    color: var(--lime);
+    font-family: var(--font-display);
+    font-size: .85rem;
+    font-weight: 700;
+}
+.install-list strong { color: var(--ink); }
+.install-key {
+    display: inline-block;
+    min-width: 26px;
+    margin: 0 2px;
+    padding: 1px 8px;
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: 7px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: .8rem;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+.install-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 18px; }
+.install-cta .btn { min-height: 48px; padding: 0 24px; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.install-cta [data-install-note] { flex: 1 1 240px; margin: 0; }
+.install-aside {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-left: 3px solid var(--gold-2);
+    border-radius: 0 12px 12px 0;
+    background: var(--gold-soft);
+    color: var(--ink-soft);
+    font-size: .85rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+.install-faq { margin: 0; display: grid; gap: 12px; }
+.install-faq > div {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--inset);
+}
+.install-faq dt { color: var(--ink); font-size: .92rem; font-weight: 650; }
+.install-faq dd { margin: 6px 0 0; color: var(--ink-soft); font-size: .86rem; line-height: 1.65; text-wrap: pretty; }
+
+.install-close {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 22px;
+    align-items: center;
+    margin: clamp(24px, 3.6vw, 42px) 0 0;
+    padding: clamp(22px, 3.6vw, 38px);
+    border-radius: 24px;
+    background: var(--lime);
+    color: var(--lime-ink);
+}
+.install-close h2 {
+    margin: 0 0 8px;
+    color: var(--lime-ink);
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 400;
+    letter-spacing: -.02em;
+}
+.install-close p { margin: 0; max-width: 56ch; color: var(--lime-ink); font-size: .92rem; line-height: 1.6; }
+.install-close-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.install-close .btn { white-space: nowrap; }
+.install-close .btn-lime { background: var(--lime-ink); border-color: var(--lime-ink); color: var(--lime); }
+.install-close .btn-lime:hover { background: transparent; border-color: var(--lime-ink); color: var(--lime-ink); }
+.install-close .btn-ghost-light { background: transparent; border-color: currentColor; color: var(--lime-ink); }
+.install-close .btn-ghost-light:hover { background: rgba(0, 0, 0, .1); border-color: currentColor; color: var(--lime-ink); }
+}
+
+@layer responsive {
+@media (max-width: 980px) {
+    .install-intro { grid-template-columns: 1fr; }
+    .install-address { grid-template-columns: 1fr; }
+    .install-qr { width: min(100%, 300px); margin-inline: auto; }
+    .install-close { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+    .install-step { padding: 18px 16px; border-radius: 18px; }
+    .install-num { flex-basis: 34px; width: 34px; height: 34px; font-size: .95rem; }
+    .install-list li { padding: 12px 12px 12px 46px; }
+    .install-list li::before { left: 10px; width: 24px; height: 24px; }
+    .install-tab { flex: 1 1 132px; }
+    .install-cta .btn, .install-address-actions .btn, .install-close-actions .btn { flex: 1 1 auto; }
+}
 }

@@ -388,3 +388,23 @@ compositing each computed foreground over its resolved backdrop; the six cards
 lay out 3-up at 1440, 2-up at 768 and 390, and no width introduced horizontal
 scroll.
 
+## Phase 23 captures (3 December 2026)
+
+Six files in `phase23/` record the phone installation guide at `?r=install`.
+The page has to read both on the dark landing shell, where a guest or a phone
+lands, and inside the themed workspace, so the set carries the guest frames plus
+a light-palette pair.
+
+| File | What it shows |
+| --- | --- |
+| `install-guide-1440.png` | The whole guide as a guest: the intro with the secure-address flag, step 1 with the QR of this deployment's own address beside the copyable URL, the four device tabs with **Computer** selected and the one-tap **Install now** control |
+| `install-guide-android-1440.png` | The same page after the **Android** tab is picked — `aria-selected` moved, only `install-panel-android` visible, the Chrome menu path and its note in place |
+| `install-guide-768.png` | Tablet width: the address column stacks under the QR plate, the tabs wrap, and the scroll width stays at the viewport |
+| `install-guide-390.png` | Phone width: the QR plate at 300 px, the address wrapping wherever it must, one column throughout and no sideways scroll |
+| `install-guide-bone-1440.png` | The guide signed in as the student on the light **Bone** palette — the frame that exposed the invisible closing heading, where a global heading rule beat the band's inherited ink |
+| `install-guide-bone-390.png` | The same Bone page at 390 × 844, showing the light ground holds on a phone |
+
+All 60 audited text pairs on the page clear 4.5:1 for body and 3:1 for large
+type in each of the six palettes, at both 1440 and 390, with no horizontal
+overflow beyond the off-screen skip link and no console error.
+

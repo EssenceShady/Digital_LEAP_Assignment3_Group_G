@@ -36,6 +36,9 @@ return [
     'POST reset' => [AuthController::class, 'reset', null],
     'GET token/supervisor' => [TokenController::class, 'form', null],
     'POST token/supervisor' => [TokenController::class, 'consume', null],
+    // The install guide is public on purpose: a phone reaches it by scanning a
+    // QR code before anybody has signed in there.
+    'GET install' => [AuthController::class, 'install', null],
 
     // Shared signed-in pages
     'GET dashboard' => [DashboardController::class, 'index', 'dashboard.view'],
