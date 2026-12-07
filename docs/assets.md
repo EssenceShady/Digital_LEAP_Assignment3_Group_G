@@ -94,8 +94,8 @@ one coin, then zooms the Sierra Leone flag.
 | `leap-wordmark-ink.png` | 1013 × 566 | 78,374 | Superseded 3 December by `leap-logo-mark.png`; kept for earlier report figures | Transparent "Leap" + arc cut from the supplied badge, charcoal |
 | `leap-wordmark-ivory.png` | 1013 × 566 | 79,673 | Superseded 3 December; kept for earlier report figures | Same cut-out, ivory |
 | `leap-wordmark-gold.png` | 1013 × 566 | 79,825 | Superseded 3 December; kept for earlier report figures | Same cut-out, gold |
-| `leap-logo.png` | 1000 × 796 | 128,332 | Sign-in brand tile (`.logo-tile`) | **Owner-supplied artwork.** Full official LEAP lockup cut from the supplied photograph `WhatsApp Image 2026-11-24 at 2.16.23 PM.jpeg` (levels-corrected, white paper background kept), no redraw |
-| `leap-logo-mark.png` | 720 × 390 | 29,441 | Topbar brand, auth nav, landing header, install header, footers, PWA install prompt | Same supplied photograph: tight opaque crop of the black "Leap" plate (source rows 59–685, cols 101–1258) |
+| `leap-logo.png` | 1000 × 796 | 128,332 | Sign-in brand tile (`.logo-tile`); topbar, auth nav and landing header as the white `.brand-badge` stamp (3 December) | **Owner-supplied artwork.** Full official LEAP lockup cut from the supplied photograph `WhatsApp Image 2026-11-24 at 2.16.23 PM.jpeg` (levels-corrected, white paper background kept), no redraw |
+| `leap-logo-mark.png` | 720 × 390 | 29,441 | Install page header, footers, PWA install prompt | Same supplied photograph: tight opaque crop of the black "Leap" plate (source rows 59–685, cols 101–1258) |
 | `diva-logo.png` | 840 × 823 | 209,458 | Preview/screenshots only | DIVA brain mark, part of the supplied badge |
 | `diva-mark.png` | 256 × 256 | 42,076 | DIVA page header | 96 px derivative of the DIVA mark, enlarged for retina |
 | `diva-mark-sm.png` | 96 × 96 | 11,159 | Corner launcher and DIVA header | Compact transparent draft of the same mark |

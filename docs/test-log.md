@@ -1219,3 +1219,22 @@ show only the live spinning flag globe, never the old static one.
 | Shell bumped so installed clients refetch. | `sw.js` `VERSION` `v35` → `v36`; the precache list drops `leap-wordmark-ink.png` and adds `leap-logo.png` + `leap-logo-mark.png`. `node --check` ok on `sw.js`, `app.js`, `splash-globe.js`; `php -l` ok on `layout.php`, `landing.php`, `install.php`. `app.css` is 262,170 bytes over 7,312 lines, braces 2,208 / 2,208. |
 | Evidence. | Nine captures in `docs/screenshots/phase24/`: `splash-1440.png` (527,148 bytes), `landing-top-1440.png` (593,690), `landing-board-1440.png` (448,693), `landing-board-390.png` (211,180), `signin-1440.png` (1,034,644), `dashboard-1440.png` (339,787), `dashboard-390.png` (146,234), `install-prompt-1440.png` (340,484), `install-prompt-390.png` (146,631). Console errors `[]` on every run. `docs/assets.md` gains provenance rows for both new files and marks the three wordmark cut-outs superseded. |
 | Scope. | No schema, permission, seed, route, guidebook PDF or `config/config.php` change; demo sign-in still lands on the student dashboard. The thin `.home-trust` strip under the hero still carries its "Prepared statements · utf8mb4" and "Every action audited" chips — outside the circled block, left as-is pending the group's call. Nothing committed or pushed. |
+
+## Full-logo white badge in the three circled headers (3 December 2026)
+
+The group circled three header slots on annotated screenshots — the landing
+page brand, the sign-in page header and the signed-in dashboard topbar — and
+asked for the logo there. Those slots now carry the **full official lockup**
+(`leap-logo.png`) as a white stamp badge, the same treatment as the sign-in
+`.logo-tile`, instead of the black-plate crop.
+
+| Check | Result |
+| --- | --- |
+| The three circled slots use the full lockup. | `layout.php` topbar (`.brand-logo.brand-badge`) and auth nav, plus `landing.php` `.home-brand`, all read `asset('img/leap-logo.png')`. New `.brand-badge` rule: white background, 6 px padding, 10 px radius, soft shadow, hover lift — the supplied artwork stays unmodified on dark bars. |
+| Badge sizing is per-container and responsive. | Height comes from `--badge-h`: topbar 48 px, landing nav 54 px, auth nav 46 px; at 768 → 40/46/40, at 560 → 36/42, at 400 → topbar 34, auth nav 36 at 640. Measured: landing `brandBox 65x54` at 1440 and 42 px high at 390; dashboard `57x48`; sign-in nav badge plus `.logo-tile` `95x76`, both `leap-logo.png` (natural 1000 × 796). |
+| A cascade conflict was found and fixed, not papered over. | `CSS.getMatchedStylesForNode` showed the legacy `.home-brand img { height: 38px }` beating the badge rule in Chrome. The four legacy img-height rules (`.home-brand img` ×2, `.auth-nav-brand img` ×2) are now scoped `:not(.brand-badge)`; the diagnostic then reported the intended 54 px. |
+| Light-theme captures traced to a stored preference, then reset. | Dashboard captures first rendered the bone palette; `user_preference` held `user_id 6, ui.theme = bone` left over from earlier theme testing (default is `obsidian`, `Preference.php:91`). Restored to `obsidian`; re-capture reads `theme "obsidian"`, body `rgb(11, 13, 12)` at 1440 and 390, matching the group's screenshots. |
+| No regressions. | No horizontal overflow at 390 on landing, sign-in or dashboard; console errors `[]`; splash unchanged (`canvasPainted 6400`, `fallbackNode false`, static globe never requested, released after the 5 s hold). `php -l` ok on `layout.php` and `landing.php`; `node --check` ok on `sw.js`. `app.css` 263,235 bytes over 7,339 lines, braces 2,227 / 2,227. |
+| Shell bumped. | `sw.js` `VERSION` `v36` → `v37` (`leap-shell-v37` / `leap-runtime-v37`) so installed clients refetch the badge markup and CSS. |
+| Evidence. | Refreshed `docs/screenshots/phase24/`: `landing-top-1440.png` (595,006 bytes), `landing-top-390.png` (80,122), `signin-1440.png` (1,034,594), `signin-390.png` (236,751), `dashboard-1440.png` (425,240), `dashboard-390.png` (205,378), plus the board, splash and install-prompt shots re-taken in the same run. `docs/assets.md` "Used by" updated: `leap-logo.png` now also serves the three headers; `leap-logo-mark.png` remains on the install page header, footers and PWA install prompt. |
+| Scope. | Views + CSS + `sw.js` only; no schema, route, seed, guidebook PDF or `config/config.php` change. The one data write was resetting the demo student's `ui.theme` back to the `obsidian` default. Nothing committed or pushed. |

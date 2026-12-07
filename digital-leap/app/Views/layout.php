@@ -145,7 +145,7 @@ $navIcons = [
             <span></span><span></span><span></span>
         </button>
         <a class="brand" href="<?= e(url('dashboard')) ?>" data-tour="brand">
-            <img class="brand-logo" src="<?= e(asset('img/leap-logo-mark.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
+            <img class="brand-logo brand-badge" src="<?= e(asset('img/leap-logo.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
             <span class="brand-text">Digital LEAP<small>Internship Management</small></span>
         </a>
     </div>
@@ -305,7 +305,7 @@ $navIcons = [
     <?php if ($isAuthPage): ?>
         <header class="auth-nav">
             <a class="home-brand auth-nav-brand" href="<?= e(url('')) ?>">
-                <img src="<?= e(asset('img/leap-logo-mark.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
+                <img class="brand-badge" src="<?= e(asset('img/leap-logo.png')) ?>" alt="LEAP — Limkokwing Entrepreneurship Acceleration Platform, Sierra Leone">
                 <span>Digital LEAP<small>Internship management</small></span>
             </a>
             <p class="auth-nav-note">Internship records · Sierra Leone</p>

@@ -464,6 +464,24 @@ textarea:focus-visible, [tabindex="0"]:focus-visible, summary:focus-visible {
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand:hover { color: var(--ink); }
 .brand-logo { height: 40px; width: auto; display: block; }
+/* The header carries the official lockup as a white stamp, matching the
+   sign-in tile, so the badge reads as the supplied artwork on dark bars. */
+.brand-badge {
+    width: auto;
+    display: block;
+    padding: 6px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .38);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.brand img.brand-badge,
+.home-brand img.brand-badge { height: var(--badge-h, 48px); }
+.brand:hover .brand-badge,
+.home-brand:hover .brand-badge { transform: translateY(-1px); box-shadow: 0 5px 18px rgba(0, 0, 0, .45); }
+.topbar { --badge-h: 48px; }
+.home-nav { --badge-h: 54px; }
+.auth-nav { --badge-h: 46px; }
 .brand-text {
     display: flex;
     flex-direction: column;
@@ -2394,7 +2412,7 @@ body.landing-shell .net-pill--float { background: rgba(18, 20, 23, .86); border-
 }
 .home-brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; color: #fff; text-decoration: none; }
 .home-brand:hover { color: #fff; }
-.home-brand img { height: 38px; width: auto; }
+.home-brand img:not(.brand-badge) { height: 38px; width: auto; }
 .home-brand span { display: block; font-size: .95rem; font-weight: 750; line-height: 1.15; letter-spacing: -.01em; }
 .home-brand small { display: block; margin-top: 2px; color: #929887; font-size: .56rem; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
 .home-links { display: flex; gap: 2px; margin-left: auto; }
@@ -3114,7 +3132,7 @@ body.app-shell .site-foot { margin-left: 0; }
 }
 
 @media (max-width: 420px) {
-    .home-brand img { height: 30px; }
+    .home-brand img:not(.brand-badge) { height: 30px; }
     .home-brand span { font-size: .86rem; }
     .home-brand small { display: none; }
     .home-actions .btn { min-height: 34px; padding: 0 9px; font-size: .64rem; }
@@ -4230,6 +4248,9 @@ body.feedback-open { overflow: hidden; }
     .brand-text { font-size: .9rem; }
     .brand-text small { font-size: .58rem; }
     .brand-logo { height: 34px; }
+    .topbar { --badge-h: 40px; }
+    .home-nav { --badge-h: 46px; }
+    .auth-nav { --badge-h: 40px; }
     .user-meta { display: none; }
     .user-menu-toggle { padding: 4px; }
     .menu-caret { display: none; }
@@ -4305,6 +4326,8 @@ body.feedback-open { overflow: hidden; }
     .topbar { height: 64px; padding: 0 12px; }
     .brand { gap: 9px; }
     .brand-logo { height: 30px; }
+    .topbar { --badge-h: 36px; }
+    .home-nav { --badge-h: 42px; }
     .brand-text small { display: none; }
     .icon-btn, .nav-toggle { width: 38px; height: 38px; }
     .avatar { width: 36px; height: 36px; flex-basis: 36px; }
@@ -4363,6 +4386,7 @@ body.feedback-open { overflow: hidden; }
 @media (max-width: 400px) {
     .topbar-right { gap: 6px; }
     .brand-logo { height: 28px; }
+    .topbar { --badge-h: 34px; }
     .brand-text { display: none; }
     .count { top: -3px; right: -3px; min-width: 18px; height: 18px; font-size: .62rem; }
     .kpi-value { font-size: 1.85rem; }
@@ -6398,7 +6422,7 @@ body.auth-shell::before {
     padding: 18px 0 16px;
     border-bottom: 1px solid rgba(255, 255, 255, .12);
 }
-.auth-nav-brand img { height: 34px; }
+.auth-nav-brand img:not(.brand-badge) { height: 34px; }
 .auth-nav-note {
     margin: 0;
     padding-left: 20px;
@@ -6521,7 +6545,8 @@ body.auth-shell .auth-switch a { color: var(--lime-2); }
 @media (max-width: 640px) {
     .auth-nav { flex-wrap: wrap; gap: 12px; row-gap: 10px; padding: 14px 0 12px; }
     .auth-nav-brand span { display: none; }
-    .auth-nav-brand img { height: 30px; }
+    .auth-nav-brand img:not(.brand-badge) { height: 30px; }
+    .auth-nav { --badge-h: 36px; }
     .auth-nav-back { font-size: .62rem; letter-spacing: .1em; }
     .auth-nav-actions { gap: 6px; }
     .auth-nav-actions .btn { min-height: 38px; padding: 0 12px; font-size: .64rem; letter-spacing: .05em; }
@@ -6963,6 +6988,8 @@ body[data-page="guidebook/page"] .main { padding-bottom: calc(96px + var(--safe-
        the control that squeezed the wordmark on a 390 px header. */
     .topbar .net-pill { display: none; }
     .brand-logo { height: 32px; }
+    .topbar { --badge-h: 36px; }
+    .home-nav { --badge-h: 42px; }
     .icon-btn, .nav-toggle { width: 42px; height: 42px; }
 
     .home-nav { padding: 12px 0; }
